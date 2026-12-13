@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Flashcards dos nomes e siglas do Bento — Navegação Integrada (NAVINT), Caps. 1 a 4: GNSS, cartas digitais, paralela indexada, radar, ARPA, AIS, ECDIS, DP, PPU, TSS, VTS e GMDSS.">
+<meta name="theme-color" content="#0D3D36">
+<title>Navegação Integrada (Bento) — Flashcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0}
+[hidden]{display:none!important}
+:root{
+  --bg:#F7F3EA; --surface:#FFFDF7; --ink:#0D3D36; --muted:#5E716C; --line:#DCD4C2;
+  --teal:#1A7A6E; --gold:#C8A84B; --gold-soft:#F3E7BF; --ok:#1A7A6E; --bad:#B23A2E;
+  --display:"Libre Caslon Text", Georgia, serif;
+  --body:"IBM Plex Sans", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0B1F1C; --surface:#123029; --ink:#EDE6D3; --muted:#9DB0AA; --line:#24463F;
+  --teal:#5CC2B2; --gold:#D9BC62; --gold-soft:#3A3420; --ok:#5CC2B2; --bad:#E07A6E; color-scheme:dark}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:600px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+.back-link{font-family:var(--mono);font-size:12px;color:var(--teal);text-decoration:none;letter-spacing:.04em}
+.back-link:hover{text-decoration:underline}
+header{display:flex;flex-direction:column;gap:4px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+h1{font-family:var(--display);font-size:clamp(26px,7vw,34px);line-height:1.1;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:0;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:5px 11px;font:500 12.5px var(--body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.chip:hover{border-color:var(--teal)}
+.chip small{font-family:var(--mono);opacity:.75;margin-left:4px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--muted);padding:7px 12px;font:500 13px var(--body);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 13px;font:500 13px var(--body);cursor:pointer}
+.btn:hover{border-color:var(--teal)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.progress{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.scene{perspective:1200px}
+.card{position:relative;width:100%;min-height:340px;cursor:pointer;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.3,1)}
+.card.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;box-shadow:0 10px 30px -18px rgba(13,61,54,.45);overflow-y:auto}
+.back{transform:rotateY(180deg)}
+.cat{font-family:var(--mono);font-size:11px;color:var(--teal);letter-spacing:.08em;text-transform:uppercase}
+.term{font-family:var(--display);font-size:clamp(24px,7vw,34px);font-weight:700;text-align:center;line-height:1.15}
+.def{font-family:var(--display);font-size:clamp(16px,4.4vw,19px);text-align:center;line-height:1.45;max-width:40ch}
+.tip{background:var(--gold-soft);border-left:3px solid var(--gold);padding:8px 12px;border-radius:6px;font-size:13.5px;max-width:44ch}
+.tip b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--teal);display:block}
+.ref{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.hint{font-size:12px;color:var(--muted);font-family:var(--mono);letter-spacing:.06em}
+.grade{display:flex;gap:10px}
+.grade button{flex:1;border:0;border-radius:999px;padding:12px;font:600 15px var(--body);cursor:pointer;color:#fff}
+.grade button:disabled{opacity:.35;cursor:default}
+.g-bad{background:var(--bad)} .g-ok{background:var(--ok)}
+.done{text-align:center;padding:30px 10px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.done h2{font-family:var(--display);margin:0 0 6px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+summary{cursor:pointer;font-weight:600}
+.search{width:100%;margin:10px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:14px var(--body)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+td.t{font-weight:600;white-space:nowrap}
+tr.grp td{background:var(--gold-soft);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.src{font-size:12px;color:var(--muted);margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="index.html">← Voltar à Estante PSCPP</a>
+  <header>
+    <span class="eyebrow">PSCPP 2027 · Bloco III · Bento — Navegação Integrada</span>
+    <h1>Navegação Integrada em Flashcards</h1>
+    <p class="sub">Os 227 nomes e siglas do cartão de conferência (Caps. 1 a 4): GNSS, cartas digitais, paralela indexada, radar, ARPA, AIS, ECDIS, integração a bordo, TSS/VTS e GMDSS. Toque para virar; os erros voltam ao fim do baralho.</p>
+  </header>
+  <div class="chips" id="chips" role="group" aria-label="Categoria"></div>
+  <div class="toolbar">
+    <div class="seg" role="group" aria-label="Modo">
+      <button id="m-term" aria-pressed="true">Nome → definição</button>
+      <button id="m-def" aria-pressed="false">Definição → nome</button>
+    </div>
+    <button class="btn" id="shuffle">Embaralhar</button>
+    <button class="btn" id="restart">Recomeçar</button>
+  </div>
+  <div>
+    <div class="progress"><span id="pos">1 / 0</span><span><span id="okc">0</span> certas · <span id="badc">0</span> erradas</span></div>
+    <div class="bar"><i id="barfill"></i></div>
+  </div>
+  <div id="study"></div>
+  <div class="grade" id="grade">
+    <button class="g-bad" id="bad" disabled>Errei</button>
+    <button class="g-ok" id="ok" disabled>Acertei</button>
+  </div>
+  <details>
+    <summary>Tabela de consulta (227 nomes)</summary>
+    <input class="search" id="q" type="search" placeholder="Buscar nome ou palavra da definição…" aria-label="Buscar">
+    <table><thead><tr><th>Nome</th><th>Definição</th><th>Item</th></tr></thead><tbody id="tbody"></tbody></table>
+    <p class="src" id="none" hidden>Nada encontrado.</p>
+  </details>
+  <p class="src">Fonte: Bento, C. N. S. — Navegação Integrada, 4ª ed. (eBook NAVINT), Caps. 1 a 4 e Glossário. Definições na redação do livro, com os números de prova dos cadernos de destaques (2ª revisão). Divergências com o Miguens anotadas no próprio cartão.</p>
+</div>
+<script>
+// [categoria, termo, definição (Bento), detalhe para prova, item]
+const CARDS=[
+// ===== GNSS =====
+["gnss","WWRNS","Sistema Mundial de Radionavegação (WorldWide Radionavigation System): sistemas que atendem aos requisitos da IMO para radionavegação mundial.","GPS e GLONASS reconhecidos como componentes do WWRNS desde 1996.","1.1"],
+["gnss","Efemérides","Dados que cada satélite transmite com a sua própria posição na órbita.","Não confundir com o almanaque (órbitas aproximadas de todos os satélites).","1.1"],
+["gnss","Almanaque","Informação transmitida pelos satélites com as órbitas aproximadas de todos os satélites da constelação.","Efemérides = posição do próprio satélite; almanaque = de todos.","1.1"],
+["gnss","Trilateração","Determinação da posição pela distância a vários satélites, calculada pelo tempo de atraso do sinal.","4 satélites → posição 3D (lat, long, altitude, hora); 3 satélites → só 2D.","1.1"],
+["gnss","Efeito Doppler","Percepção de uma frequência relativa diferente da frequência de emissão da onda; no GNSS, dá a velocidade instantânea do receptor.","Parado, sem Doppler, o GNSS não dá rumo — daí a agulha satelital.","1.1"],
+["gnss","Atraso ionosférico","Retardo do sinal do satélite ao atravessar a ionosfera (50 a 550 km de altitude), variável com a incidência solar.","Corrigido pelo receptor de dupla frequência.","1.1"],
+["gnss","Atraso troposférico","Retardo do sinal causado pelo vapor d'água da troposfera, maior para satélites baixos (trajeto mais longo na camada).","Não usar satélites com menos de 10° de elevação (Miguens: 5°).","1.1"],
+["gnss","Multicaminho (multipath)","Efeito de reflexão dos sinais do satélite (montanhas, construções) que gera duplicidade do sinal.","Corrigido com configuração de antenas e altas frequências; o DGNSS NÃO o elimina.","1.1"],
+["gnss","Dupla frequência","Receptor que usa duas frequências do satélite para praticamente eliminar a interferência ionosférica.","Não elimina o multicaminho.","1.1"],
+["gnss","DOP","Diluição de Precisão: degradação da precisão causada pela geometria dos satélites — não é erro.","Família: PDOP, HDOP, VDOP, TDOP, GDOP.","1.1"],
+["gnss","PDOP","Diluição de precisão da posição tridimensional; combinação do HDOP e do VDOP.","PDOP = inverso do volume do tetraedro receptor-satélites: volume máximo = PDOP mínimo.","1.1"],
+["gnss","HDOP","Diluição horizontal da precisão da posição.","Componente do PDOP.","1.1"],
+["gnss","VDOP","Diluição vertical da precisão da posição.","Componente do PDOP.","1.1"],
+["gnss","TDOP","Diluição da precisão da hora.","GDOP = PDOP + TDOP.","1.1"],
+["gnss","GDOP","Diluição de precisão da geometria dos satélites em relação ao receptor; combinação do PDOP com o TDOP.","GDOP alto = posição pior. Satélites próximos ou alinhados pioram.","1.1"],
+["gnss","Tetraedro","Figura formada pelo receptor e quatro satélites, cujo volume mede a qualidade da geometria.","Maior volume = melhor geometria = menor PDOP.","1.1"],
+["gnss","GPS","Sistema de Posicionamento Global (GNSS NAVSTAR dos EUA).","Mín. 24 satélites, 6 órbitas, 20.200 km, 55°, 12 h (Miguens 11h58min); 31 operacionais em 2020; mín. 4 visíveis.","1.1.1"],
+["gnss","PPS","Serviço de Posicionamento Preciso do GPS, de precisão total, para usuários selecionados.","Oposto do SPS (todos os usuários).","1.1.1"],
+["gnss","SPS","Serviço Padrão de Posicionamento do GPS, para todos os usuários, não discriminatório.","Precisão horizontal de 9 m (95%).","1.1.1"],
+["gnss","L2C · L5 · L1C","Os três novos sinais civis da modernização do GPS.","O quarto sinal novo é o militar M-Code.","1.1.1"],
+["gnss","M-Code","Novo código militar do GPS, com criptografia forte contra falsificação.","Exclusivo das Forças Armadas dos EUA.","1.1.1 · 1.1.8"],
+["gnss","S/A","Disponibilidade Seletiva: degradação proposital da qualidade dos dados dos satélites GPS.","Desligada parcialmente em 1990 e totalmente em 2000 (precisão civil de ~45 m para ~10 m).","1.1.1"],
+["gnss","Negação Regional","Eventual degradação voluntária do sinal GPS em determinadas regiões, conforme interesses políticos ou militares dos EUA (Regional Deniability).","Entrou em vigor como contrapartida ao fim da S/A.","1.1.1"],
+["gnss","EGNOS (SBAS)","Sistema europeu de incremento baseado em satélites geoestacionários, que corrige erros e informa a integridade do GPS e do Galileo.","SBAS = sistema regional de incremento por satélite.","1.1.3"],
+["gnss","DGNSS","GNSS diferencial: estação de referência de posição conhecida calcula a correção diferencial e a transmite aos receptores no seu alcance.","Três componentes: estação de referência em terra + link de comunicações + receptor DGNSS a bordo. Não elimina multicaminho, ruído nem DOP.","1.1.5"],
+["gnss","DGPS","Sistema Diferencial de Posicionamento Global; no Brasil, gratuito, transmitido pela MB nos radiofaróis da costa.","Precisão submétrica possível.","1.1.5"],
+["gnss","RTK","Técnicas cinemáticas em tempo real (Real Time Kinematic), empregadas também pelo DGNSS.","—","1.1.5"],
+["gnss","Agulha satelital","Sensor que determina o rumo verdadeiro por sinal GNSS, com duas antenas alinhadas proa-popa.","Terceira antena (em estrela) só reduz o efeito de cabeceio, balanço e caturro.","1.1.7"],
+["gnss","ANCHOR WATCH","Monitoramento da posição de fundeio: círculo de segurança com alarme se o navio garrar.","Existe no GPS, no Radar/ARPA (guard zone) e no ECDIS/ECS.","1.1.7 · 2.1.19"],
+["gnss","Jamming","Bloqueio intencional do sinal GNSS.","Exercício nos EUA bloqueou o GPS a 350 MN.","1.1.8"],
+["gnss","Spoofing","Falsificação do sinal GNSS, que altera a derrota sem o navegante perceber.","É PIOR que o bloqueio: dá informação perigosamente enganosa.","1.1.8"],
+["gnss","PNT alternativo","Fontes de posição, navegação e sincronização de tempo independentes do GNSS.","IRS, eLoran, R-Mode, bússola quântica, NAVSOP, VDES-R.","1.1.8 · 4.2.5"],
+["gnss","IRS","Sistema de Referência Inercial: giroscópios, acelerômetros, plataforma inercial e computador.","Sobretudo em submarinos nucleares; ineficiente em águas restritas (muitas guinadas).","1.1.8"],
+["gnss","eLoran","Versão modernizada do Loran-C: estações terrestres de baixa frequência, alta potência e longo alcance.","~1.000 km por estação; 3 estações para posição 3D; única ferramenta complementar para a hora; penetra em compartimentos metálicos.","1.1.8"],
+["gnss","eDLoran","Correção diferencial do eLoran.","—","1.1.8"],
+["gnss","R-Mode","Sistema terrestre alternativo (Ranging Mode), independente do GNSS, que usa sinais da infraestrutura marítima existente.","Radiofaróis MF, estações base AIS e VDES.","1.1.8"],
+["gnss","Bússola quântica","Sistema em desenvolvimento, sem tecnologia espacial, para submarinos e navios nucleares.","Sinal de satélite não chega abaixo da superfície.","1.1.8"],
+["gnss","NAVSOP","Navegação por sinais de oportunidade (BAE Systems): GNSS, ATC, TV, rádio, Wi-Fi e telefonia celular.","Precisão de poucos metros.","1.1.8"],
+["gnss","VDES-R","Uso do VDES como fonte de PNT alternativo.","VDES = evolução do AIS.","1.1.8"],
+// ===== CARTAS =====
+["cartas","RNC","Carta Náutica Digital Raster oficial.","Vetorial oficial = ENC; raster oficial = RNC.","1.2"],
+["cartas","ARCS","Formato padrão de Cartas Náuticas Raster do UKHO.","—","1.2.2"],
+["cartas","Carta raster","Formato em mapa de pontos (bitmap) similar à carta em papel.","Ao ampliar perde resolução e não interage com os elementos da carta.","1.2.2"],
+["cartas","Carta vetorial","Formato composto por elementos na forma de vetores matemáticos — banco de dados quase contínuo.","Não perde resolução, isola objetos, não está vinculada a projeção e não tem “troca de carta”.","1.2.3"],
+["cartas","Multifeixe","Ecobatímetro que produz imagem 3D do fundo.","Alcance até 11.000 m; dá cobertura total (CATZOC A1).","1.2.1"],
+["cartas","SVL (side scan sonar)","Sonar de Varredura Lateral: “peixe” rebocado perto do fundo que mede o retroespalhamento acústico (backscatter).","Revela textura do fundo e perigos submersos (achou o Titanic).","1.2.1"],
+["cartas","LiDAR / ALB","Batimetria aérea por LASER pulsado (Airborne LASER Bathymetry): verde reflete no fundo, infravermelho na superfície.","Mede além de 50 m conforme a transparência da água.","1.2.1"],
+["cartas","Diagrama de Levantamentos","Diagrama de confiabilidade das cartas em papel e raster de maior escala: quando e com que tecnologia foram levantadas.","Nas vetoriais o equivalente é o CATZOC.","1.2.1"],
+["cartas","CATZOC","Categoria de Zona de Confiabilidade das cartas eletrônicas: A1, A2, B, C, D e U.","A1 ±5 m · A2 ±20 m · B ±50 m · C ±500 m · D pior · U não avaliado.","1.2.1"],
+["cartas","SENC","Banco de dados resultante da transformação da ENC e suas atualizações no formato interno do ECDIS.","System Electronic Navigational Chart — é dele que sai tudo o que o ECDIS exibe.","1.2.3 · 3.1"],
+["cartas","DNC","Carta Náutica Digital vetorial oficial publicada pela NGA (EUA).","—","1.2.3"],
+["cartas","TX-97 · CM-93","Formatos proprietários (não oficiais) de cartas vetoriais da Transas e da C-Map.","—","1.2.3"],
+["cartas","AML","Camadas Militares Adicionais (OTAN), compatíveis com a ENC.","Usadas no W-ECDIS.","1.2.5"],
+// ===== PARALELA INDEXADA =====
+["pi","PIL","Linha paralela indexada: distância de passagem medida na carta e transportada para a tela do radar, paralela ao rumo.","Uma PIL por ponto notável e por pernada; tangencia o círculo da VRM.","1.3"],
+["pi","Ponto de guinada (PG)","Ponto onde o leme é carregado para que o navio assuma o novo rumo sobre a nova pernada.","Determinado pelos dados táticos (avanço e afastamento).","1.3 · 4.1.3"],
+["pi","Dados táticos","Características de manobra do navio para dada velocidade e ângulo de leme (avanço e afastamento).","Ex.: 10 nós, leme 15°, guinada de 45° → afastamento 230 jd, avanço 750 jd.","4.1.3"],
+["pi","Avanço","Distância percorrida na direção do rumo inicial desde o leme carregado até o navio assumir o novo rumo.","No glossário do Bento: também o deslocamento longitudinal por fatores ambientais (surge).","4.1.3"],
+["pi","Afastamento","Distância percorrida na direção transversal ao rumo inicial durante a guinada.","Usado com o avanço para achar o PG.","4.1.3"],
+// ===== RADAR =====
+["radar","Banda S","Faixa de 2 a 4 GHz: maior alcance e penetração, menos afetada pela chuva; antena maior.","Costeira, oceânica e chuva forte (inclusive águas restritas).","2.1.1"],
+["radar","Banda X","Faixa de 8 a 12 GHz: maior resolução e contornos mais definidos; antena menor.","Alvos pequenos e feições de terra em águas restritas; mais afetada pela chuva.","2.1.1"],
+["radar","Magnetron","Válvula transmissora do radar, que gera pulsos curtos de alta potência.","Leva 90 s a 3 min para aquecer (OFF → STANDBY).","2.1.1"],
+["radar","PPI","Indicador de Posição no Plano: tela de apresentação radar.","—","2.1.1"],
+["radar","Discriminação em distância","Capacidade de separar dois alvos na mesma marcação e distâncias próximas.","Depende do comprimento do pulso (pulso curto = melhor).","2.1.1"],
+["radar","Discriminação em marcação","Capacidade de separar dois alvos na mesma distância e marcações próximas.","Depende da largura do feixe.","2.1.1"],
+["radar","Horizonte radar","Alcance do radar além do horizonte geográfico, pela refração normal das ondas para baixo.","≈ 10% maior que o geográfico (Miguens +14%); D = 2,21 (√H + √h).","2.1.1"],
+["radar","Super-refração","Ar quente e seco sobre camada fria e úmida curva mais as ondas para baixo e AUMENTA o alcance.","Comum nos trópicos com bom tempo (2008-Q68).","2.1.1"],
+["radar","Sub-refração","Ar frio e úmido sobre camada quente e seca curva as ondas para cima: reduz o alcance máximo e pode reduzir o mínimo.","Comum nas regiões polares.","2.1.1"],
+["radar","Duto de superfície","Caso extremo de super-refração: a energia propaga-se refletindo na superfície e permite detecção extremamente distante.","~1.400 MN com radar de baixa potência (Pacífico).","2.1.1"],
+["radar","RACON","Auxílio radar ativo: responde ao radar na mesma frequência com código Morse que indica posição e marcação.","Na tela: sinal codificado na mesma marcação, além do eco (2006-Q41).","2.1.1"],
+["radar","RTE","Amplificador de eco radar (Radar Target Enhancer), no mastro de pequenas embarcações: recebe, amplifica e devolve o sinal.","Ativo, ao contrário do refletor (passivo).","2.1.1"],
+["radar","RAMARK","Auxílio radar semelhante ao RACON que fornece apenas a marcação.","RACON = posição e marcação; RAMARK = só marcação.","2.1.1"],
+["radar","Ruído rádio","Interferência na imagem radar (pontos espúrios) causada por ganho excessivo.","—","2.1.6"],
+// ===== ARPA =====
+["arpa","ARPA","Auxílio de Plotagem Automática Radar: radar comum com microprocessadores que calculam marcação, distância, rumo e velocidade de vários alvos.","Hoje designa qualquer ATT; não substitui o oficial de quarto. Base: IMO MSC.192(79).","2.1 · 2.1.2"],
+["arpa","ATT","Rastreamento Automático de Alvos (especificação IMO original), que engloba ARPA, ATA e EPA.","—","2.1.2"],
+["arpa","ATA","Auxílio de acompanhamento automático: versão do ATT com menos funções que o ARPA.","—","2.1.2"],
+["arpa","EPA","Auxílio de Plotagem Eletrônica, para pequenas embarcações.","A versão mais simples (distrator: “a mais completa”).","2.1.2"],
+["arpa","Detecção","Primeira fase da plotagem: o eco aparece na tela.","Detecção > Aquisição > Acompanhamento.","2.1.2"],
+["arpa","Aquisição","Segunda fase: o alvo é selecionado (automática ou manualmente) para ser acompanhado.","Automática 20 a 40 alvos; manual até 10.","2.1.2 · 2.1.15"],
+["arpa","Acompanhamento","Terceira fase: o ARPA calcula e atualiza automaticamente os dados do alvo.","Movimento < 1 min; rumo e velocidade < 3 min.","2.1.2 · 2.1.14"],
+["arpa","OFF","Estado do radar desligado.","—","2.1.5"],
+["arpa","STANDBY","Estado em que o radar está aquecido ou em espera, sem transmitir nem girar a antena.","90 s a 3 min do OFF ao STANDBY; usar para trabalhar perto da antena.","2.1.5"],
+["arpa","TRANSMIT / TX / ON","Estado em que o radar transmite e gira a antena.","—","2.1.5"],
+["arpa","INTENSITY","Controle de brilho do vídeo, da VRM/EBL, dos anéis, dos gráficos e do fundo da tela.","—","2.1.6"],
+["arpa","GAIN","Ganho: amplificação dos ecos recebidos.","Baixo perde alvos pequenos; alto gera ruído rádio.","2.1.6"],
+["arpa","AUTO TUNE","Sintonia automática do ganho, para obter rapidamente uma boa imagem inicial.","—","2.1.6"],
+["arpa","SEA (STC)","Atenuador do retorno do mar: ganho auxiliar que reduz os ecos próximos sem alterar os distantes.","Efetivo até 4–5 MN, inútil além de 8 MN; nunca fixo (2008-Q39).","2.1.6"],
+["arpa","RAIN (FTC)","Atenuador de chuva, neve e granizo (“diferenciador”): encurta os ecos em toda a tela e reduz a sensibilidade.","Em águas restritas melhora a discriminação em distância e o alcance mínimo.","2.1.6"],
+["arpa","RANGE SCALE","Escala de distância: raio da área visível e subdivisão dos anéis.","12:2 = 12 MN com anéis de 2 MN; águas restritas = escala curta.","2.1.7"],
+["arpa","RANGE RINGS","Anéis de distância igualmente espaçados a partir do centro.","—","2.1.7"],
+["arpa","EBL","Linha de marcação eletrônica: radial tracejada que gira em torno do centro e dá a marcação.","—","2.1.8"],
+["arpa","VRM","Marca de distância variável: cursor (cruz) ao longo da EBL ou círculo tracejado.","—","2.1.8"],
+["arpa","VRM TYPE (MARK / RING)","Escolha do tipo de VRM: MARK (cruz presa à EBL) ou RING (círculo desvinculado).","Selecionado no SYMBOL DISPLAY.","2.1.8 · 2.1.16"],
+["arpa","AZIMUTH RING","Círculo azimutal da tela, onde se leem rumo e marcação.","—","2.1.8"],
+["arpa","SYMBOL DISPLAY","Menu de símbolos: vetores (TRUE/REL), HISTORY, DOT INTERVAL, LENGTH e VRM TYPE.","—","2.1.16"],
+["arpa","EBL OFFSET","EBL descentralizada: marcação e distância entre alvos e pontos de terra.","Útil para acompanhar o movimento relativo de um alvo.","2.1.8"],
+["arpa","EBL HOME","Devolve a origem da EBL ao centro da tela.","—","2.1.8"],
+["arpa","OFFCENTER","Descentraliza a imagem para ver área maior numa direção sem mudar a escala.","Limite de 60% da imagem.","2.1.9"],
+["arpa","CENTER","Recoloca o navio no centro da imagem.","—","2.1.9"],
+["arpa","HDG MARK","Mantido pressionado, apaga momentaneamente toda a apresentação sintética do ARPA.","Revela contato encoberto pela marca de proa ou pelos anéis.","2.1.9"],
+["arpa","POWER PULSE","Alterna o comprimento do pulso.","Curto até 12:2 (discriminação, LDP precisa); longo ≥ 24:4 (ecos fracos) (2011-Q54).","2.1.9"],
+["arpa","NORTH UP","Orientação TRUE com o Norte Verdadeiro no topo, como a carta.","Preferida: nenhum ajuste após guinar.","2.1.10"],
+["arpa","COURSE UP","Orientação TRUE com o rumo verdadeiro no topo.","Mostra em cima o que se vê pela proa e evidencia mau governo.","2.1.10"],
+["arpa","NEW COURSE","Botão exclusivo do COURSE UP que reorienta a imagem para o novo rumo após a guinada.","—","2.1.10"],
+["arpa","HEAD UP","Orientação RELATIVE com a proa no topo e marcações relativas.","Sem giro, o radar passa a ela automaticamente (2012-Q27).","2.1.10"],
+["arpa","RELATIVE MOTION","Movimento relativo: navio fixo no centro, o resto se move.","Funciona com ou sem estabilização.","2.1.11"],
+["arpa","TRUE MOTION","Movimento verdadeiro: o navio se move entre alvos e terra fixos.","Exige a giro.","2.1.11"],
+["arpa","TIMER","Função do TRUE MOTION que dá um bip a cada minuto lembrando que o radar está em movimento verdadeiro.","—","2.1.11"],
+["arpa","ALARM","Função do TRUE MOTION que soa quando o navio atinge 75% da tela.","—","2.1.11"],
+["arpa","MANUAL RESET","Retorna o navio ao centro da tela em TRUE MOTION.","—","2.1.11"],
+["arpa","SET","Direção da corrente, inserida para o rumo no fundo em TRUE MOTION.","SET = direção; DRIFT = intensidade.","2.1.11"],
+["arpa","DRIFT","Intensidade da corrente, inserida para o rumo no fundo em TRUE MOTION.","Distrator: inverter com SET.","2.1.11"],
+["arpa","HEADING / SPEED","Rumo e velocidade do próprio navio na tela; no TRIAL, mostram os valores simulados.","—","2.1.13"],
+["arpa","NAVMARK","Aquisição manual de alvos estáticos (boias, navios fundeados, ilhotas).","Número precedido da letra N.","2.1.15"],
+["arpa","TRUE VECTOR","Vetor verdadeiro: indica o rumo do alvo.","—","2.1.16"],
+["arpa","REL VECTOR","Vetor relativo: direção do alvo em relação ao nosso navio.","Apontando para o centro = rumo de colisão; mais apropriado para evitar abalroamento.","2.1.16"],
+["arpa","HISTORY","Pontos históricos de posição do navio e dos alvos (derrota verdadeira percorrida).","Curvatura = guinada; espaçamento = mudança de velocidade.","2.1.16"],
+["arpa","DOT INTERVAL","Intervalo entre os pontos históricos, em minutos.","—","2.1.16"],
+["arpa","LENGTH","Comprimento (módulo) dos vetores, em minutos.","—","2.1.16"],
+["arpa","TRACKING CONDITIONS","Menu dos parâmetros do domínio: CPA LIMIT, TCPA LIMIT, CLUTTER e MODE.","—","2.1.17"],
+["arpa","Domínio","Área de segurança em torno do navio; o alvo que tende a penetrá-la é uma ameaça.","—","2.1.17"],
+["arpa","CPA (PMA)","Ponto de Maior Aproximação de um alvo.","—","2.1.17"],
+["arpa","TCPA","Tempo para o Ponto de Maior Aproximação.","—","2.1.17"],
+["arpa","CPA LIMIT","Distância mínima de passagem aceita pelo operador.","Zero = só alerta rumo de colisão.","2.1.17"],
+["arpa","TCPA LIMIT","Antecedência com que o alarme de ameaça deve soar.","~0 só alerta as maiores ameaças; grande demais = alarmes desnecessários.","2.1.17"],
+["arpa","CLUTTER (HIGH / LOW)","HIGH em tráfego intenso (evita LOST quando dois alvos passam juntos); LOW em tráfego leve.","—","2.1.17"],
+["arpa","MODE (HARBOR / SEA)","HARBOR em águas restritas; SEA na navegação costeira e oceânica.","—","2.1.17"],
+["arpa","THREAT","Alarme de ameaça: alvo que penetrará o CPA LIMIT dentro do TCPA LIMIT.","Letra “T” e losango piscando; também no AIS.","2.1.17"],
+["arpa","LOST TARGET","Alarme de alvo perdido: dois alvos passaram muito próximos ou o eco desvaneceu.","Letra “L”; também no AIS.","2.1.17"],
+["arpa","TARGET DESIGNATION","Painel para selecionar qual alvo terá as informações exibidas.","—","2.1.18"],
+["arpa","CANCEL TARGET","Cancela o acompanhamento de um alvo.","—","2.1.18"],
+["arpa","CANCEL ALL TARGET","Cancela o acompanhamento de todos os alvos do painel.","—","2.1.18"],
+["arpa","GUARD ZONE","Zona de proteção: até dois setores definidos por distâncias e marcações a partir do navio.","Também faz anchor watch.","2.1.19"],
+["arpa","RANGE MIN / MAX","Distâncias mínima e máxima que limitam a guard zone.","—","2.1.19"],
+["arpa","ZONE START / STOP","Marcações verdadeiras, no sentido horário, que limitam a guard zone.","—","2.1.19"],
+["arpa","AUTO ACQUIRE","ON: alvos que entram na guard zone são adquiridos sem alarme. OFF: não adquire, mas dispara INTRUDER.","—","2.1.19"],
+["arpa","INTRUDER","Alarme de intruso: contato que penetra uma guard zone ativa.","Losango piscando.","2.1.20"],
+["arpa","TRIAL MANEUVER","Simulação de mudança de rumo e/ou velocidade para evitar abalroamento ou manter alvos fora do domínio.","Vetores relativos; letra “T”; não dispensa RIPEAM nem VHF 16.","2.1.21"],
+// ===== AIS =====
+["ais","Canais 87 e 88","Canais de VHF dedicados em que o AIS transmite, continuamente e sem intervenção humana.","São VHF, não UHF (2011-Q64). Alcance típico 20 a 30 MN.","2.2.1"],
+["ais","Slots","Intervalos de tempo em que cada AIS transmite, trocados automaticamente; em tráfego intenso a estação em terra os distribui.","Sincronia pelo GNSS. Capacidade ~450 transponders (A.917: “praticamente ilimitada”).","2.2.1"],
+["ais","Dados estáticos","Inseridos na instalação: nome, indicativo, bandeira, MMSI, nº IMO, tipo, comprimento, boca, posição da antena.","Transmitidos a cada 6 min; verificar uma vez por viagem ou por mês, o que for menor.","2.2.2"],
+["ais","Dados dinâmicos","Vindos dos equipamentos integrados: posição, hora, rumo e velocidade no fundo, rumo na superfície, situação, derrota percorrida.","Taxa de 2 s a 3 min conforme velocidade e guinada.","2.2.2"],
+["ais","Dados de viagem","Inseridos manualmente: calado, carga, origem, destino, ETA, ETD, derrota planejada.","Calado é dado de viagem (não estático).","2.2.2"],
+["ais","Situação","Único dado dinâmico inserido à mão (fundeado, sem governo etc.).","Deve ser coerente com as luzes e marcas do RIPEAM.","2.2.2"],
+["ais","Mensagens curtas de segurança","Texto inserido pelo usuário com conteúdo relevante para a segurança da navegação.","Até 158 caracteres; não dispensa a fonia.","2.2.2"],
+["ais","AtoN AIS","Auxílio à navegação que transmite AIS (posição, situação, dados ambientais).","Quatro modos: Real, Sintético Monitorado, Sintético Previsto e Virtual.","2.2.6"],
+["ais","AtoN Real","Estação AIS instalada no próprio sinal náutico.","Alerta se o sinal sair de posição.","2.2.6"],
+["ais","AtoN Sintético Monitorado","Sinal existe e transmite por outro enlace à estação base, que gera a mensagem AIS como se fosse dele.","—","2.2.6"],
+["ais","AtoN Sintético Previsto","Sinal existe, mas sem sensor: a mensagem traz a posição prevista.","NÃO avisa se a boia garrou.","2.2.6"],
+["ais","AtoN Virtual","Sinal que não existe fisicamente: só símbolo na tela.","Para áreas de condições severas ou balizamento temporário.","2.2.6"],
+["ais","S-AIS","AIS por satélite: só recepção, cobertura global.","Detecção mais baixa perto da costa e atualização só periódica.","2.2.8"],
+["ais","AIS-SART","Transponder flutuante AIS de busca e salvamento.","Na carta eletrônica: cruz dentro de um círculo.","2.2.8 · 4.1.8"],
+["ais","VDES (AIS 2.0)","Sistema de troca de dados por VHF: novas frequências, 32× mais largura de banda.","Troca derrotas planejadas, fala com satélites LEO, posições criptografadas.","2.2.9"],
+// ===== ECDIS =====
+["ecdis","Classes RTCM (A–D)","As quatro classes de ECS segundo a RTCM.","ECS = sistema não certificado pela IMO; sempre ferramenta auxiliar.","3.1.2"],
+["ecdis","RCDS","Modo que permite ao ECDIS operar com cartas raster.","O ECDIS vira ferramenta auxiliar; navega-se nas cartas em papel.","3.1.2"],
+["ecdis","Dados não oficiais","Aviso do ECDIS para cartas não oficiais, exibidas com linha encarnada tracejada.","Sem ENC oficial, o ECDIS alerta para usar a carta oficial em papel.","3.1.2"],
+["ecdis","Info box / Pick Report","Janela de informação aberta ao clicar num elemento da ENC.","—","3.1.3"],
+["ecdis","Safety Frame","Moldura de segurança em torno do navio que alarma ao tocar elementos da carta.","Interage só com a CARTA (a paralela indexada, com o mundo real).","3.1.3"],
+["ecdis","BWW","Rumo da pernada entre pontos de guinada (Bearing from Waypoint to Waypoint).","Distrator: trocar com BTW.","3.1.4"],
+["ecdis","XTE","Distância em metros do navio em relação à derrota prevista (Cross Track Error).","Também usado pelo piloto automático com GNSS.","3.1.4"],
+["ecdis","BTW","Marcação do ponto de guinada (Bearing to Waypoint), ou rumo para atingi-lo diretamente.","—","3.1.4"],
+["ecdis","DTW","Distância para o ponto de guinada (Distance to Waypoint).","—","3.1.4"],
+["ecdis","TTG","Tempo estimado para atingir o ponto de guinada (Time To Go).","—","3.1.4"],
+["ecdis","NEW CRS","Rumo da próxima pernada.","—","3.1.4"],
+["ecdis","Route","Janela de edição de derrotas: criar, testar, gravar, inverter e unir.","—","3.1.4"],
+["ecdis","Route Check","Verificação de incorreções no planejamento da derrota.","Sinaliza com estrela encarnada; dispensa transportar a derrota de pequena para grande escala.","3.1.4"],
+["ecdis","Past Track","Exibe o histórico de posições (linha preta).","—","3.1.4"],
+["ecdis","Look Ahead","Setor configurável pela proa que alerta feições e obstáculos perigosos à frente.","Em canal balizado, estreitar o setor para não alarmar nas boias.","3.1.4"],
+["ecdis","Danger Highlights","Função que ressalta graficamente perigos à navegação (linhas e polígonos hachurados).","—","3.1.4"],
+["ecdis","Event · Remark · Caution","Anotações na carta: evento ocorrido, lembrete e precaução.","—","3.1.4"],
+["ecdis","Prediction","Previsão do movimento do navio por curto período.","Usa posição, rumo da giro, razão de guinada e velocidade no fundo.","3.1.4"],
+["ecdis","Safety Depth","Calado de segurança = calado + maré + qualidade da carta + margem + UKC.","Exemplo: 8,5 m + 20% = 10,2 m.","3.1.4"],
+["ecdis","Safety Contour","Isobatimétrica de segurança exibida na ENC, com o valor do Safety Depth.","Se não coincidir com uma padrão (5, 10, 15, 20, 30 m), o sistema pega a seguinte (mais funda).","3.1.4"],
+["ecdis","Shallow Contour","Isobatimétrica que limita as águas rasas no esquema de 4 cores (abaixo dela, azul).","Ignorada no esquema de 2 cores.","3.1.4"],
+["ecdis","Deep Contour","Isobatimétrica que limita as águas profundas no esquema de 4 cores (além dela, branco).","Ignorada no esquema de 2 cores.","3.1.4"],
+["ecdis","Esquema de 2 cores","Só Safety Contour e Safety Depth: azul = inseguro, branco = seguro.","Ignora Shallow e Deep Contour.","3.1.4"],
+["ecdis","Esquema de 4 cores","Padrão do sistema: azul, azul claro, cinza claro e branco, definidos por Shallow, Safety e Deep Contour.","—","3.1.4"],
+["ecdis","Radar overlay","Imagem radar sobreposta à carta digital.","Revela falha do GNSS, do radar ou da carta.","3.1.5"],
+["ecdis","MOB","Marca da posição de homem ao mar.","O equipamento mostra como voltar ao ponto MOB o mais rápido possível.","1.1.6 · 3.1.5"],
+["ecdis","ECDIS naval","ECDIS que plota LDP visuais e radar na carta digital.","Anula a dependência do GNSS.","3.1.6"],
+["ecdis","W-ECDIS","ECDIS de Combate (Warfare ECDIS), padrão OTAN, para ENC com camadas AML.","—","4.2.3"],
+// ===== INTEGRAÇÃO =====
+["integ","Piloto automático","Calcula o leme necessário para trazer o navio de volta ao rumo previsto, atuando automaticamente.","O tradicional mantém o rumo na superfície e não corrige o caimento. Contato próximo → governo manual.","3.1.7"],
+["integ","Track","Função do piloto automático integrado ao GNSS que mantém o navio sobre a derrota, corrigindo o caimento.","Usa XTE e raio limite de caimento.","3.1.7"],
+["integ","Posicionamento dinâmico (DP)","Mantém automaticamente a posição (ponto fixo ou derrota) e a proa usando exclusivamente seus propulsores.","Definição IMO. Classes 1/2/3 não estão no Bento.","3.1.8"],
+["integ","Avanço · deriva · cabeceio","Movimentos horizontais (surge, sway, yaw) que o DP mais reduz.","Avanço e deriva medidos pela referência de posição; cabeceio pela giro.","3.1.8"],
+["integ","Balanço · caturro · arfagem","Movimentos verticais (roll, pitch, heave), medidos pelo VRS.","—","3.1.8"],
+["integ","VRS","Sensor de referência vertical do DP.","Mede balanço, caturro e arfagem.","3.1.8"],
+["integ","PPU","Unidade Portátil para Práticos: tablet com carta digital recebendo GNSS e AIS.","Ferramenta auxiliar; recebe o AIS em passivo — não transmite.","3.1.9"],
+// ===== TSS e VTS =====
+["vts","Ships' Routeing","Sistemas de Organização do Tráfego de Navios da IMO (SOLAS).","Fundeadouros, áreas a evitar, de precaução, derrotas recomendadas, TSS etc.","3.2"],
+["vts","TSS","Esquema de Separação de Tráfego, em áreas costeiras de tráfego intenso onde convergem rotas.","Cruzar perpendicular ao fluxo; entrar/sair no menor ângulo; vale o RIPEAM (Regra 10).","3.2.1"],
+["vts","Área a ser evitada","Medida de organização do tráfego onde a navegação deve ser evitada.","Áreas de plataformas sobre a PC: em geral “a serem evitadas”, não proibidas.","3.2 · 4.2"],
+["vts","Área de precaução","Medida de organização do tráfego onde se exige cautela especial.","ECDIS alarma ao entrar (sonoro) e no planejamento (visual).","3.2 · 3.1.3"],
+["vts","VTS","Serviço de Tráfego de Embarcações, implementado por Governo, que fornece informações, monitora e gerencia o tráfego e responde a situações inseguras.","No Brasil: Autoridade Marítima, agente DHN (NORMAM-602). Participação mandatória ou voluntária.","3.2.2"],
+["vts","VTSO","Operador de um VTS.","Deve evitar vetorar embarcações, salvo a pedido ou em emergência.","3.2.2"],
+["vts","Área VTS","Área delimitada onde o VTS presta monitoramento ativo.","—","3.2.2"],
+["vts","Centro VTS","Local onde a imagem do tráfego é exibida em tempo real.","Elementos: radar, AIS, VHF, eletro-ópticos, sensores ambientais e SGD.","3.2.2"],
+["vts","SGD","Sistema de Gerenciamento dos Dados do VTS, para a melhor imagem do tráfego.","Dados gravados sistematicamente.","3.2.2"],
+["vts","CFTV","Circuito Fechado de TV do VTS.","Alcance > 10 MN; tipo de alvo a 3 MN; forma e cor a 1 MN.","3.2.2"],
+["vts","Pontos de notificação","Posições na Área VTS onde o navio deve reportar.","—","3.2.2"],
+["vts","Atalaia","Estação da Praticagem, geralmente em terra (apoio logístico e de comunicações).","Atalaia com AIS NÃO constitui VTS (2011-Q31).","3.2.2"],
+["vts","Serviços Aliados","Serviços portuários que usam dados do VTS: CP, praticagem, rebocadores, agentes, Polícia Marítima, CHM, COMPAAz etc.","—","3.2.2"],
+["vts","VTMIS","Sistema de Gerenciamento e Informação do Tráfego de Embarcações: ampliação do VTS para vigilância portuária.","—","4.2.4"],
+// ===== GMDSS =====
+["gmdss","GMDSS","Sistema Global de Socorro e Segurança Marítima: alerta automático e rápido às autoridades SAR e recepção de MSI.","Obrigatório para navios SOLAS > 300 GT e passageiros com mais de 12, em viagem internacional.","4.1.8"],
+["gmdss","MSI","Informações de Segurança Marítima.","No Brasil: SafetyNET (CHM) e RENEC; sem NAVTEX.","4.1.8"],
+["gmdss","RCC / MRCC","Centro de Coordenação de Salvamento.","MRCC no Brasil = SALVAMAR BRASIL.","4.1.8"],
+["gmdss","SALVAMAR","Estrutura SAR brasileira: SALVAMAR BRASIL (MRCC, Rio) e as sub-regiões dos Distritos Navais.","—","4.1.8"],
+["gmdss","Chamada em área","Retransmissão do alerta só para os navios nas imediações do incidente.","Navios alertados devem contatar o RCC.","4.1.8"],
+["gmdss","SIMPLEX","Sistema em que duas estações transmitem e recebem na mesma frequência, alternando (“câmbio”).","—","4.1.8"],
+["gmdss","VHF","Faixa de 156 a 174 MHz, propagação em linha reta (alcance depende da altura das antenas).","Máx. 25 W; perto do porto 1 W; portátil 1 a 6 W.","4.1.8"],
+["gmdss","MF/HF (SSB)","Faixas de longa distância por reflexão na ionosfera; SSB é o tipo de modulação.","Alcance depende mais da propagação que da potência.","4.1.8"],
+["gmdss","DSC","Chamada Seletiva Digital em VHF/MF/HF: recebe só chamadas endereçadas ao navio.","Rotina, socorro, urgência e segurança; exige MMSI. Brasil: sem estações costeiras DSC.","4.1.8"],
+["gmdss","Telex (NBDP)","Transmissão por radioteleimpressão.","—","4.1.8"],
+["gmdss","NAVTEX","Serviço automatizado de MF para Avisos-Rádio Náuticos, avisos SAR e boletins meteorológicos.","O Brasil NÃO transmite MSI por NAVTEX.","4.1.8"],
+["gmdss","SafetyNET","Serviço internacional de difusão de MSI por satélite Inmarsat.","Meio principal de MSI onde não há NAVTEX (2011-Q65).","4.1.8"],
+["gmdss","EGC","Chamada em grupo concentrada: receptor só de recepção do Inmarsat-C para o SafetyNET.","Obrigatório fora da cobertura NAVTEX.","4.1.8"],
+["gmdss","SES Inmarsat","Estação terrena de navio do Inmarsat: satélites geoestacionários, banda L (1,5–1,6 GHz).","Cobertura ~70° N a 70° S (Área A3).","4.1.8"],
+["gmdss","Inmarsat-B","Antena parabólica; voz e dados extensos.","Sendo substituído.","4.1.8"],
+["gmdss","Inmarsat-C","Antena omnidirecional; só mensagens curtas (texto, telex, e-mail, SMS, fax).","Não é afetada pela inclinação do navio.","4.1.8"],
+["gmdss","EPIRB","Radiofarol Indicador de Posição de Emergência.","121,5 e 406 MHz (121,5 orienta os meios SAR).","4.1.8"],
+["gmdss","COSPAS-SARSAT","Programa internacional de satélites SAR: polares + geoestacionários em 406 MHz, com EPIRB.","Sinal processado pela LUT.","4.1.8"],
+["gmdss","LUT","Terminal local do usuário: estação em terra que processa os sinais do COSPAS-SARSAT.","—","4.1.8"],
+["gmdss","SART","Transponder radar flutuante de busca e salvamento, em 9 GHz (radar banda X).","Linha de 12 pontos; arcos e círculos a ~1 MN.","4.1.8"],
+["gmdss","Área A1","Cobertura de estação costeira VHF com DSC (~30 MN).","VHF DSC canal 70 e RT canal 16.","4.1.8"],
+["gmdss","Área A2","Cobertura de estação costeira MF com DSC (~100 MN), fora da A1.","MF 2182 kHz / DSC 2187,5 kHz.","4.1.8"],
+["gmdss","Área A3","Cobertura dos satélites geoestacionários Inmarsat (~70° N a 70° S), fora de A1 e A2.","No Brasil, navios na costa usam os equipamentos de A3.","4.1.8"],
+["gmdss","Área A4","Regiões polares, fora de A1, A2 e A3.","HF DSC. Navio com Iridium não tem A4.","4.1.8"],
+["gmdss","Iridium","Constelação com cobertura global; alerta de socorro bidirecional por voz direto ao RCC.","Com MES Iridium não existe Área A4.","4.1.8"],
+["gmdss","Iridium SafetyCast","Serviço do Iridium para transmissão de MSI e informações SAR.","—","4.1.8"],
+["gmdss","RENEC","Rede Nacional de Estações Costeiras (EMBRATEL).","MSI em VHF (e HF) por radiotelefonia, em português.","4.1.8"],
+];
+const CATS={gnss:"GNSS",cartas:"Cartas digitais",pi:"Paralela indexada",radar:"Radar",arpa:"ARPA",ais:"AIS",ecdis:"ECDIS",integ:"Integração a bordo",vts:"TSS e VTS",gmdss:"GMDSS"};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+let filt='all',mode='term',pool=[],deck=[],i=0,flipped=false,okc=0,badc=0;
+function chips(){const counts={};CARDS.forEach(c=>counts[c[0]]=(counts[c[0]]||0)+1);
+ const list=[['all','Todos',CARDS.length],...Object.entries(CATS).map(([k,v])=>[k,v,counts[k]||0])];
+ $('chips').innerHTML=list.map(([k,v,n])=>`<button class="chip" data-k="${k}" aria-pressed="${k===filt}">${esc(v)}<small>${n}</small></button>`).join('');
+ $('chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{filt=b.dataset.k;chips();reset(true)})}
+function hideTerm(c){let d=c[2];const t=c[1].replace(/\s*\(.*?\)/g,'').split(/\s*[·\/]\s*/);
+ t.forEach(x=>{x=x.trim();if(x.length>2){const re=new RegExp(x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');d=d.replace(re,'____')}});return d}
+function front(c){return mode==='term'
+ ?`<span class="cat">${esc(CATS[c[0]])}</span><div class="term">${esc(c[1])}</div><span class="hint">toque para ver a definição</span>`
+ :`<span class="cat">${esc(CATS[c[0]])}</span><div class="def">${esc(hideTerm(c))}</div><span class="hint">qual é o nome?</span>`}
+function back(c){return `<span class="cat">${esc(CATS[c[0]])} · item ${esc(c[4])}</span><div class="term" style="font-size:clamp(20px,5.6vw,26px)">${esc(c[1])}</div><div class="def">${esc(c[2])}</div>${c[3]&&c[3]!=='—'?`<div class="tip"><b>PARA A PROVA</b>${esc(c[3])}</div>`:''}`}
+function reset(shuffle){pool=CARDS.map((c,k)=>k).filter(k=>filt==='all'||CARDS[k][0]===filt);deck=pool.slice();
+ if(shuffle)for(let k=deck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[deck[k],deck[j]]=[deck[j],deck[k]]}
+ i=0;okc=0;badc=0;render()}
+function render(){flipped=false;$('ok').disabled=$('bad').disabled=true;
+ $('okc').textContent=okc;$('badc').textContent=badc;
+ if(i>=deck.length){$('study').innerHTML=`<div class="done"><h2>Baralho concluído</h2><p>${okc} certas na primeira tentativa de ${pool.length} cartões.</p><button class="btn" onclick="reset(true)">Recomeçar embaralhado</button></div>`;$('pos').textContent=`${pool.length} / ${pool.length}`;$('barfill').style.width='100%';return}
+ const c=CARDS[deck[i]];
+ $('study').innerHTML=`<div class="scene"><div class="card" id="card" tabindex="0" role="button" aria-label="Virar cartão"><div class="face front">${front(c)}</div><div class="face back">${back(c)}</div></div></div>`;
+ const el=$('card');el.onclick=flip;el.onkeydown=ev=>{if(ev.key===' '||ev.key==='Enter'){ev.preventDefault();flip()}};
+ $('pos').textContent=`${i+1} / ${deck.length}`;$('barfill').style.width=(100*i/Math.max(1,deck.length))+'%'}
+function flip(){flipped=!flipped;$('card').classList.toggle('flipped',flipped);if(flipped)$('ok').disabled=$('bad').disabled=false}
+$('ok').onclick=()=>{okc++;i++;render()};
+$('bad').onclick=()=>{badc++;deck.push(deck[i]);i++;render()};
+document.addEventListener('keydown',ev=>{if(ev.target.tagName==='INPUT')return;if(ev.key==='ArrowRight'&&!$('ok').disabled)$('ok').click();if(ev.key==='ArrowLeft'&&!$('bad').disabled)$('bad').click()});
+function setMode(m){mode=m;$('m-term').setAttribute('aria-pressed',m==='term');$('m-def').setAttribute('aria-pressed',m==='def');reset(true)}
+$('m-term').onclick=()=>setMode('term');$('m-def').onclick=()=>setMode('def');
+$('shuffle').onclick=()=>reset(true);$('restart').onclick=()=>reset(false);
+let rows=[];let last='';
+CARDS.forEach(c=>{if(c[0]!==last){rows.push({k:'',g:true,h:`<tr class="grp"><td colspan="3">${esc(CATS[c[0]])}</td></tr>`,cat:c[0]});last=c[0]}
+ rows.push({k:norm(c[1]+' '+c[2]+' '+c[3]),cat:c[0],h:`<tr><td class="t">${esc(c[1])}</td><td>${esc(c[2])}</td><td>${esc(c[4])}</td></tr>`})});
+function table(){const q=norm($('q').value.trim());const r=q?rows.filter(x=>!x.g&&x.k.includes(q)):rows;$('tbody').innerHTML=r.map(x=>x.h).join('');$('none').hidden=r.length>0}
+$('q').oninput=table;
+chips();reset(true);table();
+</script>
+</body>
+</html>
