@@ -106,7 +106,7 @@ td svg{width:46px;display:block}
   <header>
     <span class="eyebrow">PSCPP 2027 · Bloco VI · CIS Cap. XI</span>
     <h1>Bandeiras do CIS</h1>
-    <p class="sub">Sinais de uma letra, A a Z, e os grupos de duas letras que dizem o mesmo. Toque no cartão para virar; marque se acertou. Os erros voltam ao fim do baralho.</p>
+    <p class="sub">Sinais de uma letra, A a Z, os grupos de duas letras que dizem o mesmo, os galhardetes numerais 0–9, as três substitutas e o galhardete de resposta. Toque no cartão para virar; marque se acertou. Os erros voltam ao fim do baralho.</p>
   </header>
 
   <div class="toolbar">
@@ -115,6 +115,8 @@ td svg{width:46px;display:block}
       <button id="m-mean" aria-pressed="false">Sinal → bandeira</button>
       <button id="m-par" aria-pressed="false">Letra → 2 letras</button>
       <button id="m-rpar" aria-pressed="false">2 letras → letra</button>
+      <button id="m-pen" aria-pressed="false">Galhardetes → nome</button>
+      <button id="m-rpen" aria-pressed="false">Nome → galhardete</button>
     </div>
     <button class="btn" id="shuffle">Embaralhar</button>
     <button class="btn" id="restart">Recomeçar</button>
@@ -142,7 +144,12 @@ td svg{width:46px;display:block}
     <div class="tbl"><table><thead><tr><th>Bandeira</th><th></th><th>Phonetic</th><th>Significado</th><th>2 letras</th></tr></thead><tbody id="tbody"></tbody></table></div>
   </details>
 
-  <p class="src">Fonte: IMO, <i>International Code of Signals</i>, 2005 — Cap. XI (Sinais de uma letra) e Apêndice 2 (Tabela de bandeiras). * = sinal que, por som, só se usa conforme RIPEAM Regras 34 e 35.</p>
+  <details>
+    <summary>Tabela de consulta — galhardetes numerais, substitutas e galhardete de resposta</summary>
+    <div class="tbl"><table><thead><tr><th>Galhardete</th><th>Nome</th><th>Desenho e uso</th></tr></thead><tbody id="tbodyP"></tbody></table></div>
+  </details>
+
+  <p class="src">Fonte: IMO, <i>International Code of Signals</i>, 2005 — Caps. III, IV e V (regimento de sinais, números, substitutas e galhardete de resposta), Cap. XI (Sinais de uma letra) e Apêndice 2 (Tabela de bandeiras). * = sinal que, por som, só se usa conforme RIPEAM Regras 34 e 35.</p>
 </div>
 
 <script>
@@ -183,6 +190,47 @@ function flag(L,cls='flag'){uid++;let inner=draw[L]().replace(/id="c(\w)"/g,`id=
  const outline=(L==='A'||L==='B')?`<path d="${SW}" fill="none" stroke="#0000004d" stroke-width="1.5"/>`:`<rect x=".75" y=".75" width="148.5" height="98.5" fill="none" stroke="#0000004d" stroke-width="1.5"/>`;
  return `<svg class="${cls}" viewBox="0 0 150 100" role="img" aria-label="Bandeira ${L}">${inner}${outline}</svg>`}
 
+
+/* ===== Galhardetes numerais, substitutas e galhardete de resposta (Cap. III/V · Apêndice 2) ===== */
+const PN='M0 0L150 35L150 65L0 100Z', TRI='M0 0L150 50L0 100Z';
+const clipP=(shape,body)=>`<clipPath id="cP"><path d="${shape}"/></clipPath><g clip-path="url(#cP)">${body}</g>`;
+const crossP=(bg,fg)=>r(0,0,150,100,bg)+r(0,40,150,20,fg)+r(42,0,20,100,fg);
+const drawP={
+ '0':()=>clipP(PN,r(0,0,50,100,Y)+r(50,0,50,100,R)+r(100,0,50,100,Y)),
+ '1':()=>clipP(PN,r(0,0,150,100,W)+`<circle cx="52" cy="50" r="24" fill="${R}"/>`),
+ '2':()=>clipP(PN,r(0,0,150,100,B)+`<circle cx="52" cy="50" r="24" fill="${W}"/>`),
+ '3':()=>clipP(PN,r(0,0,50,100,R)+r(50,0,50,100,W)+r(100,0,50,100,B)),
+ '4':()=>clipP(PN,crossP(R,W)),
+ '5':()=>clipP(PN,r(0,0,75,100,Y)+r(75,0,75,100,B)),
+ '6':()=>clipP(PN,r(0,0,150,50,K)+r(0,50,150,50,W)),
+ '7':()=>clipP(PN,r(0,0,150,50,Y)+r(0,50,150,50,R)),
+ '8':()=>clipP(PN,crossP(W,R)),
+ '9':()=>clipP(PN,r(0,0,75,50,W)+r(75,0,75,50,K)+r(0,50,75,50,R)+r(75,50,75,50,Y)),
+ 'S1':()=>p(TRI,B)+p('M0 20L100 50L0 80Z',Y),
+ 'S2':()=>clipP(TRI,r(0,0,75,100,B)+r(75,0,75,100,W)),
+ 'S3':()=>clipP(TRI,r(0,0,150,100,W)+r(0,36,150,28,K)),
+ 'DCI':()=>clipP(PN,[R,W,R,W,R].map((c,i)=>r(i*30,0,30,100,c)).join(''))
+};
+function pen(k,cls='flag'){uid++;const inner=drawP[k]().replace(/id="cP"/g,`id="cP${uid}"`).replace(/url\(#cP\)/g,`url(#cP${uid})`);
+ const shape=(k[0]==='S')?TRI:PN;
+ return `<svg class="${cls}" viewBox="0 0 150 100" role="img" aria-label="${k}">${inner}<path d="${shape}" fill="none" stroke="#0000004d" stroke-width="1.5"/></svg>`}
+/* [chave, nome, palavra fonética / função, descrição, uso, gancho/pegadinha] */
+const PEN=[
+ ['1','Galhardete numeral 1','UNAONE · pron. UNAONE','Branco com disco vermelho.','Algarismos por bandeiras: números e complementos (Cap. IV, 5.1).','1 × 2 têm disco: 1 = disco VERMELHO em branco; 2 = disco BRANCO em azul.'],
+ ['2','Galhardete numeral 2','BISSOTWO · pron. BISSOTU','Azul com disco branco.','Algarismos por bandeiras (Cap. IV, 5.1).','Disco branco em azul. Não confundir com 1 (disco vermelho em branco).'],
+ ['3','Galhardete numeral 3','TERRATHREE · pron. TERRATRI','Três faixas verticais: vermelho, branco, azul (da tralha para o batente).','Algarismos por bandeiras (Cap. IV, 5.1).','Mesmas cores e ordem da bandeira T, mas em forma de galhardete.'],
+ ['4','Galhardete numeral 4','KARTEFOUR · pron. KARTEFÓR','Vermelho com cruz branca.','Algarismos por bandeiras (Cap. IV, 5.1).','4 e 8 são o inverso um do outro: 4 = cruz BRANCA em vermelho; 8 = cruz VERMELHA em branco.'],
+ ['5','Galhardete numeral 5','PANTAFIVE · pron. PANTAFAIVE','Metade amarela (tralha) e metade azul (batente), divisão vertical.','Algarismos por bandeiras (Cap. IV, 5.1).','Mesmas cores e disposição da bandeira K, mas em galhardete.'],
+ ['6','Galhardete numeral 6','SOXISIX · pron. SOXISIX','Metade preta em cima, branca embaixo.','Algarismos por bandeiras (Cap. IV, 5.1).','6 e 7 são divididos na horizontal: 6 = preto sobre branco; 7 = amarelo sobre vermelho.'],
+ ['7','Galhardete numeral 7','SETTESEVEN · pron. SETESEVEN','Metade amarela em cima, vermelha embaixo.','Algarismos por bandeiras (Cap. IV, 5.1).','Amarelo sobre vermelho. O 6 é preto sobre branco.'],
+ ['8','Galhardete numeral 8','OKTOEIGHT · pron. OKTOEITE','Branco com cruz vermelha.','Algarismos por bandeiras (Cap. IV, 5.1).','Cruz vermelha em branco — o inverso do 4.'],
+ ['9','Galhardete numeral 9','NOVENINE · pron. NOVENAINE','Quatro quartos: branco (alto, tralha), preto (alto, batente), vermelho (baixo, tralha), amarelo (baixo, batente).','Algarismos por bandeiras (Cap. IV, 5.1).','O único esquartelado entre os numerais.'],
+ ['0','Galhardete numeral 0','NADAZERO · pron. NADAZERO','Amarelo com faixa vertical vermelha no meio (amarelo-vermelho-amarelo).','Algarismos por bandeiras (Cap. IV, 5.1).','Zero fecha a série: amarelo-vermelho-amarelo.'],
+ ['S1','1ª substituta','Repete a 1ª bandeira da classe','Triangular: azul com triângulo amarelo junto à tralha.','Repete a PRIMEIRA bandeira, contada de cima, da classe (letras ou numerais) que imediatamente a precede (Cap. V, 6.1). Ex.: VV = V + 1ª substituta.','Cada substituta só pode ser usada uma vez no mesmo grupo. O galhardete de resposta usado como vírgula decimal é desconsiderado na contagem.'],
+ ['S2','2ª substituta','Repete a 2ª bandeira da classe','Triangular: metade azul (tralha) e metade branca (batente).','Repete a SEGUNDA bandeira da classe que a precede. Ex.: L2330 = L · 2 · 3 · 2ª substituta · 0 (a 2ª substituta segue um numeral e repete o 2º numeral, o 3).','A contagem é dentro da CLASSE: em L2330, conta-se a partir do 1º numeral (2), não da letra L.'],
+ ['S3','3ª substituta','Repete a 3ª bandeira da classe','Triangular: branca com faixa horizontal preta.','Repete a TERCEIRA bandeira da classe que a precede. Ex.: 1100 = 1 · 1ª substituta · 0 · 3ª substituta.','Em 1100, o segundo 1 é a 1ª substituta e o segundo 0 é a 3ª (repete o 3º galhardete, o 0).'],
+ ['DCI','Galhardete de resposta (do código)','Distintivo do Código Internacional — DCI','Faixas verticais vermelho-branco-vermelho-branco-vermelho.','Resposta: A MEIO = sinal avistado; ATOPETADO = entendido. A transmissora o iça isolado após a última içada = sinal completo. Também é a vírgula decimal em números e, içado por navio de guerra, indica comunicação pelo CIS com navio mercante (Cap. V, 3, 4, 5, 8).','Não consegue distinguir o sinal → mantém o galhardete A MEIO. Distingue mas não entende → ZL (ou ZQ, se parece mal codificado).']
+];
 const D=[
  ['A','Alfa',0,'I have a diver down; keep well clear at slow speed.','Tenho mergulhador n’água; mantenha-se bem afastado e a baixa velocidade.','Única bandeira de cauda (com a B). Branco e azul = mergulhador.'],
  ['B','Bravo',1,'I am taking in, or discharging, or carrying dangerous goods.','Estou carregando, descarregando ou transportando carga perigosa.','Vermelha e de cauda. Não confundir com J (incêndio + carga perigosa).'],
@@ -233,7 +281,8 @@ const EQ={
 const EQL={exato:'Equivalente exato',parcial:'Equivalente parcial',falso:'Falso gêmeo'};
 let BASE=26,mode='flag',deck=[],i=0,ok=0,bad=0,flipped=false;
 const $=id=>document.getElementById(id);
-function base(){return (mode==='par'||mode==='rpar')?D.map((d,k)=>EQ[d[0]]?k:-1).filter(k=>k>=0):D.map((_,k)=>k)}
+function isPen(){return mode==='pen'||mode==='rpen'}
+function base(){if(isPen())return PEN.map((_,k)=>k);return (mode==='par'||mode==='rpar')?D.map((d,k)=>EQ[d[0]]?k:-1).filter(k=>k>=0):D.map((_,k)=>k)}
 function reset(shuffle){deck=base();BASE=deck.length;if(shuffle)for(let k=deck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[deck[k],deck[j]]=[deck[j],deck[k]]}i=0;ok=0;bad=0;render()}
 function backHTML(d){return `<div class="head">${flag(d[0],'flag sm')}<div><div class="letter">${d[0]}</div><div class="phon">${d[1].toUpperCase()}</div>${d[2]?'<span class="snd">* som: RIPEAM 34/35</span>':''}</div></div>
  <p class="en">${d[3]}</p><p class="pt"><b>PT:</b> ${d[4]}</p><div class="trap"><strong>Banca</strong>${d[5]}</div>${eqHTML(d[0])}`}
@@ -241,6 +290,8 @@ function eqHTML(L){const e=EQ[L];if(!e)return '<div class="eq"><strong>2 letras<
  return `<div class="eq ${e[0]}"><strong>2 letras · ${EQL[e[0]]}</strong><b class="cd">${e[1]}</b> — ${e[2]}<br><span style="color:var(--muted)">${e[3]}</span></div>`}
 function parBack(d){const e=EQ[d[0]];return `<div class="head">${flag(d[0],'flag sm')}<div><div class="letter">${d[0]} ↔ ${e[1]}</div><div class="phon">${EQL[e[0]].toUpperCase()}</div></div></div>
  <p class="en">${d[3]}</p><p class="pt"><b>${d[0]}:</b> ${d[4]}</p><p class="pt"><b>${e[1]}:</b> ${e[2]}</p><div class="trap"><strong>Para lembrar</strong>${e[3]}</div>`}
+function penBack(q){return `<div class="head">${pen(q[0],'flag sm')}<div><div class="letter" style="font-size:30px">${q[1]}</div><div class="phon">${q[2].toUpperCase()}</div></div></div>
+ <p class="pt"><b>Desenho:</b> ${q[3]}</p><p class="pt"><b>Uso:</b> ${q[4]}</p><div class="trap"><strong>Banca</strong>${q[5]}</div>`}
 function render(){
  const total=deck.length;
  $('okc').textContent=ok;$('badc').textContent=bad;
@@ -250,7 +301,12 @@ function render(){
   $('study').innerHTML=`<div class="face" style="position:static;min-height:300px"><div class="done"><span class="eyebrow">Baralho concluído</span><div class="score">${ok} / ${BASE}</div><p class="sub">${bad?bad+' erro(s) revisado(s) ao longo do caminho.':'Nenhum erro. Agora tente o outro modo.'}</p><button class="btn" id="again">Recomeçar embaralhado</button></div></div>`;
   $('again').onclick=()=>{restoreStudy();reset(true)};$('grade').hidden=true;return}
  $('grade').hidden=false;
- const d=D[deck[i]];$('pos').textContent=`${i+1} / ${total}`;
+ $('pos').textContent=`${i+1} / ${total}`;
+ if(isPen()){const q=PEN[deck[i]];
+  $('front').innerHTML=mode==='pen'?`${pen(q[0])}<span class="hint">QUE GALHARDETE É ESTE? PARA QUE SERVE?</span>`
+   :`<span class="hint">COMO É ESTE GALHARDETE?</span><p class="q-en">${q[1]}</p>`;
+  $('back').innerHTML=penBack(q);return}
+ const d=D[deck[i]];
  const e=EQ[d[0]];
  if(mode==='par'){$('front').innerHTML=`${flag(d[0])}<div class="letter" style="font-size:34px">${d[0]}</div><span class="hint">QUAL GRUPO DE 2 LETRAS? EXATO, PARCIAL OU FALSO?</span>`;$('back').innerHTML=parBack(d);return}
  if(mode==='rpar'){$('front').innerHTML=`<div class="letter" style="font-size:44px;font-family:var(--mono)">${e[1]}</div><p class="q-en" style="font-size:15px">${e[2]}</p><span class="hint">QUAL SINAL DE UMA LETRA?</span>`;$('back').innerHTML=parBack(d);return}
@@ -265,10 +321,11 @@ $('ok').onclick=()=>{ok++;i++;render()};
 $('bad').onclick=()=>{bad++;deck.push(deck[i]);i++;render()};
 $('shuffle').onclick=()=>{restoreStudy();reset(true)};
 $('restart').onclick=()=>{restoreStudy();reset(false)};
-function setMode(m){mode=m;['flag','mean','par','rpar'].forEach(x=>$('m-'+x).setAttribute('aria-pressed',m===x));restoreStudy();reset(true)}
-$('m-flag').onclick=()=>setMode('flag');$('m-mean').onclick=()=>setMode('mean');$('m-par').onclick=()=>setMode('par');$('m-rpar').onclick=()=>setMode('rpar');
+function setMode(m){mode=m;['flag','mean','par','rpar','pen','rpen'].forEach(x=>$('m-'+x).setAttribute('aria-pressed',m===x));restoreStudy();reset(true)}
+$('m-flag').onclick=()=>setMode('flag');$('m-mean').onclick=()=>setMode('mean');$('m-par').onclick=()=>setMode('par');$('m-rpar').onclick=()=>setMode('rpar');$('m-pen').onclick=()=>setMode('pen');$('m-rpen').onclick=()=>setMode('rpen');
 document.addEventListener('keydown',e=>{if(!flipped)return;if(e.key==='ArrowRight')$('ok').click();if(e.key==='ArrowLeft')$('bad').click()});
 $('tbody').innerHTML=D.map(d=>`<tr><td>${flag(d[0],'')}</td><td class="l">${d[0]}${d[2]?'*':''}</td><td><span class="phon">${d[1]}</span></td><td>${d[3]}<br><span class="pt">${d[4]}</span></td><td class="l" style="font-size:14px">${EQ[d[0]]?EQ[d[0]][1]+'<br><span class="pt" style="font-size:11px">'+EQ[d[0]][0]+'</span>':'—'}</td></tr>`).join('');
+$('tbodyP').innerHTML=PEN.map(q=>`<tr><td>${pen(q[0],'')}</td><td class="l" style="font-size:15px">${q[1]}<br><span class="phon" style="font-size:11px">${q[2]}</span></td><td>${q[3]}<br><span class="pt">${q[4]}</span></td></tr>`).join('');
 bindCard();reset(false);
 </script>
 </body>
