@@ -44,7 +44,7 @@ h1{font-family:var(--display);font-size:clamp(26px,7vw,34px);line-height:1.1;mar
 .sub{color:var(--muted);margin:0;font-size:14px}
 
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .seg button{border:0;background:transparent;color:var(--muted);padding:7px 12px;font:500 13px var(--body);cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 13px;font:500 13px var(--body);cursor:pointer}
@@ -74,7 +74,9 @@ h1{font-family:var(--display);font-size:clamp(26px,7vw,34px);line-height:1.1;mar
 .pt{margin:0;color:var(--muted);font-size:14px}
 .pt b{color:var(--ink);font-weight:600}
 .trap{border-left:3px solid var(--gold);background:var(--gold-soft);padding:9px 12px;border-radius:0 8px 8px 0;font-size:13.5px}
-.trap strong{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:2px}
+.eq{border-left:3px solid var(--teal);background:#e9f3f1;padding:9px 12px;border-radius:0 8px 8px 0;font-size:13.5px}
+.eq.falso{border-left-color:#9E3B2E;background:#fbeeeb}
+.eq strong,.trap strong{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:2px}
 
 .grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grade button{padding:13px;border-radius:10px;font:600 15px var(--body);cursor:pointer;border:1.5px solid}
@@ -104,13 +106,15 @@ td svg{width:46px;display:block}
   <header>
     <span class="eyebrow">PSCPP 2027 · Bloco VI · CIS Cap. XI</span>
     <h1>Bandeiras do CIS</h1>
-    <p class="sub">Sinais de uma letra, A a Z. Toque no cartão para virar; marque se acertou. Os erros voltam ao fim do baralho.</p>
+    <p class="sub">Sinais de uma letra, A a Z, e os grupos de duas letras que dizem o mesmo. Toque no cartão para virar; marque se acertou. Os erros voltam ao fim do baralho.</p>
   </header>
 
   <div class="toolbar">
     <div class="seg" role="group" aria-label="Modo">
       <button id="m-flag" aria-pressed="true">Bandeira → sinal</button>
       <button id="m-mean" aria-pressed="false">Sinal → bandeira</button>
+      <button id="m-par" aria-pressed="false">Letra → 2 letras</button>
+      <button id="m-rpar" aria-pressed="false">2 letras → letra</button>
     </div>
     <button class="btn" id="shuffle">Embaralhar</button>
     <button class="btn" id="restart">Recomeçar</button>
@@ -135,7 +139,7 @@ td svg{width:46px;display:block}
 
   <details>
     <summary>Tabela de consulta A–Z</summary>
-    <div class="tbl"><table><thead><tr><th>Bandeira</th><th></th><th>Phonetic</th><th>Significado</th></tr></thead><tbody id="tbody"></tbody></table></div>
+    <div class="tbl"><table><thead><tr><th>Bandeira</th><th></th><th>Phonetic</th><th>Significado</th><th>2 letras</th></tr></thead><tbody id="tbody"></tbody></table></div>
   </details>
 
   <p class="src">Fonte: IMO, <i>International Code of Signals</i>, 2005 — Cap. XI (Sinais de uma letra) e Apêndice 2 (Tabela de bandeiras). * = sinal que, por som, só se usa conforme RIPEAM Regras 34 e 35.</p>
@@ -208,21 +212,48 @@ const D=[
  ['Z','Zulu',1,'I require a tug. (Fishing vessels near fishing grounds: “I am shooting nets”.)','Solicito rebocador. Barcos de pesca: “Estou lançando redes”.','Quatro triângulos: amarelo, azul, vermelho, preto.']
 ];
 
-let mode='flag',deck=[],i=0,ok=0,bad=0,flipped=false;
+const EQ={
+ B:['exato','SW','Estou carregando, descarregando ou transportando carga perigosa.','Família Carga (Diversos).'],
+ D:['exato','RU','Mantenha-se ao largo; estou manobrando com dificuldade.','Os quatro de manobra caem em R e S: D→RU · X→RT · L→SO · M→SP 1.'],
+ L:['exato','SO','Pare imediatamente seu navio.','Os quatro de manobra caem em R e S: D→RU · X→RT · L→SO · M→SP 1.'],
+ M:['exato','SP 1','Meu navio está com as máquinas paradas e sem seguimento.','Sem o “1”, SP = “quebre o seguimento do seu navio”.'],
+ O:['exato','GW','Homem ao mar, solicito providências para socorrê-lo.','Família Busca e salvamento.'],
+ Q:['exato','ZS','O estado sanitário do meu navio é bom e peço livre prática.','Família Regulamento sanitário (Z…: ZS–ZZ).'],
+ S:['exato','QI 1','Minhas máquinas estão dando atrás.','Sem o “1”, QI = “estou dando atrás” (o navio); QI 1 = as máquinas.'],
+ U:['exato','NF','Você se dirige para um perigo.','Família Perigos à navegação (NF 1 acrescenta risco de radiação).'],
+ X:['exato','RT','Suspenda a execução do que está fazendo e observe meus sinais.','Os quatro de manobra caem em R e S: D→RU · X→RT · L→SO · M→SP 1.'],
+ Y:['exato','RB','Estou arrastando meu ferro.','Y = RB ≠ RC (garrando) ≠ QV (estou fundeando).'],
+ Z:['exato','KF','Solicito rebocador (ou … rebocadores).','Família Reboque (KF abre o bloco KF–LJ).'],
+ J:['parcial','IT 1','Tenho incêndio a bordo e transporto carga perigosa; mantenha-se bem afastado.','Parcial: J também cobre VAZAMENTO de carga perigosa; IT 1 não. Sem o “1”, IT = só “tenho incêndio a bordo”.'],
+ F:['parcial','DV 1','Estou à matroca.','Parcial: DV 1 não tem o “comunique-se comigo” de F.'],
+ A:['parcial','IR','Operações submarinas; mantenha-se afastado e a baixa velocidade.','Só parecido: o CIS não remete A a IR.'],
+ V:['falso','CB','Solicito auxílio imediato.','Falso gêmeo: V é auxílio genérico; CB acrescenta “imediato”.'],
+ W:['falso','MAA','Solicito assistência médica urgente (Seção Médica).','Falso gêmeo: W não é urgente; MAA é, e tem três letras.']
+};
+const EQL={exato:'Equivalente exato',parcial:'Equivalente parcial',falso:'Falso gêmeo'};
+let BASE=26,mode='flag',deck=[],i=0,ok=0,bad=0,flipped=false;
 const $=id=>document.getElementById(id);
-function reset(shuffle){deck=D.map((_,k)=>k);if(shuffle)for(let k=deck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[deck[k],deck[j]]=[deck[j],deck[k]]}i=0;ok=0;bad=0;render()}
+function base(){return (mode==='par'||mode==='rpar')?D.map((d,k)=>EQ[d[0]]?k:-1).filter(k=>k>=0):D.map((_,k)=>k)}
+function reset(shuffle){deck=base();BASE=deck.length;if(shuffle)for(let k=deck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[deck[k],deck[j]]=[deck[j],deck[k]]}i=0;ok=0;bad=0;render()}
 function backHTML(d){return `<div class="head">${flag(d[0],'flag sm')}<div><div class="letter">${d[0]}</div><div class="phon">${d[1].toUpperCase()}</div>${d[2]?'<span class="snd">* som: RIPEAM 34/35</span>':''}</div></div>
- <p class="en">${d[3]}</p><p class="pt"><b>PT:</b> ${d[4]}</p><div class="trap"><strong>Banca</strong>${d[5]}</div>`}
+ <p class="en">${d[3]}</p><p class="pt"><b>PT:</b> ${d[4]}</p><div class="trap"><strong>Banca</strong>${d[5]}</div>${eqHTML(d[0])}`}
+function eqHTML(L){const e=EQ[L];if(!e)return '<div class="eq"><strong>2 letras</strong>Sem par de duas letras na Seção Geral.</div>';
+ return `<div class="eq ${e[0]}"><strong>2 letras · ${EQL[e[0]]}</strong><b class="cd">${e[1]}</b> — ${e[2]}<br><span style="color:var(--muted)">${e[3]}</span></div>`}
+function parBack(d){const e=EQ[d[0]];return `<div class="head">${flag(d[0],'flag sm')}<div><div class="letter">${d[0]} ↔ ${e[1]}</div><div class="phon">${EQL[e[0]].toUpperCase()}</div></div></div>
+ <p class="en">${d[3]}</p><p class="pt"><b>${d[0]}:</b> ${d[4]}</p><p class="pt"><b>${e[1]}:</b> ${e[2]}</p><div class="trap"><strong>Para lembrar</strong>${e[3]}</div>`}
 function render(){
  const total=deck.length;
  $('okc').textContent=ok;$('badc').textContent=bad;
- $('barfill').style.width=(D.length?Math.min(100,ok/D.length*100):0)+'%';
+ $('barfill').style.width=(BASE?Math.min(100,ok/BASE*100):0)+'%';
  $('card').classList.remove('flipped');flipped=false;$('ok').disabled=$('bad').disabled=true;
  if(i>=total){$('pos').textContent='Fim';
-  $('study').innerHTML=`<div class="face" style="position:static;min-height:300px"><div class="done"><span class="eyebrow">Baralho concluído</span><div class="score">${ok} / 26</div><p class="sub">${bad?bad+' erro(s) revisado(s) ao longo do caminho.':'Nenhum erro. Agora tente o outro modo.'}</p><button class="btn" id="again">Recomeçar embaralhado</button></div></div>`;
+  $('study').innerHTML=`<div class="face" style="position:static;min-height:300px"><div class="done"><span class="eyebrow">Baralho concluído</span><div class="score">${ok} / ${BASE}</div><p class="sub">${bad?bad+' erro(s) revisado(s) ao longo do caminho.':'Nenhum erro. Agora tente o outro modo.'}</p><button class="btn" id="again">Recomeçar embaralhado</button></div></div>`;
   $('again').onclick=()=>{restoreStudy();reset(true)};$('grade').hidden=true;return}
  $('grade').hidden=false;
  const d=D[deck[i]];$('pos').textContent=`${i+1} / ${total}`;
+ const e=EQ[d[0]];
+ if(mode==='par'){$('front').innerHTML=`${flag(d[0])}<div class="letter" style="font-size:34px">${d[0]}</div><span class="hint">QUAL GRUPO DE 2 LETRAS? EXATO, PARCIAL OU FALSO?</span>`;$('back').innerHTML=parBack(d);return}
+ if(mode==='rpar'){$('front').innerHTML=`<div class="letter" style="font-size:44px;font-family:var(--mono)">${e[1]}</div><p class="q-en" style="font-size:15px">${e[2]}</p><span class="hint">QUAL SINAL DE UMA LETRA?</span>`;$('back').innerHTML=parBack(d);return}
  $('front').innerHTML=mode==='flag'?`${flag(d[0])}<span class="hint">QUE SINAL É ESTE?</span>`
   :`<span class="hint">QUAL BANDEIRA?</span><p class="q-en">${d[3]}</p>`;
  $('back').innerHTML=backHTML(d);
@@ -234,10 +265,10 @@ $('ok').onclick=()=>{ok++;i++;render()};
 $('bad').onclick=()=>{bad++;deck.push(deck[i]);i++;render()};
 $('shuffle').onclick=()=>{restoreStudy();reset(true)};
 $('restart').onclick=()=>{restoreStudy();reset(false)};
-function setMode(m){mode=m;$('m-flag').setAttribute('aria-pressed',m==='flag');$('m-mean').setAttribute('aria-pressed',m==='mean');restoreStudy();reset(true)}
-$('m-flag').onclick=()=>setMode('flag');$('m-mean').onclick=()=>setMode('mean');
+function setMode(m){mode=m;['flag','mean','par','rpar'].forEach(x=>$('m-'+x).setAttribute('aria-pressed',m===x));restoreStudy();reset(true)}
+$('m-flag').onclick=()=>setMode('flag');$('m-mean').onclick=()=>setMode('mean');$('m-par').onclick=()=>setMode('par');$('m-rpar').onclick=()=>setMode('rpar');
 document.addEventListener('keydown',e=>{if(!flipped)return;if(e.key==='ArrowRight')$('ok').click();if(e.key==='ArrowLeft')$('bad').click()});
-$('tbody').innerHTML=D.map(d=>`<tr><td>${flag(d[0],'')}</td><td class="l">${d[0]}${d[2]?'*':''}</td><td><span class="phon">${d[1]}</span></td><td>${d[3]}<br><span class="pt">${d[4]}</span></td></tr>`).join('');
+$('tbody').innerHTML=D.map(d=>`<tr><td>${flag(d[0],'')}</td><td class="l">${d[0]}${d[2]?'*':''}</td><td><span class="phon">${d[1]}</span></td><td>${d[3]}<br><span class="pt">${d[4]}</span></td><td class="l" style="font-size:14px">${EQ[d[0]]?EQ[d[0]][1]+'<br><span class="pt" style="font-size:11px">'+EQ[d[0]][0]+'</span>':'—'}</td></tr>`).join('');
 bindCard();reset(false);
 </script>
 </body>
