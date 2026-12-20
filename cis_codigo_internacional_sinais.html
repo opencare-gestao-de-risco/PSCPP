@@ -43,6 +43,7 @@
 
   main{padding:34px 0 70px}
   section.bloco{margin-bottom:42px;scroll-margin-top:64px}
+  #tabelas,#tabelas h4[id]{scroll-margin-top:120px}
   h2.sec{font-size:25px;color:var(--verde);margin:0 0 6px;display:flex;align-items:baseline;gap:12px}
   h2.sec .n{font-family:'Trebuchet MS',sans-serif;font-size:14px;font-weight:bold;color:var(--ouro);letter-spacing:.10em;white-space:nowrap}
   h2.sec + .lede{color:var(--mute);font-size:15.5px;margin:0 0 20px;border-bottom:2px solid var(--linha);padding-bottom:14px}
@@ -193,6 +194,7 @@
     <a href="#letras">Letra única ▶</a>
     <a href="#equivalencias">Letra × 2 letras ▶</a>
     <a href="#xii">Cap. XII</a>
+    <a href="#tabelas">Tabelas I·II·III</a>
     <a href="#regras">Regras e procedurais</a>
     <a href="#apendices">Apêndices 1·2·4</a>
     <a href="#geral">Seção Geral ▶</a>
@@ -386,10 +388,10 @@
     <tr class="p2"><td class="cod">V</td><td>1 ou mais algarismos</td><td>Velocidade em km/h</td><td><b>V</b>elocity</td></tr>
     <tr class="p2"><td class="cod">Z</td><td>4 algarismos</td><td>Hora UTC</td><td><b>Z</b>ulu</td></tr>
   </table></div>
-  <div class="box key">
-    <h4>Tabela I — complemento de K, YO–YT, ZF, ZI–ZK</h4>
+  <div class="box key" id="tabelas">
+    <h4 id="tabela1">Tabela I — complemento de K, YO–YT, ZF, ZI–ZK</h4>
     <p><strong>1</strong> Morse por bandeirolas ou braços · <strong>2</strong> alto-falante (megafone) · <strong>3</strong> Morse por lâmpada · <strong>4</strong> sinais sonoros. Ex.: <span class="cod">K4</span> = desejo comunicar-me por sinais sonoros.</p>
-    <h4>Tabela II — complemento de CC, CD (o que solicito) <span class="tag t-decorar">DECORAR</span></h4>
+    <h4 id="tabela2">Tabela II — complemento de CC e CD (o que solicito) <span class="tag t-decorar">DECORAR</span></h4>
     <div class="tblwrap"><table>
       <tr><th class="center">Nº</th><th>Table II (IMO, en)</th><th>Tradução</th><th class="center">Nº</th><th>Table II (IMO, en)</th><th>Tradução</th></tr>
       <tr><td class="cod center">0</td><td><em>Water</em></td><td>Água</td><td class="cod center">5</td><td><em>Medical assistance</em></td><td>Assistência médica</td></tr>
@@ -399,7 +401,24 @@
       <tr><td class="cod center">4</td><td><em>Fire-fighting equipment</em></td><td>Combate a incêndio</td><td class="cod center">9</td><td><em>Ice-breaker</em></td><td>Quebra-gelo</td></tr>
     </table></div>
     <p style="font-size:13.5px">Ex.: <span class="cod">CD4</span> = solicito equipamento de combate a incêndio · <span class="cod">CC</span> + complemento = estou em perigo na posição… e solicito auxílio imediato (o que preciso). Gancho da ordem: <strong>sobreviver → combater → evacuar</strong> — primeiro o básico (água, provisões, combustível), depois o controle de avaria (bombas, incêndio), depois pessoas e salvamento (médico, reboque, embarcação, navio de espera, quebra-gelo).</p>
-    <h4>Tabela III — direções (MJ, MT, NB e outros)</h4>
+    <div class="tblwrap"><table>
+      <tr><th class="center">Nº</th><th>CC + nº — <em>em perigo na posição… e solicito auxílio imediato:</em></th><th>CD + nº — <em>solicito o que se segue:</em></th></tr>
+      <tr><td class="cod center">0</td><td><span class="cod">CC 0</span> água</td><td><span class="cod">CD 0</span> água</td></tr>
+      <tr><td class="cod center">1</td><td><span class="cod">CC 1</span> provisões</td><td><span class="cod">CD 1</span> provisões</td></tr>
+      <tr><td class="cod center">2</td><td><span class="cod">CC 2</span> combustível</td><td><span class="cod">CD 2</span> combustível</td></tr>
+      <tr><td class="cod center">3</td><td><span class="cod">CC 3</span> equipamento de bombeamento</td><td><span class="cod">CD 3</span> equipamento de bombeamento</td></tr>
+      <tr><td class="cod center">4</td><td><span class="cod">CC 4</span> combate a incêndio</td><td><span class="cod">CD 4</span> combate a incêndio <em>(exemplo oficial do Cap. I)</em></td></tr>
+      <tr><td class="cod center">5</td><td><span class="cod">CC 5</span> assistência médica</td><td><span class="cod">CD 5</span> assistência médica</td></tr>
+      <tr><td class="cod center">6</td><td><span class="cod">CC 6</span> reboque</td><td><span class="cod">CD 6</span> reboque</td></tr>
+      <tr><td class="cod center">7</td><td><span class="cod">CC 7</span> embarcação de sobrevivência</td><td><span class="cod">CD 7</span> embarcação de sobrevivência</td></tr>
+      <tr><td class="cod center">8</td><td><span class="cod">CC 8</span> navio para ficar à espera</td><td><span class="cod">CD 8</span> navio para ficar à espera</td></tr>
+      <tr><td class="cod center">9</td><td><span class="cod">CC 9</span> quebra-gelo</td><td><span class="cod">CD 9</span> quebra-gelo <em>(remissão oficial na rubrica Quebra-gelo)</em></td></tr>
+    </table></div>
+    <div class="box trap" style="margin:12px 0 4px">
+      <h4>CC × CD × CB <span class="tag t-banca">BANCA</span></h4>
+      <p><span class="cod">CC</span> = estou <strong>em perigo</strong>, dou a <strong>posição</strong> e peço auxílio <strong>imediato</strong>; o complemento diz <em>o quê</em>. · <span class="cod">CD</span> = simples <strong>pedido</strong>, sem declarar perigo nem posição. · <span class="cod">CB1–CB8</span> = auxílio imediato com o <strong>motivo</strong> (banda, governo, motim, encalhe, matroca, incêndio, água aberta, eixo) — esses números são do próprio CB, <strong>não</strong> da Tabela II. Ex.: <span class="cod">CB 6</span> = auxílio imediato, estou com incêndio · <span class="cod">CC 4</span> = em perigo, preciso de combate a incêndio · <span class="cod">CD 4</span> = solicito combate a incêndio. A Tabela II também completa <span class="cod">TZ</span> (você pode oferecer ajuda?), da rubrica Pesca, fora do recorte.</p>
+    </div>
+    <h4 id="tabela3">Tabela III — direções (MJ, MT, NB e outros)</h4>
     <p><strong>0</strong> desconhecida/calma · <strong>1</strong> NE · <strong>2</strong> E · <strong>3</strong> SE · <strong>4</strong> S · <strong>5</strong> SW · <strong>6</strong> W · <strong>7</strong> NW · <strong>8</strong> N · <strong>9</strong> todas/variável. Gancho: gira no sentido horário a partir de NE e termina no Norte (8). <span class="tag t-duvida">DÚVIDA</span> A edição DPC traz "7 Nordeste" — é erro de impressão; pela sequência, 7 = Noroeste.</p>
   </div>
 </section>
@@ -495,7 +514,7 @@
     <tr><th>Bandeira</th><th>Descrição</th><th>Bandeira</th><th>Descrição</th></tr>
     <tbody id="bandBody"></tbody>
   </table></div>
-  <p style="font-size:13.5px;color:var(--mute)">O regimento completa-se com 10 galhardetes numerais (0–9), 3 substitutas (cornetas) e o galhardete do código/de resposta. <span class="tag t-duvida">DÚVIDA</span> As cores dos galhardetes e substitutas não estão legíveis no arquivo-base; conferir na edição IMO.</p>
+  <p style="font-size:13.5px;color:var(--mute)">O regimento completa-se com 10 galhardetes numerais (0–9), 3 substitutas (cornetas) e o galhardete do código/de resposta. Desenhos e cores no baralho <a href="cis_bandeiras_flashcards.html">Bandeiras do CIS</a> (modos "Galhardetes → nome" e "Nome → galhardete"). <span class="tag t-duvida">DÚVIDA</span> As cores não estão legíveis no arquivo-base; foram tiradas de referência externa — conferir na edição IMO.</p>
 
   <div class="box key">
     <h4>Apêndice 4 — Procedimentos radiotelefônicos <span class="tag t-banca">BANCA</span> <span class="tag t-decorar">DECORAR</span></h4>
@@ -860,9 +879,11 @@ CB5|Solicito auxílio imediato; estou à matroca.|1
 CB6|Solicito auxílio imediato; estou com incêndio a bordo.|3|Apêndice 4 · 2008-Q1
 CB7|Solicito auxílio imediato; estou com água aberta.|1
 CB8|Solicito auxílio imediato; tenho o eixo propulsor partido.|1
-CC|Estou (ou o navio indicado está) em perigo na lat… long… (ou marcação e distância de lugar indicado) e solicito auxílio imediato (complementos da Tabela II, se necessário).|2|CC = posição + perigo
+CC|Estou (ou o navio indicado está) em perigo na lat… long… (ou marcação e distância de lugar indicado) e solicito auxílio imediato (complementos da Tabela II, se necessário).|2|CC = posição + perigo · complemento = o que preciso (<a href="#tabela2">Tabela II</a>)
+=CC 0–9|com o complemento da <a href="#tabela2">Tabela II</a>: 0 água · 1 provisões · 2 combustível · 3 bombeamento · 4 combate a incêndio · 5 assistência médica · 6 reboque · 7 embarcação de sobrevivência · 8 navio à espera · 9 quebra-gelo. Ex.: CC 6 = em perigo na posição… e solicito auxílio imediato: reboque. ≠ CB1–CB8 (números do próprio CB = motivo).
 =V|Solicito auxílio. (letra única)
-CD|Solicito o que se segue… (complementos da Tabela II).|2|CD4 = combate a incêndio
+CD|Solicito o que se segue… (complementos da Tabela II).|2|CD4 = combate a incêndio · sem declarar perigo (<a href="#tabela2">Tabela II</a>)
+=CD 0–9|com o complemento da <a href="#tabela2">Tabela II</a>: 0 água · 1 provisões · 2 combustível · 3 bombeamento · 4 combate a incêndio · 5 assistência médica · 6 reboque · 7 embarcação de sobrevivência · 8 navio à espera · 9 quebra-gelo. Ex.: CD 5 = solicito assistência médica.
 =W|Solicito assistência médica. (letra única)
 CE|Tentarei obter para você o auxílio necessário.|1
 CF|Os sinais do navio/aeronave que pede auxílio provêm da marcação… tomada de mim (lat… long…, se necessário).|1
@@ -1615,7 +1636,7 @@ function showCard(){var el=document.getElementById('fcCard');el.classList.remove
  document.getElementById('fcFm').textContent=FAMNOME[c.fam]+(c.p===3?" · já cobrado":(c.p===2?" · alto potencial":""));
  document.getElementById('fcEn').textContent=c.en||"";
  document.getElementById('fcTx').textContent=c.x;
- document.getElementById('fcGk').textContent=c.g?("↳ "+c.g):"";
+ document.getElementById('fcGk').textContent=c.g?("↳ "+c.g.replace(/<[^>]+>/g,"")):"";
  var nSab=CARDS.filter(function(x){return SAB[x.id];}).length;
  info.textContent="Carta "+(di+1)+" de "+DECK.length+" pendentes · "+nSab+" marcadas como sabidas no total";}
 function fcNext(){if(!DECK.length)return;di=(di+1)%DECK.length;showCard();}
