@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="CIS — consulta rápida: sinais de uma letra e seus equivalentes de duas letras na Seção Geral.">
+<meta name="theme-color" content="#0D3D36">
+<title>CIS — Letra única × duas letras</title>
+<style>
+  :root{
+    --verde:#0D3D36; --verde2:#1A7A6E; --ouro:#C8A84B; --creme:#F4EFE2;
+    --card:#FCFAF4; --linha:#E5DCC6; --tinta:#16302B; --mute:#7a6f55;
+    --amarelo:#FFF1A6; --ambar:#F2C879; --roxo:#6B4E8E; --vermelho:#9E3B2E;
+    --azul:#2C5F8A; --mar:#3a7bb5; --verde-ok:#2E7D52;
+    --sombra:0 2px 14px rgba(13,61,54,.10); --sombra2:0 10px 34px rgba(13,61,54,.18);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:rgba(200,168,75,.25)}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--creme);color:var(--tinta);font-family:Georgia,'Times New Roman',serif;line-height:1.62;
+    padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+  a{color:var(--verde2)}
+
+  header.hero{background:
+      radial-gradient(circle at 85% 12%,rgba(200,168,75,.20),transparent 45%),
+      linear-gradient(160deg,var(--verde) 0%,#0a322c 62%,#082822 100%);
+    color:var(--creme);padding:42px 0 36px;border-bottom:4px solid var(--ouro)}
+  .eyebrow{font-family:'Trebuchet MS',sans-serif;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--ouro);font-weight:bold;margin:0 0 12px}
+  .hero h1{font-size:32px;line-height:1.14;margin:0 0 10px;font-weight:normal;letter-spacing:-.4px}
+  .hero h1 em{color:var(--ouro);font-style:normal}
+  .hero .sub{font-size:17px;color:#cfe3df;max-width:730px;margin:0 0 18px}
+  .hero .src{font-family:'Trebuchet MS',sans-serif;font-size:12.5px;color:#a9c8c1;border-top:1px solid rgba(255,255,255,.14);padding-top:14px;margin-top:6px}
+  .hero .src b{color:var(--ouro)}
+  .hero .stat{margin-top:16px;display:flex;gap:24px;flex-wrap:wrap;font-family:'Trebuchet MS',sans-serif}
+  .hero .stat div{font-size:12.5px;color:#a9c8c1}
+  .hero .stat b{display:block;font-size:26px;color:var(--ouro);line-height:1}
+
+  nav.toc{position:sticky;top:0;z-index:40;background:rgba(244,239,226,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha);padding:10px 0}
+  nav.toc .row{display:flex;gap:7px;flex-wrap:wrap}
+  nav.toc a{font-family:'Trebuchet MS',sans-serif;font-size:12.5px;font-weight:bold;text-decoration:none;color:var(--verde2);
+    border:1.5px solid var(--verde2);border-radius:20px;padding:6px 12px;transition:.15s}
+  nav.toc a:hover{background:var(--verde2);color:#fff}
+
+  main{padding:34px 0 70px}
+  section.bloco{margin-bottom:42px;scroll-margin-top:64px}
+  h2.sec{font-size:25px;color:var(--verde);margin:0 0 6px;display:flex;align-items:baseline;gap:12px}
+  h2.sec .n{font-family:'Trebuchet MS',sans-serif;font-size:14px;font-weight:bold;color:var(--ouro);letter-spacing:.10em;white-space:nowrap}
+  h2.sec + .lede{color:var(--mute);font-size:15.5px;margin:0 0 20px;border-bottom:2px solid var(--linha);padding-bottom:14px}
+  h3{color:var(--verde2);font-size:18px;margin:24px 0 8px}
+  p{margin:11px 0}
+
+  .tag{font-family:'Trebuchet MS',sans-serif;font-size:10.5px;font-weight:bold;letter-spacing:.05em;padding:2px 9px;border-radius:4px;display:inline-block;vertical-align:middle}
+  .t-banca{background:var(--verde);color:var(--ouro)}
+  .t-decorar{background:#ece2ff;color:#4b2e7a}
+  .t-calc{background:#d7e7ff;color:#1b3a6b}
+  .t-conflito{background:#ffdcd4;color:#7a241a}
+  .t-duvida{background:#e7e7e7;color:#444}
+
+  .hl{background:linear-gradient(transparent 58%,var(--amarelo) 58%);padding:0 1px}
+  .hl-amb{background:linear-gradient(transparent 58%,var(--ambar) 58%);padding:0 1px}
+
+  .box{background:var(--card);border:1px solid var(--linha);border-radius:12px;padding:18px 20px;margin:18px 0;box-shadow:var(--sombra)}
+  .box.formula{border-left:6px solid var(--azul)}
+  .box.trap{border-left:6px solid var(--vermelho);background:#fdf3f1}
+  .box.key{border-left:6px solid var(--ouro)}
+  .box h4{margin:0 0 8px;font-family:'Trebuchet MS',sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--verde)}
+  .box.trap h4{color:var(--vermelho)}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th,td{border:1px solid var(--linha);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--verde);color:var(--creme);font-family:'Trebuchet MS',sans-serif;font-size:12.5px}
+  tr:nth-child(even) td{background:#faf7ee}
+  td.center,th.center{text-align:center}
+  .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+  /* ---- códigos ---- */
+  .ov{text-decoration:overline}
+  .cod{font-family:'Courier New',monospace;font-weight:bold;font-size:15px;color:var(--verde);white-space:nowrap}
+  td.cod{width:78px}
+  td.fon{font-family:'Trebuchet MS',sans-serif;font-size:11.5px;color:var(--mute);width:150px}
+  tr.p3 td{background:#fbe6bd !important}
+  tr.p2 td{background:#fff7cf !important}
+  tr.sub td{background:var(--verde) !important;color:var(--ouro);font-family:'Trebuchet MS',sans-serif;font-size:12px;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px}
+  tr.ref td{color:var(--mute);font-style:italic;background:#f6f2e6 !important}
+  tr.nul td{color:#aaa;font-size:12.5px}
+  .gancho{display:block;font-family:'Trebuchet MS',sans-serif;font-size:11.5px;color:var(--verde2);margin-top:3px}
+  .mk{font-family:'Trebuchet MS',sans-serif;font-size:10px;font-weight:bold;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+  .mk3{background:#c8862b;color:#fff}
+  .mk2{background:#e9d36a;color:#4a3c08}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-family:'Trebuchet MS',sans-serif;font-size:12.5px;margin:10px 0 4px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:16px;height:12px;border-radius:3px;display:inline-block;border:1px solid #d9cfae}
+
+  details.fam{background:var(--card);border:1px solid var(--linha);border-left:6px solid var(--verde2);border-radius:12px;margin:14px 0;box-shadow:var(--sombra);scroll-margin-top:64px}
+  details.fam > summary{cursor:pointer;list-style:none;padding:14px 18px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  details.fam > summary::-webkit-details-marker{display:none}
+  details.fam > summary::before{content:"▸";color:var(--ouro);font-size:15px;transition:transform .15s}
+  details.fam[open] > summary::before{transform:rotate(90deg)}
+  .fam-faixa{font-family:'Courier New',monospace;font-weight:bold;color:var(--ouro);background:var(--verde);border-radius:6px;padding:2px 9px;font-size:13.5px}
+  .fam-tit{font-size:18px;color:var(--verde)}
+  .fam-en{font-style:italic;color:var(--mute);font-size:14px}
+  .fam-n{margin-left:auto;font-family:'Trebuchet MS',sans-serif;font-size:12px;color:var(--mute)}
+  .fam-body{padding:0 18px 16px}
+  .fam-body .lede2{font-size:14.5px;color:#4a5f59;margin:0 0 6px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+  .chips a,.chips button{font-family:'Trebuchet MS',sans-serif;font-size:12px;font-weight:bold;text-decoration:none;color:var(--verde2);background:#fff;border:1.5px solid var(--verde2);border-radius:16px;padding:5px 11px;cursor:pointer}
+  .chips button.on{background:var(--verde2);color:#fff}
+
+  .map td.in{background:#e3f2ea !important}
+  .map td.out{color:#9a917a}
+  .map td.st{font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:12.5px;text-align:center;white-space:nowrap}
+
+  /* ---- flashcards ---- */
+  .fcwrap{background:var(--card);border:1px solid var(--linha);border-radius:12px;padding:18px;box-shadow:var(--sombra)}
+  .fcbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;font-family:'Trebuchet MS',sans-serif;font-size:13px}
+  .fcbar select{font-family:'Trebuchet MS',sans-serif;font-size:13px;padding:7px 10px;border:1.5px solid #d8cfb4;border-radius:8px;background:#fff;color:var(--tinta);max-width:100%}
+  .fcbar button,.fcnav button{font-family:'Trebuchet MS',sans-serif;font-weight:bold;font-size:12.5px;border:1.5px solid var(--verde2);background:#fff;color:var(--verde2);border-radius:18px;padding:7px 13px;cursor:pointer}
+  .fcnav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+  .fcnav button.ok{border-color:var(--verde-ok);color:var(--verde-ok)}
+  .fcnav button.no{border-color:var(--vermelho);color:var(--vermelho)}
+  .fc{perspective:1100px;height:230px;cursor:pointer;max-width:520px;margin:0 auto}
+  .fc-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+  .fc.flip .fc-in{transform:rotateY(180deg)}
+  .fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:var(--sombra)}
+  .fc-front{background:var(--verde);color:var(--creme)}
+  .fc-front .big{font-family:'Courier New',monospace;font-size:44px;font-weight:bold;color:var(--ouro);line-height:1.1}
+  .fc-front .ph{font-family:'Trebuchet MS',sans-serif;font-size:14px;color:#cfe3df;margin-top:8px}
+  .fc-front .fm{font-family:'Trebuchet MS',sans-serif;font-size:11px;color:#a9c8c1;margin-top:10px;letter-spacing:.08em;text-transform:uppercase}
+  .fc-back{background:var(--card);border:1px solid var(--linha);color:var(--tinta);font-size:15px;transform:rotateY(180deg);line-height:1.45}
+  .fc-back .en{font-style:italic;color:var(--verde2);font-size:14px;margin-bottom:6px}
+  .fc-back .gk{font-family:'Trebuchet MS',sans-serif;font-size:12px;color:var(--verde2);margin-top:8px}
+  .fcinfo{text-align:center;font-family:'Trebuchet MS',sans-serif;font-size:12.5px;color:var(--mute);margin-top:8px}
+
+  /* ---- quiz ---- */
+  .quiz{background:var(--card);border:1px solid var(--linha);border-radius:12px;padding:20px;margin:18px 0;box-shadow:var(--sombra)}
+  .quiz .blk{font-family:'Trebuchet MS',sans-serif;font-size:11px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;color:var(--ouro);background:var(--verde);display:inline-block;padding:2px 9px;border-radius:4px;margin-bottom:8px}
+  .quiz .q{font-weight:bold;color:var(--verde);margin-bottom:12px;font-size:16px;white-space:pre-line}
+  .quiz .opt{display:block;width:100%;text-align:left;font-family:Georgia,serif;font-size:15px;background:#fff;border:1.5px solid var(--linha);
+    border-radius:8px;padding:11px 14px;margin:7px 0;cursor:pointer;transition:.15s;color:var(--tinta)}
+  .quiz .opt:hover{border-color:var(--verde2);background:#f3f8f6}
+  .quiz .opt.right{border-color:var(--verde-ok);background:#eaf6ee}
+  .quiz .opt.wrong{border-color:var(--vermelho);background:#fbeeec}
+  .quiz .fb{margin-top:10px;font-size:14px;padding:11px 14px;border-radius:8px;display:none}
+  .quiz .fb.show{display:block}
+  .quiz .fb.ok{background:#eaf6ee;border-left:4px solid var(--verde-ok)}
+  .quiz .fb.no{background:#fbeeec;border-left:4px solid var(--vermelho)}
+  .quiz .nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-family:'Trebuchet MS',sans-serif;font-size:13px;color:var(--mute);gap:8px;flex-wrap:wrap}
+  .quiz button.nextq{font-family:'Trebuchet MS',sans-serif;font-weight:bold;background:var(--verde2);color:#fff;border:none;border-radius:20px;padding:8px 18px;cursor:pointer}
+  .quiz button.nextq:disabled{opacity:.4;cursor:default}
+  .quiz button.restart{font-family:'Trebuchet MS',sans-serif;font-weight:bold;background:#fff;color:var(--verde2);border:1.5px solid var(--verde2);border-radius:20px;padding:7px 16px;cursor:pointer}
+  .score{font-family:'Trebuchet MS',sans-serif;font-size:13px;background:var(--verde);color:var(--creme);border-radius:10px;padding:10px 16px;margin:14px 0;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+  .score b{color:var(--ouro);font-size:16px}
+  #result{display:none}
+
+  details.pscpp{background:var(--verde);color:var(--creme);border-radius:12px;margin:22px 0;padding:0 20px;font-family:'Trebuchet MS',sans-serif}
+  details.pscpp summary{cursor:pointer;padding:15px 0;font-weight:bold;list-style:none;font-size:15px}
+  details.pscpp summary::-webkit-details-marker{display:none}
+  details.pscpp summary::before{content:"⚓ ";color:var(--ouro)}
+  details.pscpp[open] summary{border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:10px}
+  details.pscpp ul{margin:0 0 16px;padding-left:20px;font-size:14px}
+  details.pscpp li{margin:7px 0}
+  details.pscpp b{color:var(--ouro)}
+
+  .related{background:#eef5f3;border:1px solid #cfe3df;border-radius:10px;padding:12px 16px;font-size:13.5px;font-family:'Trebuchet MS',sans-serif;margin:18px 0}
+  .related a{font-weight:bold}
+  .backlink{display:inline-block;margin:8px 0 0;font-family:'Trebuchet MS',sans-serif;font-size:13px;font-weight:bold;color:var(--verde2);text-decoration:none}
+  footer{background:var(--verde);color:#bcd5cf;padding:26px 0;font-family:'Trebuchet MS',sans-serif;font-size:12.5px;margin-top:30px}
+  footer b{color:var(--ouro)}
+  @media(max-width:600px){.hero h1{font-size:23px} td.fon{display:none} th.fon{display:none} .fc-front .big{font-size:36px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">PSCPP 2027 · Módulo VI · Bloco C — CIS · Consulta rápida</p>
+    <h1>Letra única × <em>duas letras</em></h1>
+    <p class="sub">Qual grupo da Seção Geral diz o mesmo que cada sinal de uma letra — exatos, parciais, falsos gêmeos e as letras sem par.</p>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+<div class="related">📎 Esta tabela também está no caderno <a href="cis_codigo_internacional_sinais.html#equivalencias">Código Internacional de Sinais — mapa e todos os códigos</a>, logo depois dos sinais de uma letra.</div>
+
+<!-- ===== EQUIVALÊNCIAS LETRA ÚNICA ↔ DUAS LETRAS ===== -->
+<section class="bloco" id="equivalencias">
+  <p class="lede" style="margin-top:22px">Na Seção Geral, o CIS anota a letra única ao lado do grupo de duas letras que diz a mesma coisa (remissão na coluna da direita). São <strong>11 equivalentes exatos</strong>, <strong>3 parciais</strong> e <strong>12 letras sem par</strong> — entre elas V e W, os <strong>falsos gêmeos</strong> que a banca usa como distrator.</p>
+
+  <h3>Equivalentes exatos <span class="tag t-decorar">DECORAR</span></h3>
+  <div class="tblwrap"><table>
+    <tr><th>Letra</th><th>Original (IMO, en)</th><th>Par</th><th>Texto do par (DPC)</th><th>Rubrica</th></tr>
+    <tr class="p2"><td class="cod">B</td><td><em>I am taking in, or discharging, or carrying dangerous goods.</em></td><td class="cod">SW</td><td>Estou carregando, descarregando ou transportando carga perigosa.</td><td>Diversos › Carga</td></tr>
+    <tr class="p3"><td class="cod">D</td><td><em>Keep clear of me; I am manoeuvring with difficulty.</em></td><td class="cod">RU</td><td>Mantenha-se ao largo; estou manobrando com dificuldade.</td><td>Manobras</td></tr>
+    <tr class="p2"><td class="cod">L</td><td><em>You should stop your vessel instantly.</em></td><td class="cod">SO</td><td>Pare imediatamente seu navio.</td><td>Manobras › Parar</td></tr>
+    <tr class="p3"><td class="cod">M</td><td><em>My vessel is stopped and making no way through the water.</em></td><td class="cod">SP 1</td><td>Meu navio está com as máquinas paradas e sem seguimento.</td><td>Manobras › Parar</td></tr>
+    <tr class="p3"><td class="cod">O</td><td><em>Man overboard.</em></td><td class="cod">GW</td><td>Homem ao mar, solicito providências para socorrê-lo.</td><td>Perigo › Busca e salvamento</td></tr>
+    <tr class="p2"><td class="cod">Q</td><td><em>My vessel is "healthy" and I request free pratique.</em></td><td class="cod">ZS</td><td>O estado sanitário do meu navio é bom e peço livre prática.</td><td>Regulamento sanitário</td></tr>
+    <tr class="p2"><td class="cod">S</td><td><em>I am operating astern propulsion.</em></td><td class="cod">QI 1</td><td>Minhas máquinas estão dando atrás.</td><td>Manobras › Adiante–atrás</td></tr>
+    <tr class="p2"><td class="cod">U</td><td><em>You are running into danger.</em></td><td class="cod">NF</td><td>Você se dirige para um perigo.</td><td>Aux. à navegação › Perigos</td></tr>
+    <tr class="p2"><td class="cod">X</td><td><em>Stop carrying out your intentions and watch for my signals.</em></td><td class="cod">RT</td><td>Suspenda a execução do que está fazendo e observe meus sinais.</td><td>Manobras</td></tr>
+    <tr class="p2"><td class="cod">Y</td><td><em>I am dragging my anchor.</em></td><td class="cod">RB</td><td>Estou arrastando meu ferro.</td><td>Manobras › Fundear</td></tr>
+    <tr class="p2"><td class="cod">Z</td><td><em>I require a tug.</em></td><td class="cod">KF</td><td>Solicito rebocador (ou … rebocadores).</td><td>Avarias › Reboque</td></tr>
+  </table></div>
+
+  <h3>Equivalentes parciais <span class="tag t-banca">BANCA</span></h3>
+  <div class="tblwrap"><table>
+    <tr><th>Letra</th><th>Par mais próximo</th><th>O que muda</th></tr>
+    <tr class="p2"><td class="cod">J</td><td><span class="cod">IT 1</span> — incêndio a bordo e carga perigosa; mantenha-se bem afastado</td><td>J também cobre <strong>vazamento</strong> de carga perigosa; IT 1 não.</td></tr>
+    <tr><td class="cod">F</td><td><span class="cod">DV 1</span> — estou à matroca</td><td>DV 1 não tem o "comunique-se comigo" de F (<em>I am disabled; communicate with me</em>).</td></tr>
+    <tr><td class="cod">A</td><td><span class="cod">IR</span> — operações submarinas; mantenha-se afastado e a baixa velocidade</td><td>Situação parecida (mergulho), mas o CIS <strong>não</strong> remete A a IR.</td></tr>
+  </table></div>
+
+  <div class="box trap">
+    <h4>Falsos gêmeos — parecem iguais, não são <span class="tag t-conflito">BANCA</span></h4>
+    <p><strong>V</strong> <em>I require assistance</em> (solicito auxílio) ≠ <span class="cod">CB</span> solicito auxílio <strong>imediato</strong>. &nbsp;·&nbsp; <strong>W</strong> <em>I require medical assistance</em> ≠ <span class="cod">MAA</span> solicito assistência médica <strong>urgente</strong> — e MAA é da Seção Médica (três letras). Em ambos, o grupo acrescenta urgência que a letra única não tem.</p>
+  </div>
+
+  <div class="box key">
+    <h4>Sem par de duas letras</h4>
+    <p><strong>C · E · G · H · I · K · N · P · R · T · V · W</strong>. C, N e R são procedurais (por voz/rádio o negativo é <span class="cod">NO</span>); E/I/S são os apitos da COLREG; G/H, prático; K, comunicação; P, partida/pesqueiros; T, parelha.</p>
+  </div>
+
+  <div class="box key">
+    <h4>Ganchos <span class="tag t-decorar">DECORAR</span></h4>
+    <p>• Três pares levam complemento: <span class="cod">SP 1</span> (M) · <span class="cod">QI 1</span> (S) · <span class="cod">IT 1</span> (J). Esquecer o "1" troca o sentido (<span class="cod">SP</span> = quebre o seguimento; <span class="cod">QI</span> = estou dando atrás; <span class="cod">IT</span> = tenho incêndio a bordo).<br>
+    • Os quatro de manobra caem em R e S: <strong>D→RU · X→RT · L→SO · M→SP 1</strong>.<br>
+    • No fundeio: <strong>Y = RB</strong> arrastando o ferro ≠ <span class="cod">RC</span> garrando ≠ <span class="cod">QV</span> estou fundeando.<br>
+    • Os demais acompanham a família do assunto: <strong>O→GW</strong> (busca e salvamento), <strong>Z→KF</strong> (rebocador), <strong>B→SW</strong> (carga), <strong>Q→ZS</strong> (livre prática), <strong>U→NF</strong> (perigos).</p>
+  </div>
+  <p style="font-size:13px;color:var(--mute)">Pares conforme as remissões da edição DPC (reedição 1986 do código de 1969). Conferir contra o original IMO 2005 cobrado no edital.</p>
+</section>
+
+
+<a class="backlink" href="index.html">← Voltar à Estante PSCPP</a>
+</div>
+</main>
+
+<footer>
+  <div class="wrap"><b>PSCPP 2027</b> · Código Internacional de Sinais (IMO, 2005 · recorte do Anexo 2-B) · Capital Sereno · Comunicações.</div>
+</footer>
+</body>
+</html>
