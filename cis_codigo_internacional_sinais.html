@@ -567,7 +567,7 @@
 <!-- ===== SEÇÃO GERAL ===== -->
 <section class="bloco" id="geral">
   <h2 class="sec"><span class="n">SEÇÃO GERAL</span> Todos os grupos de duas letras do recorte</h2>
-  <p class="lede">Doze rubricas, abertas por família. Linhas em itálico remetem a sinais de outra rubrica com o mesmo assunto. "Não tem significado" aparece em cinza: esses grupos existem e são distratores possíveis.</p>
+  <p class="lede">Doze rubricas do recorte, abertas por família, e no fim a faixa <a href="#fam-comunicacoes">YH–ZZ (Comunicações e livre prática)</a>: rubricas fora do recorte da Seção Geral, mas usadas pelas regras dos Caps. IV, V e VIII (ZL, ZQ, YQ, YZ, YV 1). Linhas em itálico remetem a sinais de outra rubrica com o mesmo assunto. "Não tem significado" aparece em cinza: esses grupos existem e são distratores possíveis.</p>
   <div class="chips" id="famChips"></div>
   <div class="chips"><button onclick="abrirTodas(true)">Abrir todas</button><button onclick="abrirTodas(false)">Fechar todas</button></div>
   <div id="famBox"></div>
@@ -1575,7 +1575,77 @@ UK1|Você avistou a embarcação do prático?|2
 =PM1|Siga adiante e mostre o caminho. — remissão da rubrica Prático
 =OL|Neste porto (ou no porto indicado) faz-se praticagem pelo radar? — remissão da rubrica Prático (Navegação eletrônica, fora)
 =KH1|Um rebocador com prático se dirige para você. (Reboque)
-=NA2|A navegação somente é possível com auxílio de prático. (Perigos à navegação)`}
+=NA2|A navegação somente é possível com auxílio de prático. (Perigos à navegação)`},
+{id:"comunicacoes",faixa:"YH–ZZ",tit:"Comunicações e livre prática",en:"Communications · Free pratique",grupo:"VIII · Communications e IX · International Health Regulations",
+ lede:"Rubricas fora do recorte da Seção Geral, mas as regras dos Caps. IV, V e VIII (no recorte) usam vários destes grupos: chamar estação de indicativo desconhecido (YQ), responder sinal não entendido (ZL, ZQ), linguagem clara (YZ), código local (YV 1). Os complementos de meio vêm da <a href=\"#tabela1\">Tabela I</a> (1 bandeirolas/braços · 2 megafone · 3 lâmpada · 4 sonoros).",
+ d:`#Recebimento — resposta
+YH|Recebi o seguinte de … (nome ou indicativo do navio ou da estação).|1
+YI|Recebi o sinal de segurança transmitido por … (nome ou indicativo).|1
+YJ|Você recebeu o sinal de segurança transmitido por … (nome ou indicativo)?|1
+YK|Não posso responder sua pergunta.|1
+=R|Recebido, ou "recebi seu último sinal". (sinal de procedimento)
+#Chamada
+YL|Irei chamá-lo novamente às … horas (em … kHz ou MHz).|1
+YM|Quem está me chamando?|2|≠ CS (qual o nome ou indicativo do seu navio?)
+=CS|Qual é o nome ou indicativo do seu navio (ou da sua estação)? (procedimento · Cap. V, 2)
+=VF|Ice seu indicativo. (rubrica Identificação · Cap. V, 2) — ordem, não pergunta
+#Cancelamento
+YN|Cancele meu último sinal/mensagem.|1
+#Comunicado
+=K|Desejo comunicar-me com você. · K + algarismo = desejo comunicar-me por … (Tabela I)
+YO|Vou comunicar-me por … (Tabela I).|2|YO = VOU (anúncio) · K = desejo
+YP|Desejo comunicar-me com o navio ou estação costeira (indicativo) por … (Tabela I).|2|sei o indicativo · Cap. IV, 3.2 (YP LABC)
+YQ|Desejo comunicar-me por … (Tabela I) com o navio que está sendo marcado por mim aos …|2|não sei o indicativo: navio na marcação · Cap. V, 2 · YQ 4 = por sinais sonoros
+YR|Você pode comunicar-se por … (Tabela I)?|1
+YS|Estou impossibilitado de comunicar-me por … (Tabela I).|1
+YT|Não consigo receber sua transmissão por … (Tabela I).|1
+YU|Usarei para comunicar-me com sua estação grupos do Código Internacional de Sinais.|2|procedimento · precede os grupos do CIS na sinalização por lampejos
+YV|Os grupos que se seguem são do Código Internacional de Sinais.|2|procedimento · por voz/rádio usa-se INTERCO
+YV1|Os grupos que se seguem são do Código Local.|2|Cap. IV, 15 · precede grupos de código local
+YW|Desejo comunicar-me em radiotelegrafia na frequência indicada.|1
+YX|Desejo comunicar-me em radiotelefonia na frequência indicada.|1
+YY|Desejo comunicar-me em radiotelefonia, em VHF, no canal indicado.|1
+YZ|As palavras que se seguem estão em linguagem clara (não codificadas).|2|Cap. V, 7 e Cap. VIII, 6 · nomes soletrados no meio do texto
+ZA|Desejo comunicar-me com sua estação no idioma … (0 holandês · 1 inglês · 2 francês · 3 alemão · 4 grego · 5 italiano · 6 japonês · 7 norueguês · 8 russo · 9 espanhol).|1|ZA 1 = inglês · português não está na lista
+ZB|Posso comunicar-me com sua estação no idioma … (complementos do ZA).|1
+ZC|É possível comunicar-se comigo no idioma … (complementos do ZA)?|1
+ZD|É favor comunicar a todos os navios nas vizinhanças o que se segue …|1
+ZD1|Por favor, anuncie-me à Guarda Costeira de Nova York.|1
+ZD2|Por favor, anuncie-me ao Lloyd de Londres.|1
+ZD3|Por favor, anuncie-me ao Minmorflot de Moscou.|1
+ZD4|Por favor, anuncie-me ao MSA de Tóquio.|1
+ZE|Aproxime-se até o alcance visual (para comunicações).|1
+#Exercício
+ZF|Desejo fazer exercício de sinais com sua estação por … (Tabela I).|1
+ZG|É inconveniente fazer exercícios de sinais.|1
+ZH|Exercício terminado.|1
+#Recepção — transmissão
+ZI|Posso receber mas não posso transmitir por … (Tabela I).|1|ZI recebe · ZJ transmite
+ZJ|Posso transmitir mas não posso receber por … (Tabela I).|1
+ZK|Não posso distinguir seus sinais. Solicito repeti-los por … (Tabela I).|2|nem distingo · ≠ ZL (distingui, não entendi)
+ZL|Recebi seu sinal, todavia não pude compreendê-lo.|2|Your signal has been received but not understood · Cap. V, 5 · para sinal não compreendido NÃO se usa RPT
+ZM|Transmita (ou fale) mais lentamente.|2
+ZM1|Devo transmitir (ou falar) mais lentamente?|1
+ZN|Transmita em palavras dobradas (cada palavra ou grupo duas vezes).|1
+ZO|Cesse a transmissão.|1
+ZO1|Devo cessar a transmissão?|1
+#Repetição
+ZP|Meu último sinal foi incorreto. Vou repeti-lo corretamente.|2|My last signal was incorrect · o erro é MEU (de quem transmitiu e percebeu)
+ZQ|Seu sinal parece ter sido codificado incorretamente. Solicito verificar e repeti-lo todo.|2|Your signal appears incorrectly coded · Cap. V, 5 · o erro é de quem transmitiu, apontado por quem recebe
+ZR|Solicito repetir o sinal que está sendo transmitido para mim pelo navio (ou estação costeira) … (nome ou indicativo).|1
+=RPT|Repita (procedimento) · com AA, AB, BN, WA, WB · só para o que não foi recebido
+#Livre prática (IX · Regulamento Sanitário Internacional)
+ZS|O estado sanitário do meu navio é bom e peço livre prática.|2|= Q (letra única)
+=QQ|Peço despacho sanitário. (à noite: luz vermelha sobre luz branca)
+ZT|Minhas respostas às seis perguntas da Declaração Marítima de Saúde são negativas.|1
+ZU|Minha Declaração Marítima de Saúde tem resposta positiva à(s) pergunta(s) … (complementos 1–6).|1
+ZV|Creio ter estado em área infectada nos últimos trinta dias.|1
+ZW|Peço a presença de um médico do Serviço de Saúde do Porto.|1
+ZW1|O médico do porto estará disponível às … (hora indicada).|1
+ZX|Faça o sinal de livre prática indicado.|1
+ZY|Você tem livre prática.|1
+ZZ|Dirija-se ao fundeadouro para o despacho sanitário (no local indicado).|1
+ZZ1|Onde é o fundeadouro para o despacho sanitário?|1`}
 ];
 var MED={id:"medica",faixa:"MAA–MAF",tit:"Pedido — informações gerais",en:"Request — general information",grupo:"Seção Médica · Cap. 1",
  lede:"Seis grupos. As remissões em itálico são da Seção Geral (rubrica Acidente–médico–ferido, fora do recorte) mas aparecem dentro do Cap. 1.",
@@ -1631,7 +1701,6 @@ XII.forEach(function(x){CARDS.push({id:"X-"+x[0],fam:"xii",c:x[0]+" ###",en:"",x
 PROC.forEach(function(p){if(p[1]===2)return;CARDS.push({id:"P-"+p[0],fam:"proc",c:p[0],en:p[2],x:p[3],g:(p[5]?"Transmitido como um só símbolo (traço sobre as letras) · ":"")+"Parte "+p[1]+" do Cap. X",p:p[4]});});
 [["AE","Devo abandonar meu navio."],["BF","A aeronave fez amerissagem forçada na posição indicada e solicita auxílio imediato."],["CB","Solicito auxílio imediato."],["CB6","Solicito auxílio imediato; estou com incêndio a bordo."],["DX","Estou afundando."],["HW","Colidi com embarcação de superfície."],["CP","Estou indo em seu auxílio."],["ED","Seus sinais de perigo estão entendidos."],["EL","Repita a posição do navio em perigo."]].forEach(function(a){CARDS.push({id:"A4-"+a[0],fam:"ap4",c:a[0],en:"",x:a[1],g:"Apêndice 4 — Tabela 3",p:3});});
 [["PM","Siga minha esteira (ou a esteira do navio indicado).","≠ UG (governe na minha esteira, dito pelo prático) · rubrica fora, citada em Prático"],["PM1","Siga adiante e mostre o caminho.","Remissão da rubrica Prático"],["OL","Neste porto (ou no indicado) faz-se praticagem pelo radar?","Remissão da rubrica Prático"]].forEach(function(a){CARDS.push({id:"R-"+a[0],fam:"pratico",c:a[0],en:"",x:a[1],g:a[2],p:2});});
-[["ZL","Recebi seu sinal, todavia não pude compreendê-lo.","Your signal has been received but not understood.","Cap. V e VI · para sinal não compreendido não se usa RPT",3],["ZQ","Seu sinal parece ter sido codificado incorretamente. Verifique e repita-o integralmente.","Your signal appears incorrectly coded. You should check and repeat the whole.","Cap. V · o erro é de quem transmitiu",3],["ZP","Meu último sinal foi incorreto. Vou repeti-lo corretamente.","My last signal was incorrect. I will repeat it correctly.","Rubrica Comunicações (fora) · o erro é MEU",2]].forEach(function(a){CARDS.push({id:"Z-"+a[0],fam:"proc",c:a[0],en:a[2],x:a[1],g:a[3],p:a[4]});});
 FAM.concat([MED]).forEach(function(f){f.rows.forEach(function(r){if(r.t==="cod"&&r.p>0)CARDS.push({id:"G-"+r.c,fam:f.id,c:r.c,en:"",x:r.x,g:r.g,p:r.p});});});
 
 var FAMNOME={letras:"Letra única (Cap. XI)",xii:"Letra + complemento (Cap. XII)",proc:"Sinais de procedimento",ap4:"Apêndice 4 — INTERCO"};
