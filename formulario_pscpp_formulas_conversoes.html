@@ -59,6 +59,7 @@ td .full{font-size:12.5px;color:#777}
 .ex ol{margin:4px 0;padding-left:22px}
 .ex li{margin:2px 0}
 .res{margin:4px 0 4px;font-weight:600;color:var(--verde)}
+.regra{font-size:15.5px;background:#eef6f4;border:1.5px solid var(--verde);border-left:6px solid var(--verde);padding:7px 11px;border-radius:6px;margin:8px 0;line-height:1.5}
 .nota{font-size:15px;background:#fdf0ef;border-left:3px solid #9B2C2C;padding:5px 10px;border-radius:4px;margin:8px 0}
 .card footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;border-top:1px solid #f0ebdd;margin-top:8px;padding-top:6px;font-size:14px;color:#666}
 .hidden{display:none!important}
@@ -346,13 +347,19 @@ body.semex .ex{display:none}
 </article></section><section class="mod" id="sec-MAN" style="--c:#4B3F72"><h2><span class="dot"></span>MÓDULO I - MANOBRABILIDADE - BLOCOS D / E / F / G / H<small>1 fórmula</small></h2>
 <article class="card" id="MAN-01" data-proj="MAN PP MET" data-tags="DECORAR CALCULO CONFLITO">
  <header><span class="fid">MAN-01</span><h3>Vento a 10 m a partir da escala Beaufort</h3><div class="tags"><span class="tag" style="--t:#C8A84B">DECORAR</span><span class="tag" style="--t:#1A7A6E">CALCULO</span><span class="tag" style="--t:#9B2C2C">CONFLITO</span></div></header>
- <div class="formula" title="Clique para revelar (modo decorar)">\[V_{TW}(10)=0{,}836\,(\text{Bft})^{3/2}\ \ [\text{m/s}]\qquad V(z)=V_{10}\Bigl(\dfrac{z}{10}\Bigr)^{1/n},\ n=7\ (\text{OCIMF})\]</div>
+ <div class="formula" title="Clique para revelar (modo decorar)">\[V_{TW}(10)=0{,}836\,(\text{Bft})^{3/2}\ \ [\text{m/s}]\qquad V(z)=V_{10}\Bigl(\dfrac{z}{10}\Bigr)^{1/n},\ n=7\ (\text{OCIMF})\]\[V_{TW}(10)=V_{TW}(h)\Bigl(\dfrac{10}{h}\Bigr)^{1/7}\quad\text{(anemômetro na altura }h\text{ → referência de 10 m)}\]</div>
+ <div class="regra">📏 <b>REGRA DA FRAÇÃO (gradiente de vento):</b> no numerador vai sempre a <b>altura de destino</b>; no denominador, a <b>altura de origem</b>.<br>
+ • De 10 m para outra altura z → \((z/10)^{1/7}\) &nbsp;·&nbsp; • Do anemômetro (altura h) para 10 m → \((10/h)^{1/7}\)<br>
+ <b>Conferência:</b> o vento <b>cresce com a altura</b>. Se ao descer o resultado aumentou (ou ao subir diminuiu), a fração está invertida.</div>
  <p class="leg">Bft = número de Beaufort (0–12) · resultado em m/s · perfil de potência 1/7 para corrigir a altura</p>
  <p class="gancho">🧠 <b>Gancho:</b> 0,836 × Bft elevado a 1,5 → m/s.</p>
  <details class="ex" open><summary>✍️ Exemplo de aplicação</summary>
   <p class="ex-t">Força 6 e força 8</p><ol><li>Bft 6: \(0{,}836\times6^{1{,}5}=0{,}836\times14{,}70\)</li><li>Bft 8: \(0{,}836\times8^{1{,}5}=0{,}836\times22{,}63\)</li></ol><p class="res">➜ Bft 6 ≈ 12,3 m/s (≈ 24 nós) · Bft 8 ≈ 18,9 m/s (≈ 37 nós) — ambos dentro das faixas da escala</p></details>
+ <details class="ex" open><summary>✍️ Exemplo de aplicação — correção do anemômetro (curso prático, POTENGI)</summary>
+  <p class="ex-t">Anemômetro a 25 m de altura; corrigir a leitura para a referência de 10 m</p><ol><li>Destino 10 m no numerador, origem 25 m no denominador: \((10/25)^{1/7}=0{,}4^{0{,}143}\)</li><li>\(V_{TW}(10)=V_{TW}(25)	imes0{,}877\)</li></ol><p class="res">➜ fator ≈ 0,877: o vento a 10 m é ~12 % menor que o lido a 25 m (desceu → diminuiu ✔). Caminho inverso: \((25/10)^{1/7}=1{,}14\)</p></details>
  <div class="nota">[CONFLITO] Um quiz anterior da estante dava o resultado “em nós”. Errado: 18,9 nós não é força 8 (34–40 nós). O resultado é em m/s.</div>
- <footer><span class="src">📖 Lewis, PNA Vol. II, Cap. V, §5.5 · OCIMF</span><span class="links"><span class="chip sm" style="--c:#4B3F72" title="Projeto: MÓDULO I - MANOBRABILIDADE - BLOCOS D / E / F / G / H">Manobrabilidade</span><span class="chip sm" style="--c:#1A7A6E" title="Projeto: PLANEJAMENTO PORTUÁRIO">Plan. Portuário</span><span class="chip sm" style="--c:#1F6F8B" title="Projeto: METEOROLOGIA E OCEANOGRAFIA">Meteo/Oceano</span></span></footer>
+ <div class="nota">[ATENÇÃO] Santos, p. 141, imprime “V<sub>TW</sub> = V<sub>TW</sub>·(10/h)<sup>1/7</sup>” sem indicar as alturas nos índices. Leia como V<sub>TW</sub>(10) = V<sub>TW</sub>(h)·(10/h)<sup>1/7</sup>: é a mesma lei da p. 138 com V<sub>10</sub> isolado — não há contradição.</div>
+ <footer><span class="src">📖 Lewis, PNA Vol. II, Cap. V, §5.5 · OCIMF · Santos, Cap. 8, §8.2, pp. 138 e 141</span><span class="links"><span class="chip sm" style="--c:#4B3F72" title="Projeto: MÓDULO I - MANOBRABILIDADE - BLOCOS D / E / F / G / H">Manobrabilidade</span><span class="chip sm" style="--c:#1A7A6E" title="Projeto: PLANEJAMENTO PORTUÁRIO">Plan. Portuário</span><span class="chip sm" style="--c:#1F6F8B" title="Projeto: METEOROLOGIA E OCEANOGRAFIA">Meteo/Oceano</span></span></footer>
 </article></section><section class="mod" id="sec-OND" style="--c:#2F5F8F"><h2><span class="dot"></span>ONDAS<small>1 fórmula</small></h2>
 <article class="card" id="PP-06" data-proj="OND PP REB" data-tags="DECORAR CALCULO">
  <header><span class="fid">PP-06</span><h3>Comprimento × período de onda (águas profundas)</h3><div class="tags"><span class="tag" style="--t:#C8A84B">DECORAR</span><span class="tag" style="--t:#1A7A6E">CALCULO</span></div></header>
