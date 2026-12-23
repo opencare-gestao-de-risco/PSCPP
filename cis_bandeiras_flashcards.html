@@ -98,6 +98,40 @@ td.l{font-family:var(--display);font-weight:700;font-size:18px}
 td svg{width:46px;display:block}
 .src{font-size:12px;color:var(--muted);margin:0}
 @media (prefers-reduced-motion:reduce){.card{transition:none}.bar i{transition:none}}
+
+/* ===== FCP — lotes, favoritos e progresso salvo ===== */
+.fcp{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.fcp-row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.fcp-size{font:500 12.5px var(--body);color:var(--muted);display:flex;align-items:center;gap:6px}
+.fcp-size select{font:500 13px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.fcp-favbtn{border:1px solid var(--gold);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 13px var(--body);cursor:pointer}
+.fcp-favbtn b{font-weight:600;margin-left:2px;font-variant-numeric:tabular-nums}
+.fcp-favbtn[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+.fcp-saved{margin-left:auto;font:500 11px var(--mono);letter-spacing:.03em;color:var(--muted)}
+.fcp-lots{display:flex;flex-wrap:wrap;gap:6px}
+.fcp-lots button{display:inline-flex;align-items:baseline;gap:6px;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:999px;padding:5px 11px;font:500 12.5px var(--body);cursor:pointer;font-variant-numeric:tabular-nums}
+.fcp-lots button b{font-weight:600;color:var(--ink)}
+.fcp-lots button small{font-size:11px;color:var(--muted)}
+.fcp-lots button em{font-style:normal;font-size:11px;color:var(--teal);font-weight:600}
+.fcp-lots button em.fcp-ok{color:var(--teal);font-size:13px}
+.fcp-lots button.done{border-color:var(--teal)}
+.fcp-lots button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal)}
+.fcp-lots button[aria-pressed="true"] b,.fcp-lots button[aria-pressed="true"] small,.fcp-lots button[aria-pressed="true"] em{color:var(--bg)}
+.fcp-note{margin:0;font:500 12.5px var(--body);color:var(--ink);background:var(--gold-soft,#F3E7BF);border-radius:8px;padding:7px 10px}
+body.fcp-favmode #chips,body.fcp-favmode #tabs,body.fcp-favmode .blocks,body.fcp-favmode #onlybanca{opacity:.45}
+.scene{position:relative}
+.fcp-star{position:absolute;top:10px;right:10px;z-index:20;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--gold);font:400 22px/1 var(--body);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(13,61,54,.12)}
+.fcp-star:hover{border-color:var(--gold)}
+.fcp-star[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.fcp-endbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.fcp-endbtns .fcp-next{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.fcp-endnote{margin:10px 0 0;font:500 12.5px var(--body);color:var(--muted);text-align:center}
+.fcp-empty{text-align:center;padding:36px 18px;background:var(--surface);border:1px dashed var(--gold);border-radius:14px;color:var(--ink);font:400 14.5px/1.5 var(--body)}
+.fcp-empty p{margin:6px auto;max-width:440px}
+.fcp-big{display:block;font-size:38px;color:var(--gold);line-height:1;margin-bottom:6px}
+.fcp-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);font:600 13px var(--body);padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;z-index:100}
+.fcp-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:520px){.fcp-saved{margin-left:0;width:100%}}
 </style>
 </head>
 <body>
@@ -153,6 +187,137 @@ td svg{width:46px;display:block}
 </div>
 
 <script>
+/* ===== FCP — progresso salvo, lotes e favoritos (comum aos baralhos da estante) =====
+   Guarda no navegador (localStorage), por baralho: a posição de cada lote, os acertos/erros,
+   o último filtro aberto e os favoritos. "Reiniciar tudo" zera o progresso; os favoritos ficam. */
+const FCP=(()=>{
+ const FILE=(decodeURIComponent(location.pathname).split('/').pop()||'').replace(/\.html?$/i,'')||'baralho';
+ const KEY='pscpp-fc:'+FILE;
+ const SIZES=[0,10,15,20,25,30,40,50];
+ let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+ if(typeof S!=='object'||!S)S={};
+ if(!S.ctx||typeof S.ctx!=='object')S.ctx={};
+ if(!Array.isArray(S.fav))S.fav=[];
+ if(!S.lotOf||typeof S.lotOf!=='object')S.lotOf={};
+ if(!S.ui||typeof S.ui!=='object')S.ui={};
+ if(!SIZES.includes(S.size))S.size=20;
+ S.favOn=!!S.favOn;
+ let storeOK=true;
+ const fav=new Set(S.fav);
+ function save(){S.fav=[...fav];try{localStorage.setItem(KEY,JSON.stringify(S));storeOK=true}catch(e){storeOK=false}}
+ let A=null,IDS=[],IDX=new Map(),lot=0,pool=[],ctx='',LOTS=[[]];
+ const $=id=>document.getElementById(id);
+ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+ function chunks(arr){const n=S.size||arr.length||1,out=[];for(let k=0;k<arr.length;k+=n)out.push(arr.slice(k,k+n));return out.length?out:[[]]}
+ function base(){return S.favOn?IDS.map((_,k)=>k).filter(k=>fav.has(IDS[k])&&(!A.favOk||A.favOk(k))):A.base()}
+ function scope(){return S.favOn?'FAV|'+A.mode():A.scope()}
+ function skey(){return scope()+'|s'+S.size}
+ function key(L){return skey()+'|l'+L}
+ function status(L){const st=S.ctx[key(L)];if(!st||!st.d)return null;return{done:st.i>=st.d.length,started:st.i>0,ok:st.ok|0}}
+ function load(k,idx){
+  const st=S.ctx[k];if(!st||!Array.isArray(st.d))return null;
+  const set=new Set(idx),d=[];let i=0;
+  st.d.forEach((id,n)=>{const x=IDX.get(id);if(x!==undefined&&set.has(x)){d.push(x);if(n<st.i)i++}});
+  const seen=new Set(d),extra=shuffle(idx.filter(x=>!seen.has(x)));
+  return{deck:d.concat(extra),i,ok:st.ok|0,bad:st.bad|0};
+ }
+ function commit(){if(!A)return;const g=A.get();S.ctx[ctx]={d:g.deck.map(k=>IDS[k]),i:g.i,ok:g.ok,bad:g.bad};save();drawLots()}
+ function start(){
+  LOTS=chunks(base());
+  const sk=skey();let l=S.lotOf[sk];
+  if(l==null||l>=LOTS.length){l=LOTS.findIndex((c,k)=>{const s=status(k);return !s||!s.done});if(l<0)l=0}
+  lot=l;pool=LOTS[l];ctx=key(l);
+  const st=load(ctx,pool)||{deck:shuffle(pool.slice()),i:0,ok:0,bad:0};
+  A.set({pool:pool.slice(),deck:st.deck,i:st.i,ok:st.ok,bad:st.bad});
+  try{S.ui=A.getUI()}catch(e){}
+  if(pool.length)S.ctx[ctx]={d:st.deck.map(k=>IDS[k]),i:st.i,ok:st.ok,bad:st.bad};
+  save();drawBar();
+  if(!pool.length&&S.favOn){
+   $('study').innerHTML='<div class="fcp-empty"><span class="fcp-big">★</span><p><b>Nenhum favorito ainda.</b></p><p>Durante o estudo, toque na estrela no canto do cartão (ou aperte F) para guardá-lo aqui. Os favoritos ficam salvos até você tirar a estrela.</p></div>';
+   $('grade').hidden=true;if($('pos'))$('pos').textContent='0 / 0';if($('okc'))$('okc').textContent=0;if($('badc'))$('badc').textContent=0;if($('barfill'))$('barfill').style.width='0%';return;
+  }
+  $('grade').hidden=false;A.shell();A.render();
+ }
+ function nav(){S.favOn=false;start()}
+ function drawBar(){
+  const b=$('fcp');if(!b)return;
+  $('fcp-size').value=String(S.size);
+  $('fcp-fav').setAttribute('aria-pressed',S.favOn);$('fcp-favn').textContent=fav.size;
+  document.body.classList.toggle('fcp-favmode',S.favOn);
+  const notes=[];
+  if(S.favOn)notes.push('Revendo só os favoritos ('+fav.size+' cartão'+(fav.size===1?'':'es')+', de todo o baralho). Toque em ★ Favoritos de novo, ou escolha um filtro, para voltar.');
+  if(!storeOK)notes.push('Este navegador não está deixando salvar o progresso (janela anônima?). Ele vai se perder ao fechar.');
+  $('fcp-note').textContent=notes.join(' ');$('fcp-note').hidden=!notes.length;
+  drawLots();
+ }
+ function drawLots(){
+  const box=$('fcp-lots');if(!box)return;
+  if(LOTS.length<2){box.hidden=true;box.innerHTML='';return}
+  box.hidden=false;let from=1;
+  box.innerHTML=LOTS.map((c,k)=>{const s=status(k),to=from+c.length-1,lab='<b>Lote '+(k+1)+'</b><small>'+from+'–'+to+'</small>';from=to+1;
+   const mk=s&&s.done?'<em class="fcp-ok">✓</em>':(s&&s.started?'<em>'+Math.min(s.ok,c.length)+'/'+c.length+'</em>':'');
+   return '<button data-l="'+k+'" aria-pressed="'+(k===lot)+'" class="'+(s&&s.done?'done':'')+'">'+lab+mk+'</button>'}).join('');
+  box.querySelectorAll('button').forEach(x=>x.onclick=()=>{S.lotOf[skey()]=+x.dataset.l;start()});
+ }
+ function curId(){if(!A)return null;const g=A.get();return g.i<g.deck.length?IDS[g.deck[g.i]]:null}
+ function paintStar(){const s=document.querySelector('#study .fcp-star');if(!s)return;const on=fav.has(curId());s.setAttribute('aria-pressed',on);s.title=on?'Tirar dos favoritos (F)':'Guardar nos favoritos (F)';s.textContent=on?'★':'☆'}
+ function toggleFav(){const id=curId();if(!id)return;fav.has(id)?fav.delete(id):fav.add(id);save();paintStar();$('fcp-favn').textContent=fav.size;
+  const t=$('fcp-toast');if(t){t.textContent=fav.has(id)?'★ Guardado nos favoritos':(S.favOn?'Tirado dos favoritos — sai desta aba na próxima rodada':'Tirado dos favoritos');t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1400)}}
+ function decorate(){
+  const sc=document.querySelector('#study .scene');if(!sc)return;
+  let s=sc.querySelector('.fcp-star');
+  if(!s){s=document.createElement('button');s.type='button';s.className='fcp-star';s.setAttribute('aria-label','Favoritar cartão');
+   s.onclick=e=>{e.stopPropagation();e.preventDefault();toggleFav()};s.onkeydown=e=>e.stopPropagation();sc.appendChild(s)}
+  paintStar();
+ }
+ function endButtons(){
+  const next=lot+1<LOTS.length;
+  return '<div class="fcp-endbtns">'+(next?'<button class="btn fcp-next" id="fcp-next">Próximo lote ('+(lot+2)+' de '+LOTS.length+') →</button>':'')+
+   '<button class="btn" id="fcp-redo">Refazer '+(LOTS.length>1?'este lote':(S.favOn?'os favoritos':'o baralho'))+' embaralhado</button></div>'+
+   (LOTS.length>1&&!next?'<p class="fcp-endnote">Último lote deste filtro concluído.</p>':'');
+ }
+ function bindEnd(){
+  const n=$('fcp-next');if(n)n.onclick=()=>{S.lotOf[skey()]=lot+1;start()};
+  const r=$('fcp-redo');if(r)r.onclick=redo;
+ }
+ function redo(){delete S.ctx[ctx];S.lotOf[skey()]=lot;save();start()}
+ function shuffleRest(){
+  const g=A.get();if(g.i>=g.deck.length){redo();return}
+  const deck=g.deck.slice(0,g.i).concat(shuffle(g.deck.slice(g.i)));
+  A.set({pool:pool.slice(),deck,i:g.i,ok:g.ok,bad:g.bad});commit();A.shell();A.render();
+ }
+ function resetAll(){
+  if(!confirm('Reiniciar tudo?\n\nZera o progresso de todos os lotes e filtros deste baralho. Os favoritos continuam guardados.'))return;
+  S.ctx={};S.lotOf={};save();start();
+ }
+ function init(adapter){
+  A=adapter;IDS=A.ids().map(String);const seen={};
+  IDS=IDS.map(id=>{if(seen[id]){seen[id]++;return id+'#'+seen[id]}seen[id]=1;return id});
+  IDX=new Map(IDS.map((id,k)=>[id,k]));
+  const tb=document.querySelector('.toolbar');
+  if(tb&&!$('fcp')){
+   const d=document.createElement('div');d.className='fcp';d.id='fcp';
+   d.innerHTML='<div class="fcp-row"><label class="fcp-size">Cartões por lote <select id="fcp-size">'+SIZES.map(n=>'<option value="'+n+'">'+(n?n:'Todos')+'</option>').join('')+'</select></label>'+
+    '<button type="button" class="fcp-favbtn" id="fcp-fav" aria-pressed="false" title="Estudar só os cartões favoritados">★ Favoritos <b id="fcp-favn">0</b></button>'+
+    '<span class="fcp-saved" title="O progresso fica guardado neste navegador">progresso salvo automaticamente</span></div>'+
+    '<div class="fcp-lots" id="fcp-lots" role="group" aria-label="Lotes"></div><p class="fcp-note" id="fcp-note" hidden></p>';
+   tb.insertAdjacentElement('afterend',d);
+   const t=document.createElement('div');t.id='fcp-toast';t.className='fcp-toast';t.setAttribute('role','status');document.body.appendChild(t);
+   $('fcp-size').onchange=e=>{S.size=+e.target.value;start()};
+   $('fcp-fav').onclick=()=>{S.favOn=!S.favOn;start()};
+  }
+  const sh=$('shuffle');if(sh){sh.onclick=shuffleRest;sh.title='Embaralha os cartões que faltam, sem perder o progresso'}
+  const rs=$('restart');if(rs){rs.textContent='Reiniciar tudo';rs.onclick=resetAll;rs.title='Zera o progresso deste baralho (os favoritos ficam)'}
+  document.addEventListener('keydown',e=>{const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='SELECT'||t.tagName==='TEXTAREA'))return;
+   if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&document.querySelector('#study .fcp-star')){e.preventDefault();toggleFav()}});
+  try{A.applyUI(S.ui||{})}catch(e){}
+  start();
+ }
+ function doneLabel(){return (S.favOn?'Favoritos':(LOTS.length>1?'Lote '+(lot+1)+' de '+LOTS.length:'Baralho'))+' concluído'}
+ return{doneLabel,init,start,nav,commit,decorate,endButtons,bindEnd,get favOn(){return S.favOn},get lotInfo(){return{lot,total:LOTS.length}}};
+})();
+
 const R='var(--f-red)',B='var(--f-blue)',Y='var(--f-yel)',K='var(--f-blk)',W='var(--f-wht)';
 const r=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
 const p=(d,f)=>`<path d="${d}" fill="${f}"/>`;
@@ -283,7 +448,7 @@ let BASE=26,mode='flag',deck=[],i=0,ok=0,bad=0,flipped=false;
 const $=id=>document.getElementById(id);
 function isPen(){return mode==='pen'||mode==='rpen'}
 function base(){if(isPen())return PEN.map((_,k)=>k);return (mode==='par'||mode==='rpar')?D.map((d,k)=>EQ[d[0]]?k:-1).filter(k=>k>=0):D.map((_,k)=>k)}
-function reset(shuffle){deck=base();BASE=deck.length;if(shuffle)for(let k=deck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[deck[k],deck[j]]=[deck[j],deck[k]]}i=0;ok=0;bad=0;render()}
+function reset(){FCP.nav()}
 function backHTML(d){return `<div class="head">${flag(d[0],'flag sm')}<div><div class="letter">${d[0]}</div><div class="phon">${d[1].toUpperCase()}</div>${d[2]?'<span class="snd">* som: RIPEAM 34/35</span>':''}</div></div>
  <p class="en">${d[3]}</p><p class="pt"><b>PT:</b> ${d[4]}</p><div class="trap"><strong>Banca</strong>${d[5]}</div>${eqHTML(d[0])}`}
 function eqHTML(L){const e=EQ[L];if(!e)return '<div class="eq"><strong>2 letras</strong>Sem par de duas letras na Seção Geral.</div>';
@@ -298,8 +463,8 @@ function render(){
  $('barfill').style.width=(BASE?Math.min(100,ok/BASE*100):0)+'%';
  $('card').classList.remove('flipped');flipped=false;$('ok').disabled=$('bad').disabled=true;
  if(i>=total){$('pos').textContent='Fim';
-  $('study').innerHTML=`<div class="face" style="position:static;min-height:300px"><div class="done"><span class="eyebrow">Baralho concluído</span><div class="score">${ok} / ${BASE}</div><p class="sub">${bad?bad+' erro(s) revisado(s) ao longo do caminho.':'Nenhum erro. Agora tente o outro modo.'}</p><button class="btn" id="again">Recomeçar embaralhado</button></div></div>`;
-  $('again').onclick=()=>{restoreStudy();reset(true)};$('grade').hidden=true;return}
+  $('study').innerHTML=`<div class="face" style="position:static;min-height:300px"><div class="done"><span class="eyebrow">${FCP.doneLabel()}</span><div class="score">${ok} / ${BASE}</div><p class="sub">${bad?bad+' erro(s) revisado(s) ao longo do caminho.':'Nenhum erro. Agora tente o outro modo.'}</p>${FCP.endButtons()}</div></div>`;
+  FCP.bindEnd();$('grade').hidden=true;return}
  $('grade').hidden=false;
  $('pos').textContent=`${i+1} / ${total}`;
  if(isPen()){const q=PEN[deck[i]];
@@ -317,16 +482,30 @@ function render(){
 function restoreStudy(){$('study').innerHTML=`<div class="scene"><div class="card" id="card" tabindex="0" role="button" aria-label="Virar cartão"><div class="face front" id="front"></div><div class="face back" id="back"></div></div></div>`;bindCard()}
 function flip(){flipped=!flipped;$('card').classList.toggle('flipped',flipped);if(flipped)$('ok').disabled=$('bad').disabled=false}
 function bindCard(){const c=$('card');c.onclick=flip;c.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}}}
-$('ok').onclick=()=>{ok++;i++;render()};
-$('bad').onclick=()=>{bad++;deck.push(deck[i]);i++;render()};
+$('ok').onclick=()=>{ok++;i++;FCP.commit();render()};
+$('bad').onclick=()=>{bad++;deck.push(deck[i]);i++;FCP.commit();render()};
 $('shuffle').onclick=()=>{restoreStudy();reset(true)};
 $('restart').onclick=()=>{restoreStudy();reset(false)};
-function setMode(m){mode=m;['flag','mean','par','rpar','pen','rpen'].forEach(x=>$('m-'+x).setAttribute('aria-pressed',m===x));restoreStudy();reset(true)}
+function setMode(m){mode=m;['flag','mean','par','rpar','pen','rpen'].forEach(x=>$('m-'+x).setAttribute('aria-pressed',m===x));restoreStudy();FCP.start()}
 $('m-flag').onclick=()=>setMode('flag');$('m-mean').onclick=()=>setMode('mean');$('m-par').onclick=()=>setMode('par');$('m-rpar').onclick=()=>setMode('rpar');$('m-pen').onclick=()=>setMode('pen');$('m-rpen').onclick=()=>setMode('rpen');
 document.addEventListener('keydown',e=>{if(!flipped)return;if(e.key==='ArrowRight')$('ok').click();if(e.key==='ArrowLeft')$('bad').click()});
 $('tbody').innerHTML=D.map(d=>`<tr><td>${flag(d[0],'')}</td><td class="l">${d[0]}${d[2]?'*':''}</td><td><span class="phon">${d[1]}</span></td><td>${d[3]}<br><span class="pt">${d[4]}</span></td><td class="l" style="font-size:14px">${EQ[d[0]]?EQ[d[0]][1]+'<br><span class="pt" style="font-size:11px">'+EQ[d[0]][0]+'</span>':'—'}</td></tr>`).join('');
 $('tbodyP').innerHTML=PEN.map(q=>`<tr><td>${pen(q[0],'')}</td><td class="l" style="font-size:15px">${q[1]}<br><span class="phon" style="font-size:11px">${q[2]}</span></td><td>${q[3]}<br><span class="pt">${q[4]}</span></td></tr>`).join('');
-bindCard();reset(false);
+bindCard();
+{const _r=render;render=function(){_r();FCP.decorate()}}
+const OFF=D.length;
+FCP.init({
+ ids:()=>D.map(d=>d[0]).concat(PEN.map(q=>'pen|'+q[1])),
+ base:()=>isPen()?base().map(k=>k+OFF):base(),
+ favOk:k=>isPen()?k>=OFF:(k<OFF&&((mode!=='par'&&mode!=='rpar')||!!EQ[D[k][0]])),
+ scope:()=>mode,
+ mode:()=>isPen()?'pen':((mode==='par'||mode==='rpar')?'par':'flag')+'|'+mode,
+ get:()=>({deck:deck.map(k=>isPen()?k+OFF:k),i,ok,bad}),
+ set:st=>{BASE=st.pool.length;deck=st.deck.map(k=>isPen()?k-OFF:k);i=st.i;ok=st.ok;bad=st.bad},
+ shell:restoreStudy,render:()=>render(),
+ getUI:()=>({mode}),
+ applyUI:u=>{if(['flag','mean','par','rpar','pen','rpen'].includes(u.mode)){mode=u.mode;['flag','mean','par','rpar','pen','rpen'].forEach(x=>$('m-'+x).setAttribute('aria-pressed',mode===x))}}
+});
 </script>
 </body>
 </html>

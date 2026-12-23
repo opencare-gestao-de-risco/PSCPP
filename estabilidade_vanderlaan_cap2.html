@@ -128,6 +128,73 @@
   @media(max-width:700px){.hero h1{font-size:25px}}
   @media print{nav.toc{display:none}details.pscpp{background:#fff;color:#000;border:1px solid #ccc}}
 </style>
+<style id="fcw-style">
+/* ===== FCW — flashcards com progresso salvo, lotes e favoritos ===== */
+.fcw{--w-verde:var(--verde,#0D3D36);--w-teal:var(--verde2,var(--teal,#1A7A6E));--w-ouro:var(--ouro,#C8A84B);--w-creme:var(--creme,#F7F3EA);--w-card:var(--card,#FFFDF7);--w-linha:var(--linha,#DCD4C2);--w-tinta:var(--tinta,#16302B);--w-mute:var(--mute,#6B6A5E);--w-bad:#B23A2E;
+ display:flex;flex-direction:column;gap:10px;margin:18px 0;font-family:'Trebuchet MS','IBM Plex Sans',system-ui,sans-serif;color:var(--w-tinta);outline:none}
+.fcw-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fcw-sel,.fcw-size{font:inherit;font-size:13px;color:var(--w-tinta);background:var(--w-card);border:1px solid var(--w-linha);border-radius:8px;padding:6px 8px;max-width:100%}
+.fcw-sel.fcw-dim{opacity:.45}
+.fcw-lbl{font-size:12.5px;color:var(--w-mute);display:inline-flex;align-items:center;gap:6px}
+.fcw-btn,.fcw-favbtn{font:inherit;font-size:13px;border:1px solid var(--w-linha);background:var(--w-card);color:var(--w-tinta);border-radius:999px;padding:6px 13px;cursor:pointer}
+.fcw-btn:hover{border-color:var(--w-teal)}
+.fcw-favbtn{border-color:var(--w-ouro);font-weight:bold}
+.fcw-favbtn[aria-pressed="true"]{background:var(--w-ouro);color:var(--w-verde)}
+.fcw-lots{display:flex;flex-wrap:wrap;gap:6px}
+.fcw-lots button{font:inherit;display:inline-flex;align-items:baseline;gap:6px;border:1px solid var(--w-linha);background:var(--w-card);color:var(--w-mute);border-radius:999px;padding:5px 11px;font-size:12.5px;cursor:pointer}
+.fcw-lots button b{color:var(--w-verde)}
+.fcw-lots button small{font-size:11px}
+.fcw-lots button em{font-style:normal;font-size:11px;font-weight:bold;color:var(--w-teal)}
+.fcw-lots button.done{border-color:var(--w-teal)}
+.fcw-lots button[aria-pressed="true"]{background:var(--w-teal);border-color:var(--w-teal)}
+.fcw-lots button[aria-pressed="true"] *{color:var(--w-creme)}
+.fcw-note{margin:0;font-size:12.5px;background:#F3E7BF;border-radius:8px;padding:7px 10px}
+.fcw-prog{display:flex;justify-content:space-between;font-size:12px;color:var(--w-mute);font-variant-numeric:tabular-nums}
+.fcw-line{height:4px;background:var(--w-linha);border-radius:4px;overflow:hidden}
+.fcw-line i{display:block;height:100%;width:0;background:var(--w-teal);transition:width .3s}
+.fcw-scene{position:relative;perspective:1200px}
+.fcw-card{display:grid;cursor:pointer;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.3,1);outline:none}
+.fcw-card.on{transform:rotateY(180deg)}
+.fcw-card:focus-visible .fcw-face{box-shadow:0 0 0 2px var(--w-ouro)}
+.fcw-face{grid-area:1/1;-webkit-backface-visibility:hidden;backface-visibility:hidden;min-height:190px;border-radius:14px;padding:26px 54px 30px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 2px 10px rgba(13,61,54,.1);box-sizing:border-box}
+.fcw-front{background:var(--w-verde);color:var(--w-creme);font-weight:bold;font-size:17px;line-height:1.4}
+.fcw-back{background:var(--w-card);border:1px solid var(--w-linha);color:var(--w-tinta);font-size:14.5px;line-height:1.5;transform:rotateY(180deg)}
+.fcw-fc{max-width:620px}
+.fcw-front .fcw-fc *{color:inherit}
+.fcw-hint{position:absolute;bottom:9px;right:14px;font-size:10.5px;font-weight:normal;color:var(--w-ouro)}
+.fcw-k{font-size:30px;letter-spacing:.04em;font-family:Georgia,serif}
+.fcw-ph{font-size:12px;opacity:.8;margin-top:4px;font-weight:normal}
+.fcw-q{font-size:16.5px;margin:6px 0}
+.fcw-meta{font-size:11.5px;font-weight:normal;opacity:.75;margin:3px 0;letter-spacing:.02em}
+.fcw-back .fcw-meta{color:var(--w-teal);opacity:1}
+.fcw-en{font-style:italic;color:var(--w-teal);margin-bottom:6px}
+.fcw-gk{margin-top:8px;font-size:13px;color:var(--w-mute)}
+.fcw-star{position:absolute;top:10px;right:10px;z-index:5;width:38px;height:38px;border-radius:50%;border:1px solid var(--w-ouro);background:var(--w-card);color:var(--w-ouro);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.fcw-star[aria-pressed="true"]{background:var(--w-ouro);color:var(--w-verde)}
+.fcw-grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fcw-grade button{font:inherit;font-weight:bold;font-size:15px;padding:12px;border-radius:10px;cursor:pointer;border:1.5px solid}
+.fcw-g-bad{background:transparent;color:var(--w-bad);border-color:var(--w-bad)!important}
+.fcw-g-ok{background:var(--w-teal);color:var(--w-creme);border-color:var(--w-teal)!important}
+.fcw-grade button:disabled{opacity:.35;cursor:default}
+.fcw-saved{margin:0;font-size:11px;color:var(--w-mute);text-align:center}
+.fcw-msg{text-align:center;padding:30px 18px;background:var(--w-card);border:1px dashed var(--w-ouro);border-radius:14px;font-size:14.5px}
+.fcw-msg p{margin:6px auto;max-width:460px}
+.fcw-big{display:block;font-size:36px;color:var(--w-ouro);line-height:1}
+.fcw-eye{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--w-teal);font-weight:bold}
+.fcw-score{font-family:Georgia,serif;font-size:38px;color:var(--w-verde);margin:6px 0}
+.fcw-endb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.fcw-next{background:var(--w-teal)!important;border-color:var(--w-teal)!important;color:var(--w-creme)!important}
+.fcw-all{border:1px solid var(--w-linha);border-radius:10px;background:var(--w-card);padding:8px 12px}
+.fcw-all summary{cursor:pointer;font-weight:bold;color:var(--w-verde);font-size:14px}
+.fcw-list{overflow-x:auto;margin-top:8px}
+.fcw-list table{width:100%;border-collapse:collapse;font-size:13.5px}
+.fcw-list td{border-top:1px solid var(--w-linha);padding:7px 8px;vertical-align:top;text-align:left}
+.fcw-lf{font-weight:bold;color:var(--w-verde);width:36%}
+.fcw-lstar{color:var(--w-ouro)}
+.fcw-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#0D3D36;color:#F7F3EA;font:bold 13px 'Trebuchet MS',sans-serif;padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;z-index:9999}
+.fcw-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:520px){.fcw-face{padding:24px 48px 30px 16px;font-size:15.5px}.fcw-front{font-size:16px}}
+</style>
 </head>
 <body>
 
@@ -561,6 +628,179 @@ function pick(i,btn){if(answered)return;answered=true;var Q=QUIZ[qi];
   if(qi>=QUIZ.length-1)document.getElementById('qNext').textContent="Fim ✓";}
 function nextQ(){if(qi<QUIZ.length-1){qi++;loadQ();}}
 loadQ();
+</script>
+<script id="fcw-script">
+/* ===== FCW — flashcards com progresso salvo, lotes e favoritos (cadernos da estante PSCPP) =====
+   Substitui os blocos de flashcards do caderno por um baralho de estudo: um cartão por vez,
+   Errei/Acertei, lotes, favoritos e progresso guardado neste navegador. "Reiniciar tudo" zera o
+   progresso daquele baralho; os favoritos ficam até você tirar a estrela. */
+(function(){
+ if(window.FCW)return;
+ var FILE=(decodeURIComponent(location.pathname).split('/').pop()||'').replace(/\.html?$/i,'')||'caderno';
+ var KEY='pscpp-fcw:'+FILE, SIZES=[0,10,15,20,25,30,40,50];
+ var S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+ if(typeof S!=='object'||!S)S={};
+ if(!Array.isArray(S.fav))S.fav=[];if(!S.inst||typeof S.inst!=='object')S.inst={};
+ var FAV=new Set(S.fav),storeOK=true,INST=[];
+ function save(){S.fav=Array.from(FAV);try{localStorage.setItem(KEY,JSON.stringify(S));storeOK=true}catch(e){storeOK=false}}
+ function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+ function txt(h){var d=document.createElement('div');d.innerHTML=h;return (d.textContent||'').replace(/\s+/g,' ').trim()}
+ function shuffle(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+ function typeset(el){try{if(window.MathJax){if(MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(function(){});else if(MathJax.Hub)MathJax.Hub.Queue(['Typeset',MathJax.Hub,el])}}catch(e){}}
+
+ function mount(el,cfg){
+  var key=cfg.key||('b'+INST.length);
+  var I=S.inst[key];if(!I||typeof I!=='object')I=S.inst[key]={};
+  if(!I.ctx||typeof I.ctx!=='object')I.ctx={};if(!I.lotOf||typeof I.lotOf!=='object')I.lotOf={};
+  if(!I.ui||typeof I.ui!=='object')I.ui={};if(SIZES.indexOf(I.size)<0)I.size=cfg.size||20;I.favOn=!!I.favOn;
+  var cards=cfg.cards||[],filters=cfg.filters||[],seen={};
+  cards.forEach(function(c,k){var id=String(c.id||(key+'|'+txt(c.f).slice(0,90)));if(seen[id]){seen[id]++;id+='#'+seen[id]}else seen[id]=1;c._id=id});
+  var IDX={};cards.forEach(function(c,k){IDX[c._id]=k});
+  var fv=filters.map(function(f,n){var u=I.ui.f&&I.ui.f[n];return f.opts.some(function(o){return String(o[0])===String(u)})?String(u):String(f.def!=null?f.def:f.opts[0][0])});
+  var st={deck:[],i:0,ok:0,bad:0},pool=[],LOTS=[[]],lot=0,ctx='',flipped=false;
+
+  var root=document.createElement('div');root.className='fcw';root.tabIndex=-1;
+  root.innerHTML='<div class="fcw-bar">'+filters.map(function(f,n){return '<select class="fcw-sel" data-n="'+n+'" aria-label="'+esc(f.label||'Filtro')+'">'+f.opts.map(function(o){return '<option value="'+esc(o[0])+'">'+esc(o[1])+'</option>'}).join('')+'</select>'}).join('')+
+   '<label class="fcw-lbl">Cartões por lote <select class="fcw-size">'+SIZES.map(function(n){return '<option value="'+n+'">'+(n||'Todos')+'</option>'}).join('')+'</select></label>'+
+   '<button type="button" class="fcw-favbtn" aria-pressed="false" title="Estudar só os cartões favoritados">★ Favoritos <b class="fcw-favn">0</b></button>'+
+   '<button type="button" class="fcw-btn fcw-shuf" title="Embaralha os cartões que faltam, sem perder o progresso">Embaralhar</button>'+
+   '<button type="button" class="fcw-btn fcw-reset" title="Zera o progresso deste baralho (os favoritos ficam)">Reiniciar tudo</button></div>'+
+   '<div class="fcw-lots" role="group" aria-label="Lotes" hidden></div><p class="fcw-note" hidden></p>'+
+   '<div class="fcw-prog"><span class="fcw-pos"></span><span><b class="fcw-okc">0</b> certas · <b class="fcw-badc">0</b> erradas</span></div>'+
+   '<div class="fcw-line"><i></i></div><div class="fcw-stage"></div>'+
+   '<div class="fcw-grade"><button type="button" class="fcw-g-bad" disabled>Errei</button><button type="button" class="fcw-g-ok" disabled>Acertei</button></div>'+
+   '<p class="fcw-saved">progresso salvo automaticamente neste navegador · toque no cartão para virar · ★ ou tecla F favorita</p>'+
+   (cfg.list===false?'':'<details class="fcw-all"><summary>Ver todos os cartões ('+cards.length+')</summary><div class="fcw-list"></div></details>');
+  el.innerHTML='';el.appendChild(root);
+  function $(s){return root.querySelector(s)}
+  var stage=$('.fcw-stage'),grade=$('.fcw-grade');
+
+  function base(){if(I.favOn)return cards.map(function(c,k){return k}).filter(function(k){return FAV.has(cards[k]._id)});
+   return cards.map(function(c,k){return k}).filter(function(k){return filters.every(function(f,n){return f.test(cards[k],fv[n])})})}
+  function skey(){return (I.favOn?'FAV':fv.join('|'))+'|s'+I.size}
+  function lkey(L){return skey()+'|l'+L}
+  function chunks(a){var n=I.size||a.length||1,o=[];for(var k=0;k<a.length;k+=n)o.push(a.slice(k,k+n));return o.length?o:[[]]}
+  function status(L){var s=I.ctx[lkey(L)];if(!s||!s.d)return null;return{done:s.i>=s.d.length,started:s.i>0,ok:s.ok|0}}
+  function load(k,idx){var s=I.ctx[k];if(!s||!Array.isArray(s.d))return null;var set={},d=[],i=0;idx.forEach(function(x){set[x]=1});
+   s.d.forEach(function(id,n){var x=IDX[id];if(x!==undefined&&set[x]){d.push(x);if(n<s.i)i++}});
+   var have={};d.forEach(function(x){have[x]=1});var extra=shuffle(idx.filter(function(x){return !have[x]}));
+   return{deck:d.concat(extra),i:i,ok:s.ok|0,bad:s.bad|0}}
+  function commit(){I.ctx[ctx]={d:st.deck.map(function(k){return cards[k]._id}),i:st.i,ok:st.ok,bad:st.bad};save();drawLots()}
+  function start(){
+   LOTS=chunks(base());var sk=skey(),l=I.lotOf[sk];
+   if(l==null||l>=LOTS.length){l=-1;for(var k=0;k<LOTS.length;k++){var s=status(k);if(!s||!s.done){l=k;break}}if(l<0)l=0}
+   lot=l;pool=LOTS[l];ctx=lkey(l);
+   st=load(ctx,pool)||{deck:shuffle(pool.slice()),i:0,ok:0,bad:0};
+   I.ui={f:fv.slice()};if(pool.length)I.ctx[ctx]={d:st.deck.map(function(k){return cards[k]._id}),i:st.i,ok:st.ok,bad:st.bad};
+   save();drawBar();render();
+  }
+  function drawBar(){
+   root.querySelectorAll('.fcw-sel').forEach(function(s){s.value=fv[+s.dataset.n];s.classList.toggle('fcw-dim',I.favOn)});
+   $('.fcw-size').value=String(I.size);
+   $('.fcw-favbtn').setAttribute('aria-pressed',I.favOn);paintFavN();
+   var notes=[];if(I.favOn)notes.push('Revendo só os favoritos deste baralho. Toque em ★ Favoritos de novo, ou mude um filtro, para voltar.');
+   if(!storeOK)notes.push('Este navegador não está deixando salvar o progresso (janela anônima?).');
+   $('.fcw-note').textContent=notes.join(' ');$('.fcw-note').hidden=!notes.length;drawLots();
+  }
+  function paintFavN(){var n=cards.filter(function(c){return FAV.has(c._id)}).length;$('.fcw-favn').textContent=n}
+  function drawLots(){var box=$('.fcw-lots');if(LOTS.length<2){box.hidden=true;box.innerHTML='';return}
+   box.hidden=false;var from=1;
+   box.innerHTML=LOTS.map(function(c,k){var s=status(k),to=from+c.length-1,h='<b>Lote '+(k+1)+'</b><small>'+from+'–'+to+'</small>';from=to+1;
+    var mk=s&&s.done?'<em class="fcw-ck">✓</em>':(s&&s.started?'<em>'+Math.min(s.ok,c.length)+'/'+c.length+'</em>':'');
+    return '<button type="button" data-l="'+k+'" aria-pressed="'+(k===lot)+'" class="'+(s&&s.done?'done':'')+'">'+h+mk+'</button>'}).join('');
+   box.querySelectorAll('button').forEach(function(b){b.onclick=function(){I.lotOf[skey()]=+b.dataset.l;start()}})}
+  function curId(){return st.i<st.deck.length?cards[st.deck[st.i]]._id:null}
+  function paintStar(){var s=$('.fcw-star');if(!s)return;var on=FAV.has(curId());s.setAttribute('aria-pressed',on);s.textContent=on?'★':'☆';s.title=on?'Tirar dos favoritos (F)':'Guardar nos favoritos (F)'}
+  function toggleFav(){var id=curId();if(!id)return;if(FAV.has(id))FAV.delete(id);else FAV.add(id);save();paintStar();INST.forEach(function(x){x.paintFavN()});toast(FAV.has(id)?'★ Guardado nos favoritos':(I.favOn?'Tirado dos favoritos — sai desta aba na próxima rodada':'Tirado dos favoritos'))}
+  function setGrade(on){grade.querySelectorAll('button').forEach(function(b){b.disabled=!on})}
+  function flip(){var c=$('.fcw-card');if(!c)return;flipped=!flipped;c.classList.toggle('on',flipped);if(flipped)setGrade(true)}
+  function render(){
+   var n=pool.length;flipped=false;setGrade(false);
+   $('.fcw-okc').textContent=st.ok;$('.fcw-badc').textContent=st.bad;$('.fcw-line i').style.width=(n?Math.min(100,st.ok/n*100):0)+'%';
+   if(!n){grade.hidden=true;$('.fcw-pos').textContent='0 / 0';
+    stage.innerHTML=I.favOn?'<div class="fcw-msg"><span class="fcw-big">★</span><p><b>Nenhum favorito neste baralho ainda.</b></p><p>Durante o estudo, toque na estrela do cartão (ou aperte F) para guardá-lo aqui. Ele fica até você tirar a estrela.</p></div>'
+     :'<div class="fcw-msg"><p>Nenhum cartão neste filtro.</p></div>';return}
+   if(st.i>=st.deck.length){grade.hidden=true;$('.fcw-pos').textContent='Fim';
+    var next=lot+1<LOTS.length,lab=I.favOn?'Favoritos concluídos':(LOTS.length>1?'Lote '+(lot+1)+' de '+LOTS.length+' concluído':'Baralho concluído');
+    stage.innerHTML='<div class="fcw-msg"><span class="fcw-eye">'+lab+'</span><div class="fcw-score">'+st.ok+' / '+n+'</div><p>'+(st.bad?st.bad+' erro(s) revisado(s) no caminho.':'Nenhum erro.')+'</p><div class="fcw-endb">'+
+     (next?'<button type="button" class="fcw-btn fcw-next">Próximo lote ('+(lot+2)+' de '+LOTS.length+') →</button>':'')+
+     '<button type="button" class="fcw-btn fcw-redo">Refazer '+(LOTS.length>1?'este lote':(I.favOn?'os favoritos':'o baralho'))+' embaralhado</button></div></div>';
+    var nb=$('.fcw-next');if(nb)nb.onclick=function(){I.lotOf[skey()]=lot+1;start()};$('.fcw-redo').onclick=redo;return}
+   grade.hidden=false;var c=cards[st.deck[st.i]];
+   $('.fcw-pos').textContent=(st.i+1)+' / '+st.deck.length;
+   stage.innerHTML='<div class="fcw-scene"><div class="fcw-card" tabindex="0" role="button" aria-label="Virar cartão"><div class="fcw-face fcw-front"><div class="fcw-fc">'+c.f+'</div><span class="fcw-hint">toque para virar ↻</span></div><div class="fcw-face fcw-back"><div class="fcw-fc">'+c.b+'</div></div></div><button type="button" class="fcw-star" aria-label="Favoritar cartão">☆</button></div>';
+   var card=$('.fcw-card');card.onclick=flip;
+   $('.fcw-star').onclick=function(e){e.stopPropagation();toggleFav()};paintStar();typeset(stage);
+  }
+  function grade_(ok){if(!flipped||st.i>=st.deck.length)return;if(ok)st.ok++;else{st.bad++;st.deck.push(st.deck[st.i])}st.i++;commit();render()}
+  function redo(){delete I.ctx[ctx];I.lotOf[skey()]=lot;save();start()}
+  $('.fcw-g-ok').onclick=function(){grade_(true)};$('.fcw-g-bad').onclick=function(){grade_(false)};
+  $('.fcw-shuf').onclick=function(){if(st.i>=st.deck.length){redo();return}st.deck=st.deck.slice(0,st.i).concat(shuffle(st.deck.slice(st.i)));commit();render()};
+  $('.fcw-reset').onclick=function(){if(!confirm('Reiniciar tudo?\n\nZera o progresso de todos os lotes e filtros deste baralho. Os favoritos continuam guardados.'))return;I.ctx={};I.lotOf={};save();start()};
+  $('.fcw-size').onchange=function(e){I.size=+e.target.value;start()};
+  $('.fcw-favbtn').onclick=function(){I.favOn=!I.favOn;start()};
+  root.querySelectorAll('.fcw-sel').forEach(function(s){s.onchange=function(){fv[+s.dataset.n]=s.value;I.favOn=false;start()}});
+  root.addEventListener('keydown',function(e){var t=e.target;if(t.tagName==='SELECT'||t.tagName==='INPUT')return;
+   if((e.key===' '||e.key==='Enter')&&t.classList.contains('fcw-card')){e.preventDefault();flip()}
+   else if(e.key==='ArrowRight'&&flipped){e.preventDefault();grade_(true)}
+   else if(e.key==='ArrowLeft'&&flipped){e.preventDefault();grade_(false)}
+   else if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey&&$('.fcw-star')){e.preventDefault();toggleFav()}});
+  var det=$('.fcw-all');if(det)det.addEventListener('toggle',function(){if(det.open&&!det._done){det._done=1;
+   $('.fcw-list').innerHTML='<table><tbody>'+cards.map(function(c){return '<tr><td class="fcw-lf">'+(FAV.has(c._id)?'<span class="fcw-lstar">★</span> ':'')+c.f+'</td><td>'+c.b+'</td></tr>'}).join('')+'</tbody></table>';typeset(det)}});
+  INST.push({paintFavN:paintFavN});
+  start();
+ }
+ var T=null;function toast(m){if(!T){T=document.createElement('div');T.className='fcw-toast';T.setAttribute('role','status');document.body.appendChild(T)}
+  T.textContent=m;T.classList.add('on');clearTimeout(T._h);T._h=setTimeout(function(){T.classList.remove('on')},1400)}
+
+ /* ---------- detecção automática dos formatos de flashcards dos cadernos ---------- */
+ function inner(el,drop){if(!el)return '';var c=el.cloneNode(true);if(drop)c.querySelectorAll(drop).forEach(function(x){x.remove()});return c.innerHTML.trim()}
+ function holder(container,key){var w=document.createElement('div');w.className='fcw-host';container.parentNode.insertBefore(w,container);container.remove();return w}
+ function auto(){
+  var n=0;
+  // 1) baralho do CIS (fcwrap + CARDS + FAMNOME)
+  var wrap=document.querySelector('.fcwrap');
+  if(wrap&&typeof CARDS!=='undefined'&&typeof FAMNOME!=='undefined'){
+   var P={3:' · já cobrado',2:' · alto potencial'};
+   var cs=CARDS.map(function(c){var ph=(c.fam==='proc'||c.fam==='xii'||typeof fon!=='function')?'':fon(c.c);
+    return{id:c.id,raw:c,f:'<div class="fcw-k">'+esc(c.c)+'</div>'+(ph?'<div class="fcw-ph">'+esc(ph)+'</div>':'')+'<div class="fcw-meta">'+esc(FAMNOME[c.fam]+(P[c.p]||''))+'</div>',
+     b:(c.en?'<div class="fcw-en">'+esc(c.en)+'</div>':'')+'<div>'+esc(c.x)+'</div>'+(c.g?'<div class="fcw-gk">↳ '+esc(c.g)+'</div>':'')}});
+   var fo=[['todas','Todas as famílias']].concat(Object.keys(FAMNOME).map(function(k){return[k,FAMNOME[k]]}));
+   mount(wrap,{key:'cis',cards:cs,list:false,filters:[
+    {label:'Família',opts:fo,def:'letras',test:function(c,v){return v==='todas'||c.raw.fam===v}},
+    {label:'Prioridade',opts:[['0','Todas as prioridades'],['2','Alto potencial + já cobrados'],['3','Só já cobrados']],def:'2',test:function(c,v){return c.raw.p>=+v}}]});n++}
+  // 2) baralhos por capítulo (.deck + CARTAS + CAPNOME): NORMAM-204/311, Stopford
+  var decks=document.querySelectorAll('.deck');
+  if(decks.length&&typeof CARTAS!=='undefined'&&typeof CAPNOME!=='undefined'){
+   var caps=[];CARTAS.forEach(function(c){if(caps.indexOf(c[1])<0)caps.push(c[1])});caps.sort(function(a,b){return a-b});
+   var REF=FILE.indexOf('normam204')===0?'NORMAM-204 · ':'';var PR={3:' · já cobrado',2:' · alto potencial'};
+   var all=CARTAS.map(function(c){return{id:c[0],raw:c,f:'<div class="fcw-meta">'+esc(c[2])+'</div><div class="fcw-q">'+esc(c[3])+'</div><div class="fcw-meta">'+esc(CAPNOME[c[1]]+(PR[c[6]]||''))+'</div>',
+     b:'<div class="fcw-meta">'+esc(REF+c[2])+'</div><div>'+esc(c[4])+'</div>'+(c[5]?'<div class="fcw-gk">↳ '+esc(c[5])+'</div>':'')}});
+   decks.forEach(function(el){var cap=+el.getAttribute('data-cap')||0;
+    var cs=all.filter(function(c){return !cap||c.raw[1]===cap}).map(function(c){return{id:c.id,raw:c.raw,f:c.f,b:c.b}});
+    var fl=[];if(!cap)fl.push({label:'Capítulo',opts:[['0','Todos os capítulos']].concat(caps.map(function(c){return[String(c),CAPNOME[c]]})),def:'0',test:function(c,v){return v==='0'||c.raw[1]===+v}});
+    fl.push({label:'Prioridade',opts:[['1','Todas as cartas'],['2','Alto potencial + já cobrados'],['3','Só já cobrados']],def:'1',test:function(c,v){return c.raw[6]>=+v}});
+    mount(el,{key:'deck'+cap,cards:cs,filters:fl,list:false});n++})}
+  // 3) grades de cartões que viram (.fc com .fc-front/.fc-back ou .fc-f/.fc-b)
+  var groups=[];document.querySelectorAll('.fc').forEach(function(fc){if(fc.closest('.fcw,.fcwrap'))return;var p=fc.parentNode;if(groups.indexOf(p)<0)groups.push(p)});
+  groups.forEach(function(p,gi){var cs=[];p.querySelectorAll(':scope > .fc').forEach(function(fc){
+    var fr=fc.querySelector('.fc-front,.fc-f'),bk=fc.querySelector('.fc-back,.fc-b');if(!fr||!bk)return;
+    var q=fr.querySelector(':scope > .q');cs.push({f:q?q.innerHTML.trim():inner(fr,'.hintflip,.hint'),b:bk.innerHTML.trim()})});
+   if(!cs.length)return;var key=p.dataset&&p.dataset.g!=null?'g'+p.dataset.g:(p.id||('grid'+gi));mount(holder(p),{key:key,cards:cs});n++});
+  // 4) .flip (.flipfront/.flipback)
+  var fg=[];document.querySelectorAll('.flip').forEach(function(x){if(x.querySelector('.flipfront')&&fg.indexOf(x.parentNode)<0)fg.push(x.parentNode)});
+  fg.forEach(function(p,gi){var cs=[];p.querySelectorAll(':scope > .flip').forEach(function(x){cs.push({f:inner(x.querySelector('.flipfront')),b:inner(x.querySelector('.flipback'))})});
+   if(cs.length){mount(holder(p),{key:p.id||('flip'+gi),cards:cs});n++}});
+  // 5) details.card (summary = frente, .ans = verso)
+  var dg=[];document.querySelectorAll('details.card').forEach(function(d){if(d.querySelector('summary')&&dg.indexOf(d.parentNode)<0)dg.push(d.parentNode)});
+  dg.forEach(function(p,gi){var cs=[];p.querySelectorAll(':scope > details.card').forEach(function(d){var s=d.querySelector('summary'),a=d.querySelector('.ans');if(s&&a)cs.push({f:s.innerHTML.trim(),b:a.innerHTML.trim()})});
+   if(cs.length){mount(holder(p),{key:'det'+gi,cards:cs});n++}});
+  return n;
+ }
+ window.FCW={mount:mount,auto:auto};
+ function go(){setTimeout(auto,0)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
 </script>
 </body>
 </html>
