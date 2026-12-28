@@ -804,6 +804,13 @@ const CADERNOS = [
     desc:"Consulta rápida: para cada sinal de uma letra, o grupo da Seção Geral que diz o mesmo. 11 equivalentes exatos (B·SW, D·RU, L·SO, M·SP1, O·GW, Q·ZS, S·QI1, U·NF, X·RT, Y·RB, Z·KF), 3 parciais (J·IT1, F·DV1, A·IR), os falsos gêmeos V×CB e W×MAA e as 12 letras sem par, com o original em inglês e os ganchos de memorização.",
     tags:["DECORAR","BANCA","CIS","Letra única","Seção Geral","Consulta rápida"]
   },
+  {
+    materia:"ripeam", badge:"RIPEAM · Mapa interativo",
+    titulo:"Mapa de decisão do RIPEAM — se isso, então aquilo",
+    arquivo:"ripeam_mapa_decisao.html",
+    desc:"Fluxograma interativo das Regras 1 a 38, do básico ao complexo: onde estou, quem é a outra (luzes e marcas), o que faço sempre, canal estreito e TSS, embarcações à vista (ultrapassagem, tipos diferentes, vela, proa, cruzamento), visibilidade restrita, sinais sonoros e minhas luzes, com as diferenças da NORMAM-202 (Cap. 11). Modo Mapa, com ligações entre as regras, e modo Passo a passo, que esconde a resposta. Atalho por número da Regra, busca, diagramas de encontro e pegadinhas de banca.",
+    tags:["BANCA","DECORAR","CONFLITO","RIPEAM","COLREG 72","NORMAM-202","Luzes e marcas","Ultrapassagem","Rumos cruzados","Visibilidade restrita","Sinais sonoros","Canal estreito","TSS","Mapa interativo"]
+  },
   // ↑ Adicione novos cadernos acima desta linha, no mesmo formato.
 ];
 
@@ -811,6 +818,7 @@ const CADERNOS = [
 const MATERIAS = {
   "formulas":{ titulo:"Fórmulas", sub:"Formulário consolidado de todos os módulos · fórmulas, conversões e exemplos resolvidos", cor:"#C8A84B" },
   "flashcards":{ titulo:"Flashcards", sub:"Baralhos de memorização de qualquer módulo · repetição espaçada · erros voltam ao fim", cor:"#B8860B" },
+  "ripeam":{ titulo:"RIPEAM", sub:"Módulos III e IV · COLREG 72, Regras 1 a 38 · NORMAM-202, Cap. 11", cor:"#1A7A6E" },
   "publicacoes-dhn":{ titulo:"Publicações Náuticas DHN", sub:"Bloco III · item 27 · fontes primárias: Carta 12.000 · Roteiro · Lista de Faróis · LAR · CCM · Avisos", cor:"#0D3D36" },
   "navegacao":{ titulo:"Navegação — Miguens", sub:"Bloco III · Miguens Vol. I e III · núcleo de referência", cor:"#1F6F8B" },
   "manobra-resist":{ titulo:"Manobrabilidade — Resistência", sub:"Módulo I · Bloco A · Resistência ao Avanço", cor:"#2C5F8A" },
@@ -826,7 +834,7 @@ const MATERIAS = {
   "legislacao":{ titulo:"Legislação e Regulamentação", sub:"Módulo IV · LESTA · Tribunal Marítimo · NORMAMs · Portos e Registro", cor:"#4A5A2E" },
   "economia":{ titulo:"Economia Marítima — Stopford", sub:"Módulo VII · Bloco E · Economia marítima, 3. ed. (Blucher, 2017) · Caps. 1–17", cor:"#0D3D36" }
 };
-const ORDEM = ["formulas","flashcards","navegacao","publicacoes-dhn","manobra-resist","manobra-prop","manobra-leme","manobrabilidade","manobra-ambiente","seakeeping","shiphandling","arte-naval","meteorologia","comunicacoes","legislacao","economia"];
+const ORDEM = ["formulas","flashcards","navegacao","ripeam","publicacoes-dhn","manobra-resist","manobra-prop","manobra-leme","manobrabilidade","manobra-ambiente","seakeeping","shiphandling","arte-naval","meteorologia","comunicacoes","legislacao","economia"];
 
 
 // ===== Busca geral no conteúdo de todos os cadernos =====

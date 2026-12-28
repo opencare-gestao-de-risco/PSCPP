@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Mapa de decisão do RIPEAM</title>
+<meta name="claude:search" content="Mapa mental interativo do RIPEAM (COLREG 72) em lógica se/então, do básico ao complexo, com as diferenças da NORMAM-202. A pessoa abre os ramos, pula para qualquer regra de 1 a 38, busca termos ou percorre uma situação passo a passo. Fluxograma em verde-escuro e dourado, com luzes, marcas, apitos e situações de encontro desenhados.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F7F3EA,#0a1f1c);--card:light-dark(#fff,#12302b);--ink:light-dark(#17302c,#f1ecdf);--mut:light-dark(#4d625e,#b3c4bf);--deep:light-dark(#0D3D36,#1b5a50);--teal:light-dark(#1A7A6E,#7fd0c3);--gold:#C8A84B;--line:light-dark(#b9b08f,#46675f);--warn:light-dark(#fbe6df,#4a231b);--warnink:light-dark(#8a2b14,#ffc3b2);--ui:system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Georgia,"Times New Roman",serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:#0D3D36;color:#F7F3EA;padding:20px 20px 14px}
+h1{margin:0 0 4px;font-size:clamp(27px,4vw,40px);line-height:1.05;font-weight:700}
+header p{margin:0 0 14px;max-width:66ch;color:#d9e4dd}
+.bar{display:flex;flex-wrap:wrap;gap:8px;font-family:var(--ui);font-size:15px}
+.bar button,.bar input{min-height:44px;border:1px solid #5d8a80;border-radius:8px;background:#124a42;color:#fff;padding:0 14px}
+.bar button[aria-pressed=true]{background:#C8A84B;color:#0D3D36;border-color:#C8A84B;font-weight:700}
+.bar input{flex:1 1 190px;font-size:16px}.bar input::placeholder{color:#bcd0ca}
+#idx{display:flex;gap:6px;overflow-x:auto;padding:12px 2px 4px;font-family:var(--ui)}
+#idx span{flex:none;align-self:center;font-size:14px;color:#d9e4dd}
+#idx button{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #C8A84B;background:none;color:#F7F3EA;font-size:15px}
+#idx button:hover{background:#C8A84B;color:#0D3D36}
+#msg{font:14px var(--ui);min-height:20px;padding-top:6px;color:#f0dfa8}
+</style>
+<header>
+<a href="index.html" style="display:inline-block;padding:6px 0 12px;color:#f0dfa8;font:600 15px var(--ui)">← Estante PSCPP</a>
+<h1>RIPEAM: se isso, então aquilo</h1>
+<p>Do mais básico ao mais complexo. Toque em um cartão para abrir o próximo passo. Os botões “→” levam às regras ligadas.</p>
+<div class="bar">
+<button id="mMap" aria-pressed="true">Mapa</button><button id="mStep" aria-pressed="false">Passo a passo</button>
+<input id="q" type="search" placeholder="Buscar: calado, 2 curtos, radar…" aria-label="Buscar no mapa">
+<button id="all">Abrir tudo</button><button id="none">Recolher</button><button id="zo" aria-label="Diminuir">−</button><button id="zi" aria-label="Aumentar">+</button>
+</div>
+<div id="idx"><span>Ir para a Regra</span></div><div id="msg" role="status"></div>
+</header>
+<style>
+#map{overflow:auto;padding:22px 20px 80px;min-height:70vh}
+.n{display:flex;align-items:flex-start}
+.k{display:flex;flex-direction:column;gap:12px;margin-left:22px;padding-left:22px;border-left:2px solid var(--line)}
+.k>.n{position:relative}.k>.n::before{content:"";position:absolute;left:-22px;top:24px;width:22px;border-top:2px solid var(--line)}
+.c{flex:none;width:272px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.c.has{cursor:pointer}.c.q{background:var(--deep);color:#fff;border-color:var(--deep)}
+.c.x{background:var(--warn);border-color:var(--warnink)}
+.c.hit{box-shadow:0 0 0 4px var(--gold)}
+.se{display:block;font:600 14px/1.35 var(--ui);color:var(--teal);margin-bottom:4px}.q .se{color:#f0dfa8}.x .se{color:var(--warnink)}
+.tx{display:block}.r{display:inline-block;font:700 13px var(--ui);border:1px solid currentColor;border-radius:20px;padding:1px 9px;margin-top:7px;opacity:.9}
+.g{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;font:13px/1.3 var(--ui)}
+.g figure{margin:0;display:flex;align-items:center;gap:6px}.g figcaption{max-width:150px}
+.sc{display:block;width:100%;height:auto;margin-top:8px;border-radius:8px}
+.lk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lk button{font:600 13px/1.25 var(--ui);min-height:36px;text-align:left;border:1px dashed currentColor;border-radius:8px;background:none;color:var(--teal);padding:4px 9px}.q .lk button{color:#fff}
+.tg{display:block;margin-top:8px;font:700 14px var(--ui);background:none;border:0;padding:6px 0;min-height:32px;color:var(--teal)}.q .tg{color:#f0dfa8}
+@media(max-width:640px){#map{padding:16px 16px 60px}.n{display:block}.c{width:100%}.k{margin:10px 0 0 6px;padding-left:12px}.k>.n::before{left:-12px;width:12px}#zi,#zo{display:none}}
+#step{max-width:760px;margin:0 auto;padding:22px 20px 80px}
+#path{font:14px/1.5 var(--ui);margin:0 0 14px;padding:0;list-style:none}
+#path button{background:none;border:0;padding:5px 0;text-align:left;color:var(--teal);text-decoration:underline}
+#step .c{width:100%;padding:18px 20px;font-size:19px;cursor:default}
+#opt{display:grid;gap:10px;margin-top:16px}
+#opt button,#again{min-height:52px;text-align:left;border:2px solid var(--teal);background:var(--card);border-radius:10px;padding:10px 16px;font:600 16px/1.35 var(--ui)}
+#opt button:hover{background:var(--deep);color:#fff}#again{margin-top:18px;border-color:var(--gold)}
+#step h2{font-size:18px;margin:20px 0 0}
+footer{border-top:1px solid var(--line);padding:18px 20px 40px;font:14px/1.5 var(--ui);color:var(--mut)}footer p{max-width:80ch;margin:0 0 8px}
+</style>
+<main><div id="map"></div>
+<section id="step" hidden><ul id="path"></ul><div id="cur"></div><h2 id="ask"></h2><div id="opt"></div><button id="again">Recomeçar</button></section></main>
+<footer><p>Fontes: sua tradução do COLREG (ed. consolidada 2018), Regras 1 a 38, e NORMAM-202/DPC, Capítulo 11. Os Anexos I a IV não estão no PDF da tradução: a lista de sinais de perigo e o Anexo II precisam ser conferidos no original em inglês.</p><p>Diagramas esquemáticos, sem escala. Apitos: barra longa = 4 a 6 s; ponto = cerca de 1 s.</p></footer>
+<script>
+{
+// n(condição "se", texto "então", regra, opções, filhos) — opções: id, k (q pergunta, x pegadinha), L luzes, M marcas, S som, sc cena, v ligações
+const n=(se,tx,r='',o={},c=[])=>({se,tx,r,...o,c});
+const Q=(se,tx,r,o,c)=>n(se,tx,r,{k:'q',...o},c), X=(se,tx,r,o={},c)=>n(se,tx,r,{k:'x',...o},c);
+const T=Q('Começo','O que preciso decidir agora?','',{id:'raiz'},[
+
+Q('1. Se ainda não sei qual norma vale','Onde estou navegando?','1',{id:'onde'},[
+ n('Se estou em alto-mar ou em águas ligadas a ele, navegáveis por navios de mar','Aplico o RIPEAM.','1(a)'),
+ Q('Se estou em águas interiores brasileiras','Aplico o RIPEAM mais as regras especiais da NORMAM-202, que são complementares. O que muda?','NORMAM 11.1',{id:'normam'},[
+  n('Se encontro outra de proa em rio, com corrente','Ambas guinam para boreste e passam bombordo com bombordo. Quem desce com a corrente tem preferência, desde que combine antes o modo e o local e faça os sinais da Regra 34.','NORMAM 11.14',{v:['r14','s34']}),
+  n('Se há ponte à frente','Não cruzo nem ultrapasso outra sob o vão, salvo se a largura do canal comportar passagem simultânea.','NORMAM 11.13',{v:['r13']}),
+  n('Se cruzo com embarcação pequena, rebocando ou empurrando, ou me aproximo de atracada','Velocidade apropriada, para não causar avaria com banzeiro ou mareta.','NORMAM 11.6',{v:['r6']}),
+  n('Se navego em rio com canal estreito, com propulsão mecânica','Tão próximo quanto possível e seguro do limite a meu boreste.','NORMAM 11.9',{v:['r9']}),
+  n('Se sou restrita por comprimento ou boca, ou levo, reboco ou empurro carga explosiva ou inflamável','Na navegação interior, sou considerada com capacidade de manobra restrita (RAM).','NORMAM 11.3(c)',{v:['ram']}),
+  n('Se procuro esquema de separação de tráfego','Item reservado: só para quando forem estabelecidos.','NORMAM 11.10',{v:['r10']}),
+  n('Se há barcaça atracada reduzindo canal de menos de 80 m, grupo com mais de duas bocas ou mais de 25 m, ou não paralela à margem','Duas luzes brancas, visíveis a pelo menos 1 milha, nas extremidades mais afastadas da margem.','NORMAM 11.62')]),
+ n('Se a autoridade local tem regra especial para porto, rio, lago ou via interior','A regra especial vale e deve se conformar ao RIPEAM tanto quanto possível.','1(b)'),
+ n('Se seguir a regra à risca leva a perigo imediato','Posso me afastar dela, só para evitar esse perigo.','2(b)',{id:'r2'},[
+  X('Se acho que isso me exime de culpa','Não exime: nada isenta da negligência nem da falta de precaução ordinária de marinheiro.','2(a)')])]),
+
+Q('2. Se preciso saber quem é a outra (ou quem sou eu)','Que luzes ou marcas aparecem em linha vertical?','3',{id:'quem'},[
+ Q('Se são duas luzes de todo o horizonte','Quais as cores, de cima para baixo?','',{},[
+  n('Vermelha sobre vermelha','Sem governo (NUC): por circunstância excepcional, não consegue manobrar. Luzes de bordo e alcançado só com seguimento.','27(a)',{id:'nuc',L:'RR',M:'bb',S:'-..',v:['r18']},[
+   X('Se também há luz(es) branca(s) de fundeio','Está encalhada, não sem governo. De dia, três bolas.','30(d)',{v:['enc']})]),
+  n('Verde sobre branca','Pescando de arrasto. Com seguimento, soma luzes de bordo e alcançado. Com 50 m ou mais, luz de mastro a ré e mais alta que a verde.','26(b)',{L:'GW',M:'h',S:'-..',v:['r18']}),
+  n('Vermelha sobre branca','Pescando, sem ser arrasto. Se o aparelho passa de 150 m na horizontal, luz branca ou cone de vértice para cima na direção dele.','26(c)',{L:'RW',M:'h',S:'-..',v:['r18']},[
+   X('Se pesca de corrico','Não é “engajada na pesca”: o aparelho não restringe a manobra.','3(d)')]),
+  n('Branca sobre vermelha','Embarcação de praticagem em serviço. Em movimento, soma bordo e alcançado; fundeada, soma o fundeio. Fora de serviço, luzes comuns do seu porte.','29',{id:'prat',L:'WR'},[
+   n('Se há visibilidade restrita','Além do sinal normal, pode soar quatro curtos de identidade.','35(k)',{S:'....'})]),
+  n('Vermelha sobre verde, no topo','À vela. São luzes opcionais, somadas a bordo e alcançado, e nunca junto da lanterna combinada.','25(c)',{id:'vela',L:'RG',S:'-..',v:['r12','r18']},[
+   X('Se está com vela e motor ligado','É propulsão mecânica. De dia, cone com o vértice para baixo.','25(e)',{M:'v'}),
+   n('Se é a remo','Pode usar as luzes de vela ou ter pronta uma lanterna branca.','25(d)')])]),
+ Q('Se são três luzes de todo o horizonte','Quais as cores?','',{},[
+  n('Vermelha, branca, vermelha','Capacidade de manobra restrita (RAM): a natureza do trabalho limita a manobra. Com seguimento, soma mastro, bordo e alcançado.','27(b)',{id:'ram',L:'RWR',M:'bdb',S:'-..',v:['r18']},[
+   n('Se draga ou faz operação submarina com obstrução','Duas vermelhas ou duas bolas no bordo obstruído. Duas verdes ou dois losangos no bordo livre: passo por aí.','27(d)'),
+   n('Se é pequena e está em mergulho','RAM à noite e réplica rígida da bandeira “A”, de pelo menos 1 m.','27(e)')]),
+  n('Três vermelhas','Restrita pelo calado: propulsão mecânica com calado grande para a água disponível. São luzes facultativas, somadas às da Regra 23.','28',{id:'cbd',L:'RRR',M:'c',S:'-..',v:['r18d']}),
+  n('Três verdes: uma no topo do mastro de vante e uma em cada lais da verga','Varredura de minas: não me aproximo a menos de 1000 m.','27(f)',{L:'GGG',M:'bbb'})]),
+ Q('Se só há luzes de mastro, bordo e alcançado','Quantas luzes de mastro?','23',{},[
+  n('Uma','Propulsão mecânica com menos de 50 m (a segunda é facultativa).','23(a)',{L:'W'}),
+  n('Duas, a de ré mais alta','Propulsão mecânica, obrigatório a partir de 50 m.','23(a)',{S:'-'}),
+  n('Duas na mesma vertical','Rebocando com reboque de até 200 m, ou empurrando ou a contrabordo.','24',{id:'reb',L:'WW',S:'-..'},[
+   n('Se há luz amarela acima da de alcançado','Reboca pela popa.','24(a)',{L:'YW'}),
+   n('Se não há amarela','Empurra à vante ou reboca a contrabordo.','24(c)'),
+   X('Se empurradora e empurrada formam unidade composta rígida','Conta como propulsão mecânica: luzes da Regra 23 e apito das alíneas (a) ou (b).','24(b) · 35(f)')]),
+  n('Três na mesma vertical','Rebocando com reboque de mais de 200 m. De dia, losango.','24(a)',{L:'WWW',M:'d',S:'-..'}),
+  n('Nenhuma: só bordo e alcançado','À vela em movimento ou embarcação rebocada.','25(a) · 24(e)',{v:['vela']})]),
+ Q('Se há luz intermitente (120 ou mais lampejos por minuto)','Qual a cor?','21(f)',{},[
+  n('Amarela','Colchão de ar, operando sem deslocamento.','23(b)',{L:'Y'}),
+  n('Vermelha de alta intensidade','WIG, só decolando, pousando ou em voo perto da superfície.','23(c)',{L:'R',v:['wig']})]),
+ Q('Se está parada: fundeada ou encalhada','Há duas vermelhas ou três bolas?','30',{},[
+  n('Não','Fundeada: branca a vante e outra mais baixa a ré. Com menos de 50 m, pode ser uma só. Com 100 m ou mais, ilumina também os conveses.','30(a)–(c)',{M:'b',v:['sino']}),
+  n('Sim','Encalhada: luzes de fundeio mais duas vermelhas.','30(d)',{id:'enc',L:'RR',M:'bbb',v:['sino']})]),
+ n('Se é hidroavião ou WIG e não consegue exibir as luzes exatas','Exibe luzes e marcas o mais próximo possível.','31')]),
+
+Q('3. Se estou navegando, em qualquer visibilidade','O que faço sempre?','4',{id:'sempre'},[
+ n('Sempre','Vigilância por vista, audição e todos os meios disponíveis.','5'),
+ n('Sempre','Velocidade segura: consigo agir e parar a tempo.','6',{id:'r6'},[
+  n('Se não tenho radar operacional','Peso visibilidade, tráfego, manobrabilidade, luz de fundo à noite, vento, mar, corrente e perigos, calado e profundidade.','6(a)'),
+  n('Se tenho radar operacional','Somo limitações do radar, escala, interferência, alvos pequenos não detectados, número e movimento dos alvos.','6(b)')]),
+ Q('Se detecto outra embarcação','Existe risco de abalroamento?','7',{id:'r7'},[
+  n('Se a marcação não varia de modo apreciável','Há risco.','7(d)(i)',{v:['r8','vejo','nevoa']}),
+  n('Se tenho dúvida','Considero que há risco.','7(a)',{v:['r8']}),
+  X('Se a marcação varia bastante','Ainda pode haver risco: navio muito grande, reboque ou curta distância.','7(d)(ii)'),
+  X('Se a informação é escassa, sobretudo de radar','Não faço suposições.','7(c)')]),
+ Q('Se há risco e preciso agir','Que tipo de ação?','8',{id:'r8'},[
+  n('Em regra','Positiva, com ampla antecedência, grande o bastante para a outra perceber. Nada de pequenas alterações sucessivas.','8(a)(b)'),
+  n('Se há espaço de sobra','Mudar só o rumo pode ser o mais eficaz, se cedo, substancial e sem criar outra aproximação excessiva.','8(c)'),
+  n('Se preciso de tempo ou o choque se aproxima','Reduzo, paro ou inverto as máquinas.','8(e)'),
+  n('Depois de agir','Verifico a eficácia até a outra estar passada e safa.','8(d)'),
+  Q('Se a regra diz “não dificultar a passagem”','Quem sou eu nessa relação?','8(f)',{id:'r8f'},[
+   n('Devo não dificultar','Ajo cedo para deixar espaço. A obrigação continua mesmo se surgir risco.','8(f)(i)(ii)'),
+   X('Minha passagem não deve ser dificultada','Se há risco, continuo plenamente obrigada às regras de governo.','8(f)(iii)')])])]),
+
+Q('4. Se o lugar tem regra própria','Canal estreito ou esquema de separação (TSS)?','9 · 10',{id:'lugar'},[
+ Q('Canal estreito ou via de acesso','O que estou fazendo?','9',{id:'r9'},[
+  n('Seguindo o canal','Junto ao limite externo a meu boreste, se seguro e praticável.','9(a)'),
+  n('Tenho menos de 20 m ou estou à vela','Não dificulto quem só navega com segurança dentro do canal.','9(b)',{v:['r8f']}),
+  n('Estou pescando','Não dificulto nenhuma outra que navegue no canal.','9(c)',{v:['r8f']}),
+  n('Quero cruzar','Não cruzo se isso dificultar quem só navega com segurança ali. Ela pode soar o sinal de dúvida.','9(d)',{v:['duvida']}),
+  Q('Quero ultrapassar','A outra precisa manobrar para eu passar?','9(e)',{id:'r9e'},[
+   n('Sim','Peço por apito e espero a concordância.','34(c)',{},[
+    n('Por boreste dela','Dois longos e um curto.','34(c)(i)',{S:'--.'}),
+    n('Por bombordo dela','Dois longos e dois curtos.','34(c)(i)',{S:'--..'}),
+    n('Se ela concorda','Longo, curto, longo, curto, e abre espaço.','34(c)(ii)',{S:'-.-.'}),
+    n('Se ela duvida','Pode soar cinco ou mais curtos rápidos.','34(d)',{S:'.....'})]),
+   n('Não','Ultrapasso mantendo-me fora do caminho dela.','13',{v:['r13']}),
+   X('Se ela concordou','Continuo obrigada pela Regra 13.','9(e)(ii)')]),
+  n('Há curva ou obstrução à frente','Cautela e um longo. Quem ouvir do outro lado responde com um longo.','9(f) · 34(e)',{S:'-'}),
+  n('Quero fundear','Evito, se as circunstâncias permitirem.','9(g)')]),
+ Q('Esquema de separação de tráfego','O que estou fazendo?','10',{id:'r10'},[
+  n('Seguindo a via','Na direção geral do tráfego, afastada da linha ou zona de separação.','10(b)'),
+  n('Entrando ou saindo','Pelas extremidades. Se pelo lado, com o menor ângulo praticável.','10(b)(iii)'),
+  n('Preciso cruzar','Evito. Se obrigada, com a proa tão perpendicular quanto praticável ao fluxo.','10(c)',{},[
+   X('Se a corrente me abate','Conta o aproamento, não a trajetória no fundo.','10(c)')]),
+  n('Quero usar a zona costeira','Não, se posso usar a via com segurança.','10(d)',{},[
+   n('Se tenho menos de 20 m, estou à vela ou pescando','Posso usar.','10(d)(i)'),
+   n('Se vou a porto, estação de praticagem ou local dentro dela, ou evito perigo imediato','Posso usar.','10(d)(ii)')]),
+  n('Quero entrar na zona de separação','Só cruzando, entrando ou saindo da via, em emergência ou para pescar nela.','10(e)'),
+  n('Estou pescando','Não dificulto quem segue a via.','10(i)',{v:['r8f']}),
+  n('Tenho menos de 20 m ou estou à vela','Não dificulto propulsão mecânica que siga a via.','10(j)',{v:['r8f']}),
+  n('Quero fundear','Evito no esquema e perto das extremidades.','10(g)'),
+  n('Não uso o esquema','Afasto-me com a maior margem praticável.','10(h)'),
+  n('Sou RAM em segurança da navegação ou cabo submarino','Isenta na medida necessária.','10(k)(l)')]),
+ X('Se confundo os dois','No canal, fico junto ao limite a boreste. No TSS, sigo a via e me afasto da separação. O TSS não me isenta das outras regras.','10(a)')]),
+
+Q('5. Se vejo a outra a olho e há risco','Uma está alcançando a outra por mais de 22,5° a ré do través?','11',{id:'vejo'},[
+ Q('Sim, ou tenho dúvida','Ultrapassagem. Prevalece sobre as Regras 14, 15 e 18. Quem alcança?','13',{id:'r13',sc:'ult'},[
+  n('Eu alcanço (à noite, só vejo a luz de alcançado)','Sou a obrigada: fico fora do caminho até passar e estar safa.','13(a)(b)',{v:['r16','r9e']},[
+   X('Se depois a marcação muda','Não viro “cruzamento”: continuo obrigada.','13(d)'),
+   X('Se estou à vela e alcanço um navio a motor','Também sou a obrigada.','13(a)')]),
+  n('Sou alcançada','Sou a privilegiada: mantenho rumo e velocidade.','17',{v:['r17']})]),
+ Q('Não','As duas são do mesmo tipo?','18',{id:'tipo'},[
+  Q('Não, são de tipos diferentes','Quem sou eu? (salvo Regras 9, 10 e 13)','18',{id:'r18'},[
+   n('Propulsão mecânica','Cedo a: sem governo, RAM, pescando e à vela.','18(a)',{v:['r16']}),
+   n('À vela','Cedo a: sem governo, RAM e pescando.','18(b)',{v:['r16']}),
+   n('Pescando','Cedo, tanto quanto possível, a: sem governo e RAM.','18(c)',{v:['r16']}),
+   n('Sem governo ou RAM','As demais cedem a mim. Entre NUC e RAM a regra não fixa ordem: vale a boa marinharia.','18 · 2',{v:['r17']}),
+   n('Qualquer uma, menos NUC e RAM, diante de restrita pelo calado','Evito dificultar sua passagem segura, se as circunstâncias permitirem.','18(d)(i)',{id:'r18d',v:['r8f','cbd']},[
+    X('Se digo que ela é sempre privilegiada','Falso: ela não está nas listas de quem “recebe passagem”. Com risco, segue obrigada às regras.','8(f)(iii)')]),
+   n('Restrita pelo calado','Navego com cautela especial.','18(d)(ii)'),
+   n('Hidroavião na água','Em geral, afasto-me de todas. Com risco, cumpro as regras.','18(e)'),
+   n('WIG','Decolando, pousando ou voando baixo, afasto-me de todas. Na superfície, sou propulsão mecânica.','18(f)',{id:'wig'})]),
+  Q('Sim, ambas à vela','De que bordo vem o vento?','12',{id:'r12',sc:'vela'},[
+   n('Bordos diferentes','Cede quem tem o vento por bombordo.','12(a)(i)',{v:['r16']}),
+   n('Mesmo bordo','Cede a de barlavento.','12(a)(ii)',{v:['r16']}),
+   n('Tenho vento por bombordo e não sei o bordo da que está a barlavento','Eu cedo.','12(a)(iii)')]),
+  Q('Sim, ambas de propulsão mecânica','Está pela proa ou cruzando?','14 · 15',{id:'mec'},[
+   n('Pela proa ou quase (à noite, os dois bordos e/ou mastros em linha), ou em dúvida','Ninguém é privilegiada: ambas guinam para boreste e passam bombordo com bombordo.','14',{id:'r14',sc:'proa'},[
+    n('Ao guinar','Um apito curto.','34(a)',{S:'.'})]),
+   Q('Cruzando','Por qual bordo meu está a outra?','15',{id:'r15',sc:'cruz'},[
+    n('Boreste (à noite, vejo a luz vermelha dela)','Sou a obrigada: cedo e evito cruzar-lhe a proa.','15',{v:['r16']}),
+    n('Bombordo (à noite, vejo a luz verde dela)','Sou a privilegiada: mantenho rumo e velocidade.','17',{v:['r17']})])]),
+  n('Sim, ambas pescando, ou mesmo tipo sem regra própria','A regra não define obrigada: boa marinharia e circunstâncias especiais.','2')]),
+ n('Já sei: sou a obrigada','Ação antecipada e substancial, para ficar bem safa.','16',{id:'r16',v:['r8','s34']}),
+ Q('Já sei: sou a privilegiada','A outra está manobrando?','17',{id:'r17'},[
+  n('Sim','Mantenho rumo e velocidade.','17(a)(i)'),
+  n('Está claro que ela não age como deve','Posso manobrar sozinha.','17(a)(ii)',{v:['duvida']},[
+   X('Se é cruzamento entre propulsões mecânicas','Não guino para bombordo para embarcação a meu bombordo, se as circunstâncias permitirem.','17(c)')]),
+  n('Tão perto que só a ação dela não basta','Devo agir, da forma que melhor ajude a evitar o choque.','17(b)'),
+  X('Se eu manobro','A obrigada não fica isenta.','17(d)')])]),
+
+Q('6. Se não vejo a outra, com visibilidade restrita','Como percebi a outra?','19',{id:'nevoa'},[
+ X('Antes de tudo','Não há obrigada nem privilegiada: as Regras 11 a 18 só valem à vista. Ambas cumprem a Regra 19.','19(a) · 11'),
+ n('Sempre','Velocidade segura adaptada. Propulsão mecânica com máquinas prontas para manobra imediata.','19(b)',{v:['r6']}),
+ Q('Só pelo radar, com risco ou aproximação excessiva','Ajo com ampla antecedência. Se for guinar, onde está o alvo?','19(d)',{id:'r19d',sc:'radar'},[
+  n('A vante do través','Evito guinar para bombordo.','19(d)(i)',{},[
+   n('Se estou ultrapassando o alvo','Exceção: a restrição não se aplica.','19(d)(i)')]),
+  n('No través ou a ré','Evito guinar na direção dele.','19(d)(ii)')]),
+ n('Ouvi sinal de nevoeiro a vante do través, ou não evito aproximação excessiva com alguém a vante','Reduzo ao mínimo de governo. Se preciso, corto todo o seguimento. Exceção: já determinei que não há risco.','19(e)',{},[
+  n('Prova de 2008, questão 8: alvo a bombordo, um longo e dois curtos','Manter o rumo e reduzir a velocidade.','19(e)')]),
+ Q('Preciso soar meu sinal','Quem sou eu?','35',{id:'s35'},[
+  n('Propulsão mecânica com seguimento','Um longo, a cada 2 min no máximo.','35(a)',{S:'-'}),
+  n('Propulsão mecânica em movimento, parada na água','Dois longos, com cerca de 2 s entre eles, a cada 2 min no máximo.','35(b)',{S:'--'}),
+  n('Sem governo, RAM, restrita pelo calado, à vela, pescando, rebocando ou empurrando','Um longo e dois curtos, a cada 2 min no máximo.','35(c)',{S:'-..'},[
+   n('Se pesco fundeada, ou sou RAM trabalhando fundeada','O mesmo sinal, em lugar do sino.','35(d)',{S:'-..'})]),
+  n('Última rebocada, com tripulação','Um longo e três curtos, logo após a rebocadora se praticável.','35(e)',{S:'-...'}),
+  n('Fundeada','Sino rápido por 5 s, a cada 1 min no máximo. Com 100 m ou mais, sino a vante e gongo a ré.','35(g)',{id:'sino'},[
+   n('Se alguém se aproxima','Posso somar curto, longo, curto.','35(g)',{S:'.-.'}),
+   n('Se estou encalhada','Três badaladas distintas antes e depois do toque rápido.','35(h)'),
+   n('Se tenho de 12 a menos de 20 m','Posso trocar o sino por outro som eficiente, a cada 2 min no máximo.','35(i)')]),
+  n('Tenho menos de 12 m','Posso usar outro som eficiente, a cada 2 min no máximo.','35(j)'),
+  n('Praticagem em serviço','Sinal normal e, se quiser, quatro curtos.','35(k)',{S:'....'})]),
+ n('Se passo a ver a outra','Entram as regras de embarcações à vista.','11',{v:['vejo']})]),
+
+Q('7. Se ouvi ou preciso fazer um sinal','Qual é a finalidade?','32',{id:'sinais'},[
+ Q('Manobra, à vista uma da outra','O que estou fazendo? (propulsão mecânica em movimento)','34(a)',{id:'s34'},[
+  n('Guino para boreste','Um curto.','34(a)',{S:'.'}),
+  n('Guino para bombordo','Dois curtos.','34(a)',{S:'..'}),
+  n('Máquinas a ré','Três curtos.','34(a)',{S:'...'},[X('Se ainda tenho seguimento a vante','O sinal indica máquinas a ré, não que o navio já anda para trás.','34(a)')]),
+  n('Se quero reforçar com luz','Lampejos brancos de 1 s, no mesmo número, alcance mínimo de 5 milhas.','34(b)')]),
+ n('Dúvida, à vista','Cinco ou mais curtos rápidos.','34(d)',{id:'duvida',S:'.....'}),
+ n('Ultrapassagem em canal estreito','Peço e espero concordância.','34(c)',{v:['r9e']}),
+ n('Visibilidade restrita','Sinal conforme quem eu sou.','35',{v:['s35']}),
+ X('Se ouço dois sinais parecidos','Dois longos e dois curtos: ultrapassagem por bombordo, à vista. Um longo e dois curtos: nevoeiro. Curto, longo, curto: fundeada.','34 × 35'),
+ n('Chamar atenção','Luz ou som que não se confunda com outro sinal. Evito luz estroboscópica.','36'),
+ n('Perigo e preciso de ajuda','Sinais do Anexo IV: tiro a cada minuto, aparelho de cerração contínuo, SOS, MAYDAY, bandeiras NC, foguetes de estrelas vermelhas, fumaça laranja, braços subindo e descendo, entre outros.','37',{v:['normam']}),
+ Q('Que equipamento devo ter?','Qual o comprimento?','33',{},[
+  n('Menos de 12 m','Algum meio de som eficiente.','33(b)'),n('12 m ou mais','Apito.','33(a)'),n('20 m ou mais','Apito e sino.','33(a)'),n('100 m ou mais','Apito, sino e gongo.','33(a)')])]),
+
+Q('8. Se preciso exibir minhas luzes','Quando, com que arco e a que alcance?','20',{id:'luzes'},[
+ n('Do pôr ao nascer do sol','Luzes obrigatórias.','20(b)'),
+ n('De dia com visibilidade restrita','Luzes também obrigatórias.','20(c)'),
+ n('De dia','Marcas obrigatórias.','20(d)'),
+ Q('Quero os arcos','Qual luz?','21',{},[
+  n('Mastro','Branca, 225°: da proa a 22,5° a ré do través, nos dois bordos.','21(a)'),
+  n('Bordos','Verde a boreste, vermelha a bombordo, 112,5° cada.','21(b)'),
+  n('Alcançado','Branca, 135°: 67,5° para cada bordo a partir da popa.','21(c)'),
+  n('Reboque','Amarela, 135°.','21(d)'),n('Todo o horizonte','360°.','21(e)')]),
+ Q('Quero os alcances mínimos','Qual o comprimento?','22',{},[
+  n('50 m ou mais','Mastro 6 milhas. Todas as outras, 3.','22(a)'),
+  n('De 12 a menos de 50 m','Mastro 5 milhas (3 se menor que 20 m). As outras, 2.','22(b)'),
+  n('Menos de 12 m','Bordo 1 milha. As outras, 2.','22(c)'),
+  n('Rebocado pouco visível, parcialmente submerso','Branca de todo o horizonte, 3 milhas.','22(d)')]),
+ n('Meu navio é anterior à entrada em vigor','Há isenções transitórias (4 ou 9 anos) e algumas permanentes.','38')])
+]);
+
+const by={},all=[];let id=0;
+const reg=(x,p)=>{x.p=p;x.id??='n'+id++;by[x.id]=x;all.push(x);x.open=false;x.c.forEach(y=>reg(y,x))};reg(T,null);
+T.open=by.onde.open=by.vejo.open=true;
+const $=i=>document.getElementById(i);
+const col={R:'#e5392d',G:'#1fb65c',W:'#fff',Y:'#ffc928'},nm={R:'vermelha',G:'verde',W:'branca',Y:'amarela'},mk={b:'bola',d:'losango',c:'cilindro',h:'dois cones unidos pelos vértices',v:'cone, vértice para baixo'};
+const lights=s=>{const h=s.length*17+7;return `<figure><svg width="26" height="${h}" aria-hidden="true"><rect width="26" height="${h}" rx="8" fill="#0b1720"/>${[...s].map((c,i)=>`<circle cx="13" cy="${12+i*17}" r="6" fill="${col[c]}"/>`).join('')}</svg><figcaption>Noite: ${[...s].map(c=>nm[c]).join(', ')}</figcaption></figure>`};
+const marks=s=>{const h=s.length*18+4,p={b:y=>`<circle cx="13" cy="${y}" r="7"/>`,d:y=>`<path d="M13 ${y-8}l7 8-7 8-7-8z"/>`,c:y=>`<rect x="8" y="${y-8}" width="10" height="16"/>`,h:y=>`<path d="M6 ${y-8}h14L6 ${y+8}h14z"/>`,v:y=>`<path d="M5 ${y-7}h16l-8 14z"/>`};return `<figure><svg width="26" height="${h}" fill="currentColor" aria-hidden="true">${[...s].map((c,i)=>p[c](11+i*18)).join('')}</svg><figcaption>Dia: ${[...s].map(c=>mk[c]).join(', ')}</figcaption></figure>`};
+const sound=s=>{let x=0;const b=[...s].map(c=>{const w=c=='-'?30:8,o=`<rect x="${x}" y="3" width="${w}" height="8" rx="4"/>`;x+=w+6;return o}).join('');return `<figure><svg width="${x}" height="14" fill="currentColor" role="img" aria-label="${[...s].map(c=>c=='-'?'longo':'curto').join(', ')}">${b}</svg><figcaption>apito</figcaption></figure>`};
+const boat=(x,y,a,f)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0-20C8-10 8 0 8 16H-8C-8 0-8-10 0-20z" fill="${f}" stroke="#fff"/></g>`;
+const tx=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="#fff" font-size="13" font-family="system-ui">${t}</text>`,go='#C8A84B',st='#4fb3a5',arr=d=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/>`;
+const sc={
+ult:['A alcança B pela popa e contorna',arr('M125 105C125 80 85 70 85 18')+boat(125,42,0,st)+boat(125,122,0,go)+tx(145,46,'mantém','start')+tx(145,126,'obrigada','start')],
+proa:['Duas embarcações de proa guinam para boreste',arr('M125 100C125 82 150 75 155 48')+arr('M125 50C125 68 100 75 95 102')+boat(125,28,180,go)+boat(125,122,0,go)+tx(105,30,'guina BE','end')+tx(145,126,'guina BE','start')],
+cruz:['A obrigada tem a outra por boreste e passa pela popa dela',arr('M95 95C98 72 236 104 236 22')+arr('M165 50H60')+boat(188,50,-90,st)+boat(95,118,0,go)+tx(190,30,'mantém')+tx(115,124,'obrigada','start')],
+vela:['Vento de cima: a embarcação de barlavento cede à de sotavento',arr('M125 4V26')+tx(135,16,'vento','start')+boat(90,60,60,go)+boat(135,112,60,st)+tx(118,62,'barlavento: cede','start')+tx(112,142,'sotavento: mantém')],
+radar:['Alvo a vante do través: não guinar para bombordo','<path d="M20 90H230" stroke="#fff" stroke-dasharray="3 4"/>'+tx(230,106,'través','end')+boat(125,95,0,go)+'<path d="M108 66q-14-12-32-12" fill="none" stroke="#ff8d78" stroke-width="3"/><path d="M84 44l18 20M102 44l-18 20" stroke="#ff8d78" stroke-width="3"/>'+tx(125,22,'alvo a vante')+tx(125,140,'no través ou a ré: não ir para ele')]};
+const scene=k=>`<svg class="sc" viewBox="0 0 250 150" role="img" aria-label="${sc[k][0]}"><rect width="250" height="150" fill="#155e75"/>${sc[k][1]}</svg>`;
+const short=x=>{const t=x.k=='q'&&x.se.length<60?x.se.replace(/^\d\. /,''):x.tx;return t.length>44?t.slice(0,42).replace(/\s\S*$/,'')+'…':t};
+const rl=r=>/^NORMAM|^$/.test(r)?r:'Regra '+r;
+const body=x=>`<span class="se">${x.se}</span><span class="tx">${x.tx}</span>${x.sc?scene(x.sc):''}${x.L||x.M||x.S?`<div class="g">${x.L?lights(x.L):''}${x.M?marks(x.M):''}${x.S?sound(x.S):''}</div>`:''}${x.r?`<span class="r">${rl(x.r)}</span>`:''}${x.v?`<div class="lk">${x.v.map(i=>`<button data-go="${i}">→ ${by[i].r?rl(by[i].r)+': ':''}${short(by[i])}</button>`).join('')}</div>`:''}`;
+const cls=x=>'c '+(x.k||'')+(x.c.length?' has':'');
+const draw=x=>`<div class="n"><div class="${cls(x)}" id="c-${x.id}" data-id="${x.id}">${body(x)}${x.c.length?`<button class="tg" aria-expanded="${x.open}">${x.open?'− fechar':'+ abrir '+x.c.length+(x.c.length>1?' caminhos':' caminho')}</button>`:''}</div>${x.open&&x.c.length?`<div class="k">${x.c.map(draw).join('')}</div>`:''}</div>`;
+let mode='map',cur=T,z=1;
+const render=()=>{$('map').innerHTML=draw(T)};
+const show=(i,hit=true)=>{for(let p=by[i].p;p;p=p.p)p.open=true;by[i].open=true;render();const e=$('c-'+i);if(hit)e.classList.add('hit');e.scrollIntoView({block:'center',inline:'center'})};
+const step=x=>{cur=x;const p=[];for(let y=x.p;y;y=y.p)p.unshift(y);
+ $('path').innerHTML=p.map(y=>`<li><button data-st="${y.id}">${y==T?'Início':y.se}</button></li>`).join('');
+ $('cur').innerHTML=`<div class="c ${x.k||''}">${body(x)}</div>`;
+ $('ask').textContent=x.c.length?'Escolha a condição':'Fim deste caminho';
+ $('opt').innerHTML=x.c.map(y=>`<button data-st="${y.id}">${y.se}${x.c.filter(w=>w.se==y.se).length>1?': Regra '+y.r:''}</button>`).join('')};
+const jump=i=>{if(mode=='map')show(i);else{step(by[i]);scrollTo(0,0)}};
+const setMode=m=>{mode=m;$('map').hidden=m!='map';$('step').hidden=m=='map';$('mMap').setAttribute('aria-pressed',m=='map');$('mStep').setAttribute('aria-pressed',m!='map');for(const b of ['all','none','zi','zo'])$(b).hidden=m!='map';if(m!='map')step(cur)};
+let drag=null,moved=false;
+$('map').addEventListener('click',e=>{if(moved)return;const g=e.target.closest('[data-go]');if(g)return jump(g.dataset.go);const c=e.target.closest('.c');if(!c)return;const x=by[c.dataset.id];if(!x.c.length)return;
+ const top=c.getBoundingClientRect().top;x.open=!x.open;render();const d=$('c-'+x.id);scrollBy(0,d.getBoundingClientRect().top-top);
+ if(x.open&&innerWidth>640){const m=$('map'),r=d.nextElementSibling.firstElementChild.firstElementChild.getBoundingClientRect(),o=r.right-m.getBoundingClientRect().right+20;if(o>0)m.scrollLeft+=o}
+ d.querySelector('.tg').focus({preventScroll:true})});
+$('map').addEventListener('pointerdown',e=>{moved=false;if(e.pointerType=='mouse')drag={x:e.clientX,y:e.clientY,l:$('map').scrollLeft,t:scrollY}});
+addEventListener('pointermove',e=>{if(!drag)return;const a=e.clientX-drag.x,b=e.clientY-drag.y;if(Math.abs(a)+Math.abs(b)>6)moved=true;if(moved){$('map').scrollLeft=drag.l-a;scrollTo(scrollX,drag.t-b);e.preventDefault()}});
+addEventListener('pointerup',()=>{drag=null});
+$('step').addEventListener('click',e=>{const g=e.target.closest('[data-go],[data-st]');if(g){step(by[g.dataset.go||g.dataset.st]);scrollTo(0,0)}});
+$('again').onclick=()=>step(T);$('mMap').onclick=()=>{setMode('map');if(cur!=T)show(cur.id)};$('mStep').onclick=()=>setMode('step');
+$('all').onclick=()=>{all.forEach(x=>x.open=true);render()};
+$('none').onclick=()=>{all.forEach(x=>x.open=false);T.open=true;render();$('map').scrollLeft=0};
+const zoom=d=>{z=Math.min(1.4,Math.max(.5,z+d));$('map').firstElementChild.style.zoom=z};
+const r0=render;$('zi').onclick=()=>zoom(.1);$('zo').onclick=()=>zoom(-.1);
+new MutationObserver(()=>{const f=$('map').firstElementChild;if(f&&z!=1)f.style.zoom=z}).observe($('map'),{childList:true});
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let last='',at=0;
+$('q').addEventListener('keydown',e=>{if(e.key!='Enter')return;const w=norm(e.target.value).trim();if(!w)return;const f=all.filter(x=>w.split(/\s+/).every(t=>norm(x.se+' '+x.tx+' '+rl(x.r)).includes(t)));if(w!=last){last=w;at=0}else at++;if(!f.length){$('msg').textContent='Nada encontrado.';return}const i=at%f.length;$('msg').textContent=`Resultado ${i+1} de ${f.length}. Enter mostra o próximo.`;jump(f[i].id)});
+const main={2:'r2',3:'quem',9:'r9',10:'r10',11:'vejo',13:'r13',14:'r14',15:'r15',17:'r17',18:'r18',34:'s34',35:'s35'};
+const find=k=>main[k]||(all.find(x=>x.r==String(k))||all.find(x=>new RegExp('^'+k+'\\b').test(x.r))||{}).id;
+$('idx').insertAdjacentHTML('beforeend',Array.from({length:38},(_,i)=>`<button data-r="${find(i+1)}" aria-label="Regra ${i+1}">${i+1}</button>`).join(''));
+$('idx').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)jump(b.dataset.r)});
+render();
+}
+</script></body></html>
