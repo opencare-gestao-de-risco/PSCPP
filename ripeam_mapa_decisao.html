@@ -43,9 +43,10 @@ header p{margin:0 0 14px;max-width:66ch;color:#d9e4dd}
 .n{display:flex;align-items:flex-start}
 .k{display:flex;flex-direction:column;gap:12px;margin-left:22px;padding-left:22px;border-left:2px solid var(--line)}
 .k>.n{position:relative}.k>.n::before{content:"";position:absolute;left:-22px;top:24px;width:22px;border-top:2px solid var(--line)}
-.c{flex:none;width:272px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.c{flex:none;width:300px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .c.has{cursor:pointer}.c.q{background:var(--deep);color:#fff;border-color:var(--deep)}
 .c.x{background:var(--warn);border-color:var(--warnink)}
+.dt{margin:8px 0 0;padding:8px 0 0;border-top:1px solid var(--line);list-style:none;font:14px/1.4 var(--ui)}.dt li{margin-bottom:5px}
 .c.hit{box-shadow:0 0 0 4px var(--gold)}
 .se{display:block;font:600 14px/1.35 var(--ui);color:var(--teal);margin-bottom:4px}.q .se{color:#f0dfa8}.x .se{color:var(--warnink)}
 .tx{display:block}.r{display:inline-block;font:700 13px var(--ui);border:1px solid currentColor;border-radius:20px;padding:1px 9px;margin-top:7px;opacity:.9}
@@ -90,40 +91,68 @@ Q('1. Se ainda não sei qual norma vale','Onde estou navegando?','1',{id:'onde'}
  n('Se seguir a regra à risca leva a perigo imediato','Posso me afastar dela, só para evitar esse perigo.','2(b)',{id:'r2'},[
   X('Se acho que isso me exime de culpa','Não exime: nada isenta da negligência nem da falta de precaução ordinária de marinheiro.','2(a)')])]),
 
-Q('2. Se preciso saber quem é a outra (ou quem sou eu)','Que luzes ou marcas aparecem em linha vertical?','3',{id:'quem'},[
- Q('Se são duas luzes de todo o horizonte','Quais as cores, de cima para baixo?','',{},[
-  n('Vermelha sobre vermelha','Sem governo (NUC): por circunstância excepcional, não consegue manobrar. Luzes de bordo e alcançado só com seguimento.','27(a)',{id:'nuc',L:'RR',M:'bb',S:'-..',v:['r18']},[
-   X('Se também há luz(es) branca(s) de fundeio','Está encalhada, não sem governo. De dia, três bolas.','30(d)',{v:['enc']})]),
-  n('Verde sobre branca','Pescando de arrasto. Com seguimento, soma luzes de bordo e alcançado. Com 50 m ou mais, luz de mastro a ré e mais alta que a verde.','26(b)',{L:'GW',M:'h',S:'-..',v:['r18']}),
-  n('Vermelha sobre branca','Pescando, sem ser arrasto. Se o aparelho passa de 150 m na horizontal, luz branca ou cone de vértice para cima na direção dele.','26(c)',{L:'RW',M:'h',S:'-..',v:['r18']},[
+Q('2. Se preciso saber quem é a outra (ou quem sou eu)','O que ela mostra? Luzes à noite, marcas de dia.','3',{id:'quem'},[
+ Q('Se são duas luzes de todo o horizonte em linha vertical','Quais as cores, de cima para baixo?','',{},[
+  n('Vermelha sobre vermelha','Sem governo (NUC): por circunstância excepcional, não consegue manobrar como as regras exigem.','27(a)',{id:'nuc',L:'RR',M:'bb',S:'-..',v:['r18'],d:[['Noite','2 vermelhas de 360°, em linha vertical, onde melhor possam ser vistas.'],['Dia','2 bolas (ou marcas similares), em linha vertical, onde melhor possam ser vistas.'],['Com seguimento','soma luzes de bordo e de alcançado. Não acende luz de mastro.'],['Sem seguimento','só as 2 vermelhas.']]},[
+   X('Se também há luz(es) branca(s) de fundeio','Está encalhada, não sem governo. De dia, 3 bolas.','30(d)',{v:['enc']}),
+   n('Se tem menos de 12 m','Não é obrigada a exibir as luzes e marcas da Regra 27, salvo em mergulho.','27(g)')]),
+  n('Verde sobre branca','Pescando de arrasto.','26(b)',{L:'GW',M:'h',S:'-..',v:['r18'],d:[['Noite','verde sobre branca, de 360°, em linha vertical.'],['Dia','2 cones unidos pelos vértices, em linha vertical.'],['50 m ou mais','1 luz de mastro a ré e mais alta que a verde. Com menos de 50 m, é facultativa.'],['Com seguimento','soma bordo e alcançado.'],['Fundeada','exibe só as luzes e marcas da Regra 26.']]}),
+  n('Vermelha sobre branca','Pescando, sem ser arrasto.','26(c)',{L:'RW',M:'h',S:'-..',v:['r18'],d:[['Noite','vermelha sobre branca, de 360°, em linha vertical.'],['Dia','2 cones unidos pelos vértices, em linha vertical.'],['Com seguimento','soma bordo e alcançado.'],['Fundeada','exibe só as luzes e marcas da Regra 26.']]},[
+   n('Se o aparelho se estende mais de 150 m na horizontal','Indica a direção do aparelho.','26(c)(ii)',{d:[['Noite','1 branca de 360° na direção do aparelho.'],['Dia','1 cone com o vértice para cima, na direção do aparelho.']]}),
    X('Se pesca de corrico','Não é “engajada na pesca”: o aparelho não restringe a manobra.','3(d)')]),
-  n('Branca sobre vermelha','Embarcação de praticagem em serviço. Em movimento, soma bordo e alcançado; fundeada, soma o fundeio. Fora de serviço, luzes comuns do seu porte.','29',{id:'prat',L:'WR'},[
+  n('Branca sobre vermelha','Embarcação de praticagem em serviço.','29',{id:'prat',L:'WR',d:[['Noite','branca sobre vermelha, de 360°, em linha vertical, no topo do mastro ou perto dele.'],['Dia','a Regra 29 não prevê marca própria.'],['Em movimento','soma bordo e alcançado.'],['Fundeada','soma a luz, luzes ou marca da Regra 30.'],['Fora de serviço','luzes ou marcas comuns ao seu comprimento.']]},[
    n('Se há visibilidade restrita','Além do sinal normal, pode soar quatro curtos de identidade.','35(k)',{S:'....'})]),
-  n('Vermelha sobre verde, no topo','À vela. São luzes opcionais, somadas a bordo e alcançado, e nunca junto da lanterna combinada.','25(c)',{id:'vela',L:'RG',S:'-..',v:['r12','r18']},[
-   X('Se está com vela e motor ligado','É propulsão mecânica. De dia, cone com o vértice para baixo.','25(e)',{M:'v'}),
-   n('Se é a remo','Pode usar as luzes de vela ou ter pronta uma lanterna branca.','25(d)')])]),
+  n('Vermelha sobre verde','À vela, em movimento.','25(c)',{id:'vela',L:'RG',S:'-..',v:['r12','r18'],d:[['Obrigatório','luzes de bordo e de alcançado (25(a)).'],['Facultativo','vermelha sobre verde, de 360°, em linha vertical, no topo do mastro ou perto dele.'],['Dia','só com vela, sem marca.']]},[
+   n('Se tem menos de 20 m','Pode juntar bordo e alcançado em uma só lanterna, no topo do mastro ou perto dele.','25(b)',{},[X('Se usa essa lanterna combinada','Não pode exibir junto a vermelha sobre verde.','25(c)')]),
+   n('Se tem menos de 7 m','Exibe as luzes se praticável. Se não, tem à mão uma lanterna branca, mostrada a tempo de evitar o abalroamento.','25(d)(i)'),
+   X('Se está com vela e motor ao mesmo tempo','É propulsão mecânica.','25(e)',{M:'v',d:[['Dia','1 cone com o vértice para baixo, a vante, onde melhor possa ser visto.']]}),
+   n('Se é a remo','Pode usar as luzes de vela ou ter à mão uma lanterna branca.','25(d)(ii)')])]),
  Q('Se são três luzes de todo o horizonte','Quais as cores?','',{},[
-  n('Vermelha, branca, vermelha','Capacidade de manobra restrita (RAM): a natureza do trabalho limita a manobra. Com seguimento, soma mastro, bordo e alcançado.','27(b)',{id:'ram',L:'RWR',M:'bdb',S:'-..',v:['r18']},[
-   n('Se draga ou faz operação submarina com obstrução','Duas vermelhas ou duas bolas no bordo obstruído. Duas verdes ou dois losangos no bordo livre: passo por aí.','27(d)'),
-   n('Se é pequena e está em mergulho','RAM à noite e réplica rígida da bandeira “A”, de pelo menos 1 m.','27(e)')]),
-  n('Três vermelhas','Restrita pelo calado: propulsão mecânica com calado grande para a água disponível. São luzes facultativas, somadas às da Regra 23.','28',{id:'cbd',L:'RRR',M:'c',S:'-..',v:['r18d']}),
-  n('Três verdes: uma no topo do mastro de vante e uma em cada lais da verga','Varredura de minas: não me aproximo a menos de 1000 m.','27(f)',{L:'GGG',M:'bbb'})]),
+  n('Vermelha, branca, vermelha','Capacidade de manobra restrita (RAM): a natureza do trabalho limita a manobra.','27(b)',{id:'ram',L:'RWR',M:'bdb',S:'-..',v:['r18'],d:[['Quem é','lança ou recolhe cabo, tubulação ou sinalização; draga, faz levantamento ou trabalho submarino; transfere carga ou pessoas em movimento; opera aeronaves; varre minas; reboca com severa restrição de rumo (3(g)).'],['Noite','3 luzes de 360° em linha vertical: vermelha, branca, vermelha.'],['Dia','3 marcas em linha vertical: bola, losango, bola.'],['Com seguimento','soma luz(es) de mastro, bordo e alcançado.'],['Fundeada','soma as luzes ou a marca da Regra 30.']]},[
+   n('Se draga ou faz operação submarina e há obstrução','Além do sinal de RAM, indica os dois bordos.','27(d)',{sc:'draga',d:[['Bordo obstruído','2 vermelhas de 360° ou 2 bolas, em linha vertical.'],['Bordo livre','2 verdes de 360° ou 2 losangos, em linha vertical. Passo por aqui.'],['Fundeada','mantém estes sinais no lugar dos da Regra 30.']]}),
+   n('Se é pequena demais para tudo isso e está em mergulho','Exibe o mínimo da alínea (e).','27(e)',{d:[['Noite','vermelha, branca, vermelha, de 360°, em linha vertical.'],['Dia','réplica rígida da bandeira “A”, com pelo menos 1 m de altura, visível em todo o horizonte.']]}),
+   n('Se reboca com severa restrição de rumo','Soma os sinais de reboque e os de RAM.','27(c)',{v:['rebmaq'],d:[['Noite','luzes da 24(a) + vermelha, branca, vermelha.'],['Dia','bola, losango, bola + o losango de reboque, se passar de 200 m.']]})]),
+  n('Vermelha, vermelha, vermelha','Restrita pelo calado: propulsão mecânica muito limitada para desviar do rumo, pelo calado em relação à profundidade e largura.','28',{id:'cbd',L:'RRR',M:'c',S:'-..',v:['r18d'],d:[['Noite','pode exibir 3 vermelhas de 360° em linha vertical, onde melhor possam ser vistas, somadas às luzes da Regra 23.'],['Dia','pode exibir 1 cilindro, onde melhor possa ser visto.'],['Atenção','é facultativo (“poderá”), mas a proteção da 18(d) é para quem exibe.']]}),
+  n('Três verdes, que não ficam em linha vertical','Varredura de minas: é perigoso chegar a menos de 1000 m.','27(f)',{sc:'mina',d:[['Noite','3 verdes de 360°: 1 perto do topo do mastro de vante e 1 em cada extremidade da verga de vante.'],['Dia','3 bolas nas mesmas posições.'],['Soma','luzes da Regra 23, ou luzes ou marca da Regra 30 se fundeada.']]})]),
  Q('Se só há luzes de mastro, bordo e alcançado','Quantas luzes de mastro?','23',{},[
-  n('Uma','Propulsão mecânica com menos de 50 m (a segunda é facultativa).','23(a)',{L:'W'}),
-  n('Duas, a de ré mais alta','Propulsão mecânica, obrigatório a partir de 50 m.','23(a)',{S:'-'}),
-  n('Duas na mesma vertical','Rebocando com reboque de até 200 m, ou empurrando ou a contrabordo.','24',{id:'reb',L:'WW',S:'-..'},[
-   n('Se há luz amarela acima da de alcançado','Reboca pela popa.','24(a)',{L:'YW'}),
-   n('Se não há amarela','Empurra à vante ou reboca a contrabordo.','24(c)'),
-   X('Se empurradora e empurrada formam unidade composta rígida','Conta como propulsão mecânica: luzes da Regra 23 e apito das alíneas (a) ou (b).','24(b) · 35(f)')]),
-  n('Três na mesma vertical','Rebocando com reboque de mais de 200 m. De dia, losango.','24(a)',{L:'WWW',M:'d',S:'-..'}),
-  n('Nenhuma: só bordo e alcançado','À vela em movimento ou embarcação rebocada.','25(a) · 24(e)',{v:['vela']})]),
+  n('Uma','Propulsão mecânica com menos de 50 m.','23(a)',{L:'W',d:[['Noite','1 de mastro a vante, bordo e alcançado. A segunda de mastro é facultativa.'],['Dia','sem marca.']]},[
+   n('Se tem menos de 12 m','Pode trocar tudo por 1 branca de 360° e luzes de bordo.','23(d)(i)'),
+   n('Se tem menos de 7 m e não passa de 7 nós','Pode exibir só 1 branca de 360°. As de bordo, se praticável.','23(d)(ii)')]),
+  n('Duas, a de ré mais alta','Propulsão mecânica com 50 m ou mais (ou menor, por opção).','23(a)',{S:'-',d:[['Noite','1 de mastro a vante, 1 de mastro a ré e mais alta, bordo e alcançado.'],['Dia','sem marca.']]}),
+  n('Duas ou três na mesma vertical','É rebocador ou empurrador.','24',{L:'WW',v:['reboque']}),
+  n('Nenhuma: só bordo e alcançado','À vela em movimento ou embarcação rebocada.','25(a) · 24(e)',{v:['vela','rebcomum']})]),
+ Q('Se há reboque ou empurra','Sou quem reboca ou quem é rebocado?','24',{id:'reboque',sc:'tow',d:[['Como medir','da popa do rebocador até a extremidade de ré do reboque: cabo + rebocado. O rebocador não entra.'],['Até 200 m, de dia','rebocador 0 losango; rebocado comum 0; rebocado difícil de avistar 1.'],['Mais de 200 m, de dia','rebocador 1 losango; rebocado comum 1; rebocado difícil de avistar 2.']]},[
+  Q('Reboco pela popa, com propulsão mecânica','Quanto mede o reboque?','24(a)',{id:'rebmaq',S:'-..'},[
+   n('Até 200 m','2 luzes de mastro e nenhuma marca.','24(a)',{L:'WW',d:[['Mastro','2 em linha vertical, no lugar da luz de vante ou da de ré.'],['Bordo','verde e vermelha.'],['Popa','amarela de reboque acima da branca de alcançado, em linha vertical.'],['50 m ou mais','também cumpre a segunda luz de mastro da 23(a)(ii) (24(d)).'],['Dia','nenhuma marca.']]}),
+   n('Mais de 200 m','3 luzes de mastro e 1 losango.','24(a)(i)(v)',{L:'WWW',M:'d',d:[['Mastro','3 em linha vertical, no lugar da luz de vante ou da de ré.'],['Bordo','verde e vermelha.'],['Popa','amarela de reboque acima da branca de alcançado, em linha vertical.'],['50 m ou mais','também cumpre a segunda luz de mastro da 23(a)(ii) (24(d)).'],['Dia','1 losango, onde melhor possa ser visto.']]}),
+   X('Se confundo cabo com reboque','Cabo de 90 m + rebocado de 115 m = 205 m: passa de 200 m.','24(a)(i)')]),
+  n('Empurro à vante ou reboco a contrabordo','2 luzes de mastro, sem luz amarela.','24(c)',{id:'reb',L:'WW',S:'-..',d:[['Mastro','2 em linha vertical, no lugar da luz de vante ou da de ré.'],['Bordo e popa','bordo e alcançado. Não há luz de reboque.'],['50 m ou mais','também cumpre a segunda luz de mastro da 23(a)(ii) (24(d)).'],['Dia','a alínea (c) não prevê marca.']]},[
+   X('Se empurradora e empurrada formam unidade composta rígida','Conta como uma só embarcação de propulsão mecânica: luzes da Regra 23 e apito das alíneas (a) ou (b).','24(b) · 35(f)')]),
+  Q('Sou rebocado','De que tipo?','24(e)–(h)',{id:'rebocado'},[
+   n('Comum, rebocado pela popa','Bordo e alcançado, sem luz de mastro.','24(e)',{id:'rebcomum',d:[['Noite','luzes de bordo e 1 de alcançado.'],['Dia, até 200 m','nenhuma marca.'],['Dia, mais de 200 m','1 losango, onde melhor possa ser visto.'],['Apito','se for a última e tripulada: longo e três curtos (35(e)).']]}),
+   Q('Difícil de avistar, parcialmente submerso','É de dia ou de noite?','24(g)',{id:'submerso',d:[['Quem é','embarcação ou objeto pouco conspícuo e parcialmente submerso, ou uma combinação deles.']]},[
+    Q('De dia: marcas','O reboque passa de 200 m?','24(g)(iv)',{id:'submarcas'},[
+     n('Não: até 200 m','1 losango.','24(g)(iv)',{M:'d',sc:'sub1',d:[['Onde','na extremidade de ré do último rebocado, ou perto dela.'],['Rebocador','nenhuma marca.']]}),
+     n('Sim: mais de 200 m','2 losangos.','24(g)(iv)',{sc:'sub2',d:[['1º losango','na extremidade de ré do último rebocado, ou perto dela.'],['2º losango','onde melhor possa ser visto, o mais a vante praticável.'],['Rebocador','mais 1 losango próprio, onde melhor possa ser visto (24(a)(v)).']]},[
+      n('Exemplo: rebocador de 45 m, cabo de 90 m, submarino de 115 m por 24 m','90 + 115 = 205 m. Rebocador: 1 losango. Submarino: 2 losangos.','24(a)(v) · 24(g)(iv)')])]),
+    Q('De noite: luzes brancas de 360°, alcance de 3 milhas','Qual a boca e o comprimento do rebocado?','24(g)(i)–(iii) · 22(d)',{id:'subluzes'},[
+     n('Boca menor que 25 m','2 brancas.','24(g)(i)',{sc:'sl1',d:[['Onde','1 na extremidade de vante ou perto dela, 1 na de ré ou perto dela.'],['Exceção','dracones não precisam da luz de vante.']]}),
+     n('Boca de 25 m ou mais','4 brancas.','24(g)(ii)',{sc:'sl2',d:[['Onde','as 2 anteriores, a vante e a ré, mais 2 nas extremidades da boca ou perto delas.']]}),
+     n('Comprimento maior que 100 m','Brancas adicionais entre as anteriores.','24(g)(iii)',{sc:'sl3',d:[['Quantas','as necessárias para que a distância entre as luzes não passe de 100 m.']]}),
+     X('Se troco luz por marca','Boca de 25 m e comprimento de 100 m só mudam as luzes. Para as marcas, o que conta são os 200 m de reboque.','24(g)')])]),
+   n('Empurrado à vante, fora de unidade composta','Luzes de bordo na extremidade de vante.','24(f)(i)',{d:[['Em grupo','vários empurrados são iluminados como uma só embarcação.']]}),
+   n('Rebocado a contrabordo','Bordo na extremidade de vante e 1 de alcançado.','24(f)(ii)',{d:[['Em grupo','vários a contrabordo são iluminados como uma só embarcação.']]}),
+   n('Não consegue exibir as luzes ou marcas','Por causa suficiente: tomam-se todas as medidas possíveis para iluminá-lo ou, ao menos, indicar sua presença.','24(h)')]),
+  n('Não sou rebocador habitual e socorro outra em perigo','Se for impraticável, não sou obrigada às luzes de reboque. Indico a ligação entre as duas, em especial iluminando o cabo.','24(i) · 36')]),
  Q('Se há luz intermitente (120 ou mais lampejos por minuto)','Qual a cor?','21(f)',{},[
-  n('Amarela','Colchão de ar, operando sem deslocamento.','23(b)',{L:'Y'}),
-  n('Vermelha de alta intensidade','WIG, só decolando, pousando ou em voo perto da superfície.','23(c)',{L:'R',v:['wig']})]),
- Q('Se está parada: fundeada ou encalhada','Há duas vermelhas ou três bolas?','30',{},[
-  n('Não','Fundeada: branca a vante e outra mais baixa a ré. Com menos de 50 m, pode ser uma só. Com 100 m ou mais, ilumina também os conveses.','30(a)–(c)',{M:'b',v:['sino']}),
-  n('Sim','Encalhada: luzes de fundeio mais duas vermelhas.','30(d)',{id:'enc',L:'RR',M:'bbb',v:['sino']})]),
- n('Se é hidroavião ou WIG e não consegue exibir as luzes exatas','Exibe luzes e marcas o mais próximo possível.','31')]),
+  n('Amarela','Colchão de ar, operando sem deslocamento.','23(b)',{L:'Y',d:[['Noite','1 amarela intermitente de 360°, somada às luzes da 23(a).']]}),
+  n('Vermelha de alta intensidade','WIG, só decolando, pousando ou em voo perto da superfície.','23(c)',{L:'R',v:['wig'],d:[['Noite','1 vermelha intermitente de 360°, de alta intensidade, somada às luzes da 23(a).']]})]),
+ Q('Se está parada: fundeada ou encalhada','Há duas vermelhas ou três bolas?','30',{id:'r30'},[
+  n('Não','Fundeada.','30(a)–(c)',{M:'b',v:['sino'],d:[['Noite, a vante','1 branca de 360°.'],['Noite, a ré','1 branca de 360° na popa ou perto dela, mais baixa que a de vante.'],['Dia','1 bola, na parte de vante.'],['Menos de 50 m','pode exibir só 1 branca de 360°, onde melhor possa ser vista.'],['100 m ou mais','deve também iluminar os conveses. Com menos, pode.']]},[
+   n('Se tem menos de 7 m','Dispensada, se não estiver em canal estreito, via de acesso, ancoradouro ou perto deles, nem onde outras normalmente navegam.','30(e)')]),
+  n('Sim','Encalhada.','30(d)',{id:'enc',L:'RR',M:'bbb',v:['sino'],d:[['Noite','as luzes de fundeio + 2 vermelhas de 360° em linha vertical, onde melhor possam ser vistas.'],['Dia','3 bolas em linha vertical, onde melhor possam ser vistas.']]},[
+   n('Se tem menos de 12 m','Dispensada das 2 vermelhas e das 3 bolas.','30(f)')])]),
+ n('Se é hidroavião ou WIG e não consegue exibir as luzes exatas','Exibe luzes e marcas o mais próximo possível em característica e posição.','31')]),
 
 Q('3. Se estou navegando, em qualquer visibilidade','O que faço sempre?','4',{id:'sempre'},[
  n('Sempre','Vigilância por vista, audição e todos os meios disponíveis.','5'),
@@ -133,6 +162,7 @@ Q('3. Se estou navegando, em qualquer visibilidade','O que faço sempre?','4',{i
  Q('Se detecto outra embarcação','Existe risco de abalroamento?','7',{id:'r7'},[
   n('Se a marcação não varia de modo apreciável','Há risco.','7(d)(i)',{v:['r8','vejo','nevoa']}),
   n('Se tenho dúvida','Considero que há risco.','7(a)',{v:['r8']}),
+  n('Se tenho radar operacional','Uso de forma apropriada: varredura de longo alcance e plotagem ou observação sistemática equivalente.','7(b)'),
   X('Se a marcação varia bastante','Ainda pode haver risco: navio muito grande, reboque ou curta distância.','7(d)(ii)'),
   X('Se a informação é escassa, sobretudo de radar','Não faço suposições.','7(c)')]),
  Q('Se há risco e preciso agir','Que tipo de ação?','8',{id:'r8'},[
@@ -195,7 +225,7 @@ Q('5. Se vejo a outra a olho e há risco','Uma está alcançando a outra por mai
    n('WIG','Decolando, pousando ou voando baixo, afasto-me de todas. Na superfície, sou propulsão mecânica.','18(f)',{id:'wig'})]),
   Q('Sim, ambas à vela','De que bordo vem o vento?','12',{id:'r12',sc:'vela'},[
    n('Bordos diferentes','Cede quem tem o vento por bombordo.','12(a)(i)',{v:['r16']}),
-   n('Mesmo bordo','Cede a de barlavento.','12(a)(ii)',{v:['r16']}),
+   n('Mesmo bordo','Cede a de barlavento.','12(a)(ii)',{v:['r16'],d:[['Barlavento','bordo oposto ao da vela mestra. Em armação redonda, oposto ao da maior vela latina (12(b)).']]}),
    n('Tenho vento por bombordo e não sei o bordo da que está a barlavento','Eu cedo.','12(a)(iii)')]),
   Q('Sim, ambas de propulsão mecânica','Está pela proa ou cruzando?','14 · 15',{id:'mec'},[
    n('Pela proa ou quase (à noite, os dois bordos e/ou mastros em linha), ou em dúvida','Ninguém é privilegiada: ambas guinam para boreste e passam bombordo com bombordo.','14',{id:'r14',sc:'proa'},[
@@ -240,7 +270,7 @@ Q('7. Se ouvi ou preciso fazer um sinal','Qual é a finalidade?','32',{id:'sinai
   n('Guino para boreste','Um curto.','34(a)',{S:'.'}),
   n('Guino para bombordo','Dois curtos.','34(a)',{S:'..'}),
   n('Máquinas a ré','Três curtos.','34(a)',{S:'...'},[X('Se ainda tenho seguimento a vante','O sinal indica máquinas a ré, não que o navio já anda para trás.','34(a)')]),
-  n('Se quero reforçar com luz','Lampejos brancos de 1 s, no mesmo número, alcance mínimo de 5 milhas.','34(b)')]),
+  n('Se quero reforçar com luz','Lampejos no mesmo número dos apitos.','34(b)',{d:[['Luz','branca de 360°, alcance mínimo de 5 milhas.'],['Tempo','lampejo de cerca de 1 s, 1 s entre lampejos, pelo menos 10 s entre sinais.']]})]),
  n('Dúvida, à vista','Cinco ou mais curtos rápidos.','34(d)',{id:'duvida',S:'.....'}),
  n('Ultrapassagem em canal estreito','Peço e espero concordância.','34(c)',{v:['r9e']}),
  n('Visibilidade restrita','Sinal conforme quem eu sou.','35',{v:['s35']}),
@@ -258,13 +288,13 @@ Q('8. Se preciso exibir minhas luzes','Quando, com que arco e a que alcance?','2
   n('Mastro','Branca, 225°: da proa a 22,5° a ré do través, nos dois bordos.','21(a)'),
   n('Bordos','Verde a boreste, vermelha a bombordo, 112,5° cada.','21(b)'),
   n('Alcançado','Branca, 135°: 67,5° para cada bordo a partir da popa.','21(c)'),
-  n('Reboque','Amarela, 135°.','21(d)'),n('Todo o horizonte','360°.','21(e)')]),
+  n('Reboque','Amarela, 135°, acima da de alcançado.','21(d) · 24(a)(iv)',{v:['rebmaq']}),n('Todo o horizonte','360°.','21(e)')]),
  Q('Quero os alcances mínimos','Qual o comprimento?','22',{},[
   n('50 m ou mais','Mastro 6 milhas. Todas as outras, 3.','22(a)'),
   n('De 12 a menos de 50 m','Mastro 5 milhas (3 se menor que 20 m). As outras, 2.','22(b)'),
   n('Menos de 12 m','Bordo 1 milha. As outras, 2.','22(c)'),
-  n('Rebocado pouco visível, parcialmente submerso','Branca de todo o horizonte, 3 milhas.','22(d)')]),
- n('Meu navio é anterior à entrada em vigor','Há isenções transitórias (4 ou 9 anos) e algumas permanentes.','38')])
+  n('Rebocado pouco visível, parcialmente submerso','Branca de todo o horizonte, 3 milhas.','22(d)',{v:['subluzes']})]),
+ n('Meu navio é anterior à entrada em vigor','Há isenções, se ele cumpria o regulamento de 1960.','38',{d:[['4 anos','alcance e cor das luzes.'],['9 anos','luzes de mastro em navios de 150 m ou mais; luzes de bordo; aparelhos sonoros.'],['Permanentes','ajuste de unidades métricas; luzes de mastro em navios menores que 150 m; reposicionamento das luzes de 360° (Seção 9(b) do Anexo I).']]})])
 ]);
 
 const by={},all=[];let id=0;
@@ -277,16 +307,25 @@ const marks=s=>{const h=s.length*18+4,p={b:y=>`<circle cx="13" cy="${y}" r="7"/>
 const sound=s=>{let x=0;const b=[...s].map(c=>{const w=c=='-'?30:8,o=`<rect x="${x}" y="3" width="${w}" height="8" rx="4"/>`;x+=w+6;return o}).join('');return `<figure><svg width="${x}" height="14" fill="currentColor" role="img" aria-label="${[...s].map(c=>c=='-'?'longo':'curto').join(', ')}">${b}</svg><figcaption>apito</figcaption></figure>`};
 const boat=(x,y,a,f)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0-20C8-10 8 0 8 16H-8C-8 0-8-10 0-20z" fill="${f}" stroke="#fff"/></g>`;
 const tx=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="#fff" font-size="13" font-family="system-ui">${t}</text>`,go='#C8A84B',st='#4fb3a5',arr=d=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/>`;
+const hull=(x,y,w,h=30)=>`<path d="M${x} ${y-h/2}H${x+w-20}Q${x+w-4} ${y-h/2} ${x+w} ${y}Q${x+w-4} ${y+h/2} ${x+w-20} ${y+h/2}H${x}z" fill="#C8A84B" stroke="#fff"/>`,dia=(x,y)=>`<path d="M${x} ${y-11}l9 11-9 11-9-11z" fill="#101820" stroke="#fff"/>`,lamp=(x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="#101820" stroke-width="2"/>`;
 const sc={
 ult:['A alcança B pela popa e contorna',arr('M125 105C125 80 85 70 85 18')+boat(125,42,0,st)+boat(125,122,0,go)+tx(145,46,'mantém','start')+tx(145,126,'obrigada','start')],
 proa:['Duas embarcações de proa guinam para boreste',arr('M125 100C125 82 150 75 155 48')+arr('M125 50C125 68 100 75 95 102')+boat(125,28,180,go)+boat(125,122,0,go)+tx(105,30,'guina BE','end')+tx(145,126,'guina BE','start')],
 cruz:['A obrigada tem a outra por boreste e passa pela popa dela',arr('M95 95C98 72 236 104 236 22')+arr('M165 50H60')+boat(188,50,-90,st)+boat(95,118,0,go)+tx(190,30,'mantém')+tx(115,124,'obrigada','start')],
 vela:['Vento de cima: a embarcação de barlavento cede à de sotavento',arr('M125 4V26')+tx(135,16,'vento','start')+boat(90,60,60,go)+boat(135,112,60,st)+tx(118,62,'barlavento: cede','start')+tx(112,142,'sotavento: mantém')],
+tow:['O reboque é medido da popa do rebocador à extremidade de ré do rebocado',hull(200,60,44)+hull(20,60,90)+'<path d="M110 60H200" stroke="#fff" stroke-dasharray="4 3"/><path d="M20 90v14M200 90v14M20 97H200" stroke="#C8A84B" stroke-width="2"/>'+tx(110,120,'comprimento do reboque')+tx(246,42,'rebocador','end')+tx(65,42,'rebocado')+tx(155,52,'cabo')],
+sub1:['Um losango na extremidade de ré',hull(40,75,150)+dia(50,75)+tx(50,115,'1 a ré')+tx(200,115,'vante')],
+sub2:['Um losango a ré e outro o mais a vante praticável',hull(40,75,150)+dia(50,75)+dia(168,75)+tx(50,115,'1 a ré')+tx(180,115,'1 a vante')],
+sl1:['Luzes a vante e a ré',hull(40,75,150)+lamp(48,75)+lamp(178,75)+tx(50,115,'1 a ré')+tx(180,115,'1 a vante')],
+sl2:['Luzes a vante, a ré e nos extremos da boca',hull(40,75,150,60)+lamp(48,75)+lamp(178,75)+lamp(110,47)+lamp(110,103)+tx(110,32,'extremo da boca')+tx(110,127,'extremo da boca')],
+sl3:['Luzes intermediárias, com no máximo 100 m entre elas',hull(20,75,210)+lamp(28,75)+lamp(122,75)+lamp(218,75)+'<path d="M28 100v12M122 100v12M218 100v12M28 106H218" stroke="#C8A84B" stroke-width="2"/>'+tx(75,130,'até 100 m')+tx(170,130,'até 100 m')],
+mina:['Uma no topo do mastro de vante e uma em cada extremidade da verga','<path d="M125 135V25M70 65H180" stroke="#fff" stroke-width="3"/>'+[[125,25],[70,65],[180,65]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#1fb65c" stroke="#fff"/>`).join('')+tx(140,30,'topo do mastro','start')+tx(125,90,'')+tx(60,95,'verga')+tx(190,95,'verga')],
+draga:['Bolas ou vermelhas no bordo obstruído, losangos ou verdes no bordo livre',boat(125,75,0,go)+[60,84].map(y=>`<circle cx="60" cy="${y}" r="8" fill="#e5392d" stroke="#fff"/>`).join('')+[60,84].map(y=>`<path d="M190 ${y-10}l9 10-9 10-9-10z" fill="#1fb65c" stroke="#fff"/>`).join('')+tx(60,115,'obstruído')+tx(190,115,'livre: passe')],
 radar:['Alvo a vante do través: não guinar para bombordo','<path d="M20 90H230" stroke="#fff" stroke-dasharray="3 4"/>'+tx(230,106,'través','end')+boat(125,95,0,go)+'<path d="M108 66q-14-12-32-12" fill="none" stroke="#ff8d78" stroke-width="3"/><path d="M84 44l18 20M102 44l-18 20" stroke="#ff8d78" stroke-width="3"/>'+tx(125,22,'alvo a vante')+tx(125,140,'no través ou a ré: não ir para ele')]};
 const scene=k=>`<svg class="sc" viewBox="0 0 250 150" role="img" aria-label="${sc[k][0]}"><rect width="250" height="150" fill="#155e75"/>${sc[k][1]}</svg>`;
 const short=x=>{const t=x.k=='q'&&x.se.length<60?x.se.replace(/^\d\. /,''):x.tx;return t.length>44?t.slice(0,42).replace(/\s\S*$/,'')+'…':t};
 const rl=r=>/^NORMAM|^$/.test(r)?r:'Regra '+r;
-const body=x=>`<span class="se">${x.se}</span><span class="tx">${x.tx}</span>${x.sc?scene(x.sc):''}${x.L||x.M||x.S?`<div class="g">${x.L?lights(x.L):''}${x.M?marks(x.M):''}${x.S?sound(x.S):''}</div>`:''}${x.r?`<span class="r">${rl(x.r)}</span>`:''}${x.v?`<div class="lk">${x.v.map(i=>`<button data-go="${i}">→ ${by[i].r?rl(by[i].r)+': ':''}${short(by[i])}</button>`).join('')}</div>`:''}`;
+const body=x=>`<span class="se">${x.se}</span><span class="tx">${x.tx}</span>${x.d?`<ul class="dt">${x.d.map(a=>`<li><b>${a[0]}:</b> ${a[1]}</li>`).join('')}</ul>`:''}${x.sc?scene(x.sc):''}${x.L||x.M||x.S?`<div class="g">${x.L?lights(x.L):''}${x.M?marks(x.M):''}${x.S?sound(x.S):''}</div>`:''}${x.r?`<span class="r">${rl(x.r)}</span>`:''}${x.v?`<div class="lk">${x.v.map(i=>`<button data-go="${i}">→ ${by[i].r?rl(by[i].r)+': ':''}${short(by[i])}</button>`).join('')}</div>`:''}`;
 const cls=x=>'c '+(x.k||'')+(x.c.length?' has':'');
 const draw=x=>`<div class="n"><div class="${cls(x)}" id="c-${x.id}" data-id="${x.id}">${body(x)}${x.c.length?`<button class="tg" aria-expanded="${x.open}">${x.open?'− fechar':'+ abrir '+x.c.length+(x.c.length>1?' caminhos':' caminho')}</button>`:''}</div>${x.open&&x.c.length?`<div class="k">${x.c.map(draw).join('')}</div>`:''}</div>`;
 let mode='map',cur=T,z=1;
@@ -316,8 +355,8 @@ const r0=render;$('zi').onclick=()=>zoom(.1);$('zo').onclick=()=>zoom(-.1);
 new MutationObserver(()=>{const f=$('map').firstElementChild;if(f&&z!=1)f.style.zoom=z}).observe($('map'),{childList:true});
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 let last='',at=0;
-$('q').addEventListener('keydown',e=>{if(e.key!='Enter')return;const w=norm(e.target.value).trim();if(!w)return;const f=all.filter(x=>w.split(/\s+/).every(t=>norm(x.se+' '+x.tx+' '+rl(x.r)).includes(t)));if(w!=last){last=w;at=0}else at++;if(!f.length){$('msg').textContent='Nada encontrado.';return}const i=at%f.length;$('msg').textContent=`Resultado ${i+1} de ${f.length}. Enter mostra o próximo.`;jump(f[i].id)});
-const main={2:'r2',3:'quem',9:'r9',10:'r10',11:'vejo',13:'r13',14:'r14',15:'r15',17:'r17',18:'r18',34:'s34',35:'s35'};
+$('q').addEventListener('keydown',e=>{if(e.key!='Enter')return;const w=norm(e.target.value).trim();if(!w)return;const f=all.filter(x=>w.split(/\s+/).every(t=>norm(x.se+' '+x.tx+' '+(x.d||[]).flat().join(' ')+' '+rl(x.r)).includes(t)));if(w!=last){last=w;at=0}else at++;if(!f.length){$('msg').textContent='Nada encontrado.';return}const i=at%f.length;$('msg').textContent=`Resultado ${i+1} de ${f.length}. Enter mostra o próximo.`;jump(f[i].id)});
+const main={2:'r2',3:'quem',9:'r9',10:'r10',11:'vejo',13:'r13',14:'r14',15:'r15',17:'r17',18:'r18',34:'s34',35:'s35',24:'reboque',25:'vela',30:'r30'};
 const find=k=>main[k]||(all.find(x=>x.r==String(k))||all.find(x=>new RegExp('^'+k+'\\b').test(x.r))||{}).id;
 $('idx').insertAdjacentHTML('beforeend',Array.from({length:38},(_,i)=>`<button data-r="${find(i+1)}" aria-label="Regra ${i+1}">${i+1}</button>`).join(''));
 $('idx').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)jump(b.dataset.r)});
