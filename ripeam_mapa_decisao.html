@@ -24,7 +24,7 @@ header p{margin:0 0 14px;max-width:66ch;color:#d9e4dd}
 #idx{display:flex;gap:6px;overflow-x:auto;padding:12px 2px 4px;font-family:var(--ui)}
 #idx span{flex:none;align-self:center;font-size:14px;color:#d9e4dd}
 #idx button{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #C8A84B;background:none;color:#F7F3EA;font-size:15px}
-#idx button:hover{background:#C8A84B;color:#0D3D36}
+#idx button.an{width:auto;border-radius:22px;padding:0 14px}#idx button:hover{background:#C8A84B;color:#0D3D36}
 #msg{font:14px var(--ui);min-height:20px;padding-top:6px;color:#f0dfa8}
 </style>
 <header>
@@ -69,7 +69,7 @@ footer{border-top:1px solid var(--line);padding:18px 20px 40px;font:14px/1.5 var
 </style>
 <main><div id="map"></div>
 <section id="step" hidden><ul id="path"></ul><div id="cur"></div><h2 id="ask"></h2><div id="opt"></div><button id="again">Recomeçar</button></section></main>
-<footer><p>Fontes: sua tradução do COLREG (ed. consolidada 2018), Regras 1 a 38, e NORMAM-202/DPC, Capítulo 11. Os Anexos I a IV não estão no PDF da tradução: a lista de sinais de perigo e o Anexo II precisam ser conferidos no original em inglês.</p><p>Diagramas esquemáticos, sem escala. Apitos: barra longa = 4 a 6 s; ponto = cerca de 1 s.</p></footer>
+<footer><p>Fontes: sua tradução do COLREG (ed. consolidada 2018), Regras 1 a 38, e NORMAM-202/DPC, Capítulo 11. Anexos I a IV: traduzidos do original em inglês (ed. consolidada 2018), pois não estão no PDF da tradução.</p><p>Diagramas esquemáticos, sem escala. Apitos: barra longa = 4 a 6 s; ponto = cerca de 1 s.</p></footer>
 <script>
 {
 // n(condição "se", texto "então", regra, opções, filhos) — opções: id, k (q pergunta, x pegadinha), L luzes, M marcas, S som, sc cena, v ligações
@@ -202,7 +202,7 @@ Q('Sou de pesca','Estou engajada na pesca? Com que aparelho?','3(d)',{id:'eu-pes
    alc(', mesmo pescando'),alcda(),
    priv('Encontro propulsão mecânica ou à vela','Sou a privilegiada, desde que exiba os sinais de pesca.','18(a)(iii) · 18(b)(iii)'),
    obr('Encontro sem governo ou manobra restrita','Cedo, tanto quanto possível. Essa ressalva só existe para a pesca.','18(c)'),
-   n('Encontro outra pescando','A regra não define obrigada. Vale a boa marinharia. Se pescamos muito próximas, somo os sinais do Anexo II.','2 · 26(d)'),
+   n('Encontro outra pescando','A regra não define obrigada. Vale a boa marinharia. Se pescamos muito próximas, somo os sinais do Anexo II.','2 · 26(d)',{v:['anx2']}),
    calado(' Se o risco já se formou, ela é propulsão mecânica e cede a mim. Os dois deveres convivem.'),
    meuApito()]),
   lugar:lugar([n('Pesco dentro do canal','Posso, mas não dificulto a passagem de nenhuma outra que navegue ali.','9(c)',{v:['r8f']})],
@@ -233,7 +233,7 @@ Q('Sou sem governo (NUC)',pergunta,'3(f)',{id:'eu-nuc'},quatro({
  muda:[fundeei('Passo ao sinal comum: bola ou luz branca a vante e, no nevoeiro, sino. Não conservo o longo e dois curtos.','30 · 35(g)'),
   n('Recuperei o governo','Retiro os sinais na hora e volto às regras comuns.','3(f)',{v:['eu-mec']}),
   n('Encalhei','Mostro luzes de fundeio mais duas vermelhas, ou três bolas.','30(d)',{v:['eu-enc']}),
-  n('Estou em perigo e preciso de ajuda','Duas bolas ou duas vermelhas não pedem socorro. Uso os sinais do Anexo IV.','27(h) · 37',{k:'x'})]})),
+  n('Estou em perigo e preciso de ajuda','Duas bolas ou duas vermelhas não pedem socorro. Uso os sinais do Anexo IV.','27(h) · 37',{k:'x',v:['anx4']})]})),
 
 Q('Tenho capacidade de manobra restrita (RAM)','Qual é o meu trabalho?','3(g)',{id:'eu-ram'},[
  ram('Lanço, conservo ou recolho cabo, tubulação ou sinalização náutica','A natureza do trabalho me limita.','3(g)(i)',{tss:[n('Trabalho com cabo submarino no esquema','Isenta da Regra 10 na medida necessária.','10(l)'),n('Trabalho com sinalização náutica no esquema','Isenta na medida necessária, por ser segurança da navegação.','10(k)'),n('Trabalho com tubulação no esquema','A 10(l) cita só cabo submarino. Não presumo isenção.','10(l)',{k:'x'})]}),
@@ -342,7 +342,7 @@ Q('Estou encalhada',pergunta,'30(d)',{id:'eu-enc'},[
   n('Menos de 12 m','Algum som eficiente, a cada 2 min no máximo.','35(j)')]),
  Q('Não, visibilidade normal','O que está acontecendo?','',{},[
   n('Outra se aproxima','Mantenho os sinais e chamo atenção, se preciso. Na dúvida sobre ela, cinco ou mais curtos.','36 · 34(d)'),
-  n('Preciso de assistência','Três bolas só dizem que encalhei. Para pedir ajuda, sinais do Anexo IV.','37',{k:'x'}),
+  n('Preciso de assistência','Três bolas só dizem que encalhei. Para pedir ajuda, sinais do Anexo IV.','37',{k:'x',v:['anx4']}),
   n('Mostro também os sinais de sem governo ou de fundeada de dia?','Não. De dia, só as três bolas. Encalhada não está em movimento.','3(i) · 30(d)',{k:'x'})]),
  n('Desencalhei','Estou em movimento. Retiro os sinais e sigo pela minha nova condição.','3(i)',{v:['eu-mec','eu-nuc']})]),
 
@@ -584,9 +584,9 @@ Q('7. Se ouvi ou preciso fazer um sinal','Qual é a finalidade?','32',{id:'sinai
  n('Visibilidade restrita','Sinal conforme quem eu sou.','35',{v:['s35']}),
  X('Se ouço dois sinais parecidos','Dois longos e dois curtos: ultrapassagem por bombordo, à vista. Um longo e dois curtos: nevoeiro. Curto, longo, curto: fundeada.','34 × 35'),
  n('Chamar atenção','Luz ou som que não se confunda com outro sinal. Evito luz estroboscópica.','36'),
- n('Perigo e preciso de ajuda','Sinais do Anexo IV: tiro a cada minuto, aparelho de cerração contínuo, SOS, MAYDAY, bandeiras NC, foguetes de estrelas vermelhas, fumaça laranja, braços subindo e descendo, entre outros.','37',{v:['normam']}),
+ n('Perigo e preciso de ajuda','Sinais do Anexo IV: tiro a cada minuto, aparelho de cerração contínuo, SOS, MAYDAY, bandeiras NC, foguetes de estrelas vermelhas, fumaça laranja, braços subindo e descendo, entre outros.','37',{v:['anx4']}),
  Q('Que equipamento devo ter?','Qual o comprimento?','33',{},[
-  n('Menos de 12 m','Algum meio de som eficiente.','33(b)'),n('12 m ou mais','Apito.','33(a)'),n('20 m ou mais','Apito e sino.','33(a)'),n('100 m ou mais','Apito, sino e gongo.','33(a)')])]),
+  n('Menos de 12 m','Algum meio de som eficiente.','33(b)'),n('12 m ou mais','Apito.','33(a)'),n('20 m ou mais','Apito e sino.','33(a)'),n('100 m ou mais','Apito, sino e gongo.','33(a)'),n('Quero as medidas: frequência, alcance, boca do sino','Estão no Anexo III.','33(a)',{v:['anx3']})])]),
 
 Q('8. Se preciso exibir minhas luzes','Quando, com que arco e a que alcance?','20',{id:'luzes'},[
  n('Do pôr ao nascer do sol','Luzes obrigatórias.','20(b)'),
@@ -602,7 +602,107 @@ Q('8. Se preciso exibir minhas luzes','Quando, com que arco e a que alcance?','2
   n('De 12 a menos de 50 m','Mastro 5 milhas (3 se menor que 20 m). As outras, 2.','22(b)'),
   n('Menos de 12 m','Bordo 1 milha. As outras, 2.','22(c)'),
   n('Rebocado pouco visível, parcialmente submerso','Branca de todo o horizonte, 3 milhas.','22(d)',{v:['subluzes']})]),
- n('Meu navio é anterior à entrada em vigor','Há isenções, se ele cumpria o regulamento de 1960.','38',{d:[['4 anos','alcance e cor das luzes.'],['9 anos','luzes de mastro em navios de 150 m ou mais; luzes de bordo; aparelhos sonoros.'],['Permanentes','ajuste de unidades métricas; luzes de mastro em navios menores que 150 m; reposicionamento das luzes de 360° (Seção 9(b) do Anexo I).']]})])
+ n('Quero alturas, distâncias e tamanho das marcas','Estão no Anexo I.','20(e)',{v:['anx1']}),
+ n('Meu navio é anterior à entrada em vigor','Há isenções, se ele cumpria o regulamento de 1960.','38',{d:[['4 anos','alcance e cor das luzes.'],['9 anos','luzes de mastro em navios de 150 m ou mais; luzes de bordo; aparelhos sonoros.'],['Permanentes','ajuste de unidades métricas; luzes de mastro em navios menores que 150 m; reposicionamento das luzes de 360° (Seção 9(b) do Anexo I).']]})]),
+
+Q('9. Se a pergunta é de Anexo: medidas, pesca em grupo, som e perigo','Qual Anexo?','',{id:'anexos'},[
+ Q('Anexo I: luzes e marcas','Posicionamento e detalhes técnicos. O que quero medir?','Anexo I',{id:'anx1',v:['luzes']},[
+  n('Altura acima do casco é medida de onde?','Do convés contínuo mais alto, na vertical da luz.','Anexo I, 1',{k:'x',d:[['Cuidado','abaixo de 20 m, várias medidas são acima da borda, não do casco.']]}),
+  Q('Altura das luzes','Qual luz?','Anexo I, 2',{id:'anx1alt',sc:'axalt'},[
+   n('Mastro de vante, ou a única, com 20 m ou mais','No mínimo 6 m acima do casco. Se a boca passa de 6 m, no mínimo igual à boca, sem precisar passar de 12 m.','Anexo I, 2(a)(i)',{d:[['Boca de 10 m','10 m.'],['Boca de 30 m','12 m bastam.']]}),
+   n('Mastro de ré, com 20 m ou mais','Pelo menos 4,5 m mais alta que a de vante.','Anexo I, 2(a)(ii) · 2(b)',{d:[['Teste','em trim normal, é vista acima e separada da de vante a 1000 m da proa, do nível do mar.']]}),
+   n('Mastro, de 12 a menos de 20 m','No mínimo 2,5 m acima da borda.','Anexo I, 2(c)'),
+   n('Mastro ou branca de 360°, com menos de 12 m','Pode ficar a menos de 2,5 m da borda, mas pelo menos 1 m acima das luzes de bordo.','Anexo I, 2(d)'),
+   n('Luzes de mastro ao rebocar ou empurrar','Uma das 2 ou 3 fica na posição da luz de vante ou da de ré. Se no mastro de ré, a mais baixa delas fica pelo menos 4,5 m acima da de vante.','Anexo I, 2(e)',{v:['reboque']}),
+   n('Luzes de mastro em relação às outras luzes','Acima e livres de todas as outras luzes e obstruções.','Anexo I, 2(f)',{d:[['Exceção','se for impraticável pôr as de manobra restrita ou de calado abaixo delas, podem ir acima da de ré ou, na vertical, entre a de vante e a de ré.'],['Se ficarem entre elas','no mínimo 2 m para o lado da linha de centro (3(c)).']],v:['ram','cbd']}),
+   n('Luzes de bordo','No máximo três quartos da altura da luz de mastro de vante, sem interferência das luzes de convés.','Anexo I, 2(g)'),
+   n('Lanterna combinada, propulsão mecânica com menos de 20 m','Pelo menos 1 m abaixo da luz de mastro.','Anexo I, 2(h)'),
+   n('Duas ou três luzes na vertical, com 20 m ou mais','No mínimo 2 m entre elas. A mais baixa, no mínimo 4 m acima do casco.','Anexo I, 2(i)(i)(iii)',{d:[['Três luzes','espaços iguais.'],['Exceção','a altura da mais baixa não vale onde se exige luz de reboque.']]}),
+   n('Duas ou três luzes na vertical, com menos de 20 m','No mínimo 1 m entre elas. A mais baixa, no mínimo 2 m acima da borda.','Anexo I, 2(i)(ii)(iii)',{d:[['Três luzes','espaços iguais.'],['Exceção','a altura da mais baixa não vale onde se exige luz de reboque.']]}),
+   n('Luzes de pesca','A mais baixa das duas fica acima das luzes de bordo pelo menos o dobro da distância entre elas.','Anexo I, 2(j)',{v:['pesca']}),
+   n('Luzes de fundeio, quando são duas','A de vante, no mínimo 4,5 m acima da de ré. Com 50 m ou mais, a de vante fica no mínimo 6 m acima do casco.','Anexo I, 2(k)',{v:['fund']})]),
+  Q('Distância horizontal das luzes','Qual luz?','Anexo I, 3 · 4',{id:'anx1hor',sc:'axhor'},[
+   n('Entre as duas luzes de mastro','No mínimo metade do comprimento, sem precisar passar de 100 m.','Anexo I, 3(a)',{d:[['Navio de 150 m','75 m.'],['Navio de 240 m','100 m bastam, não 120 m.']]}),
+   n('Da proa à luz de mastro de vante','No máximo um quarto do comprimento, contado da roda de proa.','Anexo I, 3(a)'),
+   n('Só uma luz de mastro','Por ante a vante da meia-nau. Com menos de 20 m, o mais a vante praticável.','Anexo I, 3(d)'),
+   n('Luzes de bordo, com 20 m ou mais','Nunca à frente da luz de mastro de vante, e no costado ou perto dele.','Anexo I, 3(b)',{d:[['“Perto do costado”','até 10% da boca para dentro, no máximo 1 m (MSC.1/Circ.1260).']]}),
+   n('Luz que aponta o aparelho de pesca','De 2 a 6 m, na horizontal, das luzes vermelha e branca.','Anexo I, 4(a)',{d:[['Altura','não acima da branca nem abaixo das luzes de bordo.']],v:['pesca']}),
+   n('Luzes ou marcas de obstrução da draga','O mais longe praticável e nunca a menos de 2 m das de manobra restrita.','Anexo I, 4(b)',{d:[['Altura','a mais alta delas não passa da mais baixa das três.']],v:['draga']})]),
+  Q('Marcas','Que forma?','Anexo I, 6',{id:'anx1mar',sc:'axmar',v:['marcas'],d:[['Cor','preta.'],['Entre marcas','no mínimo 1,5 m na vertical.'],['Menos de 20 m','tamanho e distância podem diminuir, na proporção da embarcação.']]},[
+   n('Bola','Diâmetro mínimo de 0,6 m.','Anexo I, 6(a)(i)',{M:'b'}),
+   n('Cone','Base mínima de 0,6 m e altura igual ao diâmetro.','Anexo I, 6(a)(ii)',{M:'u'}),
+   n('Cilindro','Diâmetro mínimo de 0,6 m e altura igual a duas vezes o diâmetro.','Anexo I, 6(a)(iii)',{M:'c',d:[['Com 0,6 m','1,2 m de altura.']]}),
+   n('Losango','Dois cones com a base comum.','Anexo I, 6(a)(iv)',{M:'d',d:[['Com cones de 0,6 m','1,2 m de altura.'],['Não confunda','na pesca, os cones se unem pelos vértices.']]})]),
+  Q('Anteparos, setores e obstrução','O que quero saber?','Anexo I, 5 · 9 · 10',{id:'anx1set'},[
+   n('Anteparo das luzes de bordo','Pretos foscos, do lado de dentro. Obrigatórios com 20 m ou mais.','Anexo I, 5',{d:[['Menos de 20 m','só se preciso para cumprir os setores.'],['Lanterna combinada','com filamento vertical único e divisão muito estreita, dispensa anteparo externo.']]}),
+   n('Onde a luz de bordo some pela proa','Entre 1° e 3° fora do setor.','Anexo I, 9(a)(i)'),
+   n('Alcançado, mastro e limite de ré das luzes de bordo','Intensidade mínima até 5° para dentro do limite do setor. Daí pode cair 50% até o limite e some a no máximo 5° fora.','Anexo I, 9(a)(ii)'),
+   n('Luz de 360° tapada por mastro ou estrutura','Só em setor de até 6°. A de fundeio é exceção: não precisa ir a altura impraticável.','Anexo I, 9(b)(i)',{d:[['Se não der','duas luzes que pareçam uma só a 1 milha (9(b)(ii)).']]}),
+   n('Setor vertical, em geral','Intensidade mínima de 5° acima a 5° abaixo do horizonte, e pelo menos 60% dela até 7,5°.','Anexo I, 10(a)'),
+   n('Setor vertical, à vela em movimento','Intensidade mínima de 5° acima a 5° abaixo do horizonte, e pelo menos 50% dela até 25°.','Anexo I, 10(b)',{d:[['Por quê','o veleiro aderna.']]})]),
+  Q('Cor, intensidade e luzes especiais','O que quero saber?','Anexo I, 7 · 8 · 11 a 14',{id:'anx1int'},[
+   n('Cor das luzes','Branca, verde, vermelha e amarela seguem áreas do diagrama de cromaticidade da CIE, dadas por coordenadas x e y.','Anexo I, 7'),
+   n('Intensidade mínima','I = 3,43 × 10⁶ × T × D² × K⁻ᴰ','Anexo I, 8',{d:[['I','candelas, em condições de serviço.'],['T','limiar: 2 × 10⁻⁷ lux.'],['D','alcance, em milhas náuticas.'],['K','transmissividade: 0,8, visibilidade de cerca de 13 milhas.'],['Tabela (milhas: candelas)','1: 0,9 · 2: 4,3 · 3: 12 · 4: 27 · 5: 52 · 6: 94.'],['Ofuscamento','a intensidade máxima deve ser limitada, mas não por controle variável.']]}),
+   n('Luzes não elétricas','Cumprem as intensidades mínimas e os setores verticais tanto quanto praticável.','Anexo I, 10(c) · 11'),
+   n('Luz de manobra','No plano longitudinal das luzes de mastro e, se praticável, no mínimo 2 m acima da de vante.','Anexo I, 12',{v:['s34'],d:[['Em relação à de ré','pelo menos 2 m acima ou abaixo.'],['Com uma só luz de mastro','onde melhor seja vista, a pelo menos 2 m dela na vertical.']]}),
+   n('Embarcação de alta velocidade: altura da luz de mastro','Pode ser mais baixa que o exigido, se o triângulo isósceles formado com as luzes de bordo tiver ângulo de base de pelo menos 27°.','Anexo I, 13(a)'),
+   n('Embarcação de alta velocidade com 50 m ou mais','Os 4,5 m entre as luzes de mastro podem diminuir, até y = (a + 17ψ) × C ÷ 1000 + 2.','Anexo I, 13(b)',{d:[['y','altura da luz de ré sobre a de vante, em metros.'],['a','altura da de vante sobre a água, em metros.'],['ψ','trim, em graus.'],['C','distância horizontal entre elas, em metros.']]}),
+   n('Quem aprova luzes e marcas','A autoridade do Estado da bandeira.','Anexo I, 14')]),
+  Q('[CONFLITO] Estou em águas interiores brasileiras','O que a NORMAM-202 muda no Anexo I?','NORMAM 11.39 · 11.40',{id:'anx1nor',v:['normam']},[
+   X('Luz de mastro de vante, com 20 m ou mais','RIPEAM: 6 m, ou a boca, até 12 m. NORMAM: 5 m, ou a boca, até 8 m.','NORMAM 11.39.1',{d:[['Rede hidroviária do RS','no mínimo 6 m, sem obrigação de subir, mesmo com boca maior que 6 m.']]}),
+   X('Luz de ré acima da de vante','RIPEAM: 4,5 m. NORMAM: 2 m, também ao rebocar ou empurrar.','NORMAM 11.39.1 · 11.39.2'),
+   X('Duas ou três luzes na vertical, com 20 m ou mais','RIPEAM: 2 m entre elas. NORMAM: 1 m. A mais baixa continua a 4 m do casco.','NORMAM 11.39.3'),
+   X('Distância horizontal entre as luzes de mastro','RIPEAM: metade do comprimento, até 100 m. NORMAM: metade, até 50 m.','NORMAM 11.40'),
+   X('Da proa à luz de mastro de vante','RIPEAM: até um quarto do comprimento. NORMAM: até a metade.','NORMAM 11.40'),
+   n('O resto do Anexo I','Igual: marcas, cores, intensidade, setores, anteparos e luz de manobra.','NORMAM 11.41 a 11.49')])]),
+
+ Q('Anexo II: pesca em grupo','Pesco muito perto de outras engajadas na pesca. Que aparelho uso?','Anexo II · 26(d)',{id:'anx2',v:['pesca','arrasto'],d:[['Onde','abaixo das luzes de pesca da Regra 26, com pelo menos 0,9 m entre si.'],['Alcance','360°, no mínimo 1 milha, mas menor que o das luzes de pesca.']]},[
+  Q('Arrasto','O que a rede está fazendo?','Anexo II, 2(a)',{d:[['20 m ou mais','deve exibir.'],['Menos de 20 m','pode exibir (2(c)).']]},[
+   n('Lançando a rede','Duas brancas.','Anexo II, 2(a)(i)',{L:'WW'}),
+   n('Recolhendo a rede','Branca sobre vermelha.','Anexo II, 2(a)(ii)',{L:'WR'},[X('Se confundo com praticagem','A pista é a verde sobre branca do arrasto, mais acima.','26(b) · 29')]),
+   n('Rede presa em obstrução','Duas vermelhas.','Anexo II, 2(a)(iii)',{L:'RR'},[X('Se confundo com sem governo','A pista é a verde sobre branca do arrasto, mais acima.','26(b) · 27(a)')])]),
+  n('Arrasto em parelha, com 20 m ou mais','De noite, cada uma dirige um holofote para vante e na direção da outra.','Anexo II, 2(b)',{d:[['Lançando, recolhendo ou rede presa','soma as luzes do arrasto.'],['Menos de 20 m','facultativo (2(c)).']]}),
+  n('Rede de cerco','Pode exibir duas amarelas na vertical, piscando alternadas a cada segundo, com luz e escuro iguais.','Anexo II, 3',{L:'YY',d:[['Só quando','o aparelho de pesca atrapalha a manobra.']]})]),
+
+ Q('Anexo III: apito, sino e gongo','Detalhes técnicos. Qual aparelho?','Anexo III',{id:'anx3',v:['sinais']},[
+  Q('Apito: frequência e alcance','Qual o comprimento?','Anexo III, 1(a)–(c)',{d:[['Lógica','navio maior, som mais grave e alcance maior.'],['Fundamental','sempre entre 70 e 700 Hz.'],['Nível sonoro','medido a 1 m, em banda de um terço de oitava.']]},[
+   n('200 m ou mais','70 a 200 Hz. Alcance de 2 milhas.','Anexo III, 1(b)(c)',{d:[['Nível','143 dB.']]}),
+   n('De 75 a menos de 200 m','130 a 350 Hz. Alcance de 1,5 milha.','Anexo III, 1(b)(c)',{d:[['Nível','138 dB.']]}),
+   n('De 20 a menos de 75 m','250 a 700 Hz. Alcance de 1 milha.','Anexo III, 1(b)(c)',{d:[['Nível','130 dB.']]}),
+   n('Menos de 20 m','250 a 700 Hz. Alcance de 0,5 milha.','Anexo III, 1(b)(c)',{d:[['Nível','120 dB (180 a 450 Hz), 115 dB (450 a 800 Hz) ou 111 dB (800 a 2100 Hz).']]})]),
+  n('Apito direcional','Até 45° de cada lado do eixo, no máximo 4 dB abaixo. Nas outras direções, no máximo 10 dB abaixo.','Anexo III, 1(d)',{d:[['Efeito','o alcance em qualquer direção é pelo menos metade do alcance a vante.'],['Se for o único','aponta direto para a proa (1(e)).']]}),
+  n('Onde instalar','O mais alto praticável. No posto de escuta, o próprio apito não passa de 110 dB(A) e, se praticável, de 100 dB(A).','Anexo III, 1(e)'),
+  n('Mais de um apito, a mais de 100 m um do outro','Não podem soar ao mesmo tempo.','Anexo III, 1(f) · 34(f)'),
+  n('Sistema combinado de apitos','Vale como um só: no máximo 100 m entre eles, soam juntos e diferem em pelo menos 10 Hz.','Anexo III, 1(g)'),
+  n('Sino e gongo','No mínimo 110 dB a 1 m. Material resistente à corrosão e som claro.','Anexo III, 2',{v:['sino'],d:[['Boca do sino','no mínimo 300 mm, com 20 m ou mais de comprimento.'],['Badalo','no mínimo 3% da massa do sino.'],['Acionamento','o mecânico é recomendado, mas o manual deve ser possível.']]}),
+  X('Se é rebocador em águas interiores','Quem normalmente reboca a contrabordo ou empurra pode usar apito calculado pelo comprimento do conjunto.','NORMAM 11.54(h)'),
+  n('Quem aprova','A autoridade do Estado da bandeira.','Anexo III, 3')]),
+
+ Q('Anexo IV: sinais de perigo','Juntos ou separados, indicam perigo e necessidade de auxílio. Por que meio?','Anexo IV · 37',{id:'anx4'},[
+  Q('Som','Qual?','Anexo IV, 1(a)(b)',{},[
+   n('Tiro ou outro sinal explosivo','A intervalos de cerca de 1 minuto.','Anexo IV, 1(a)'),
+   n('Aparelho de sinalização de cerração','Toque contínuo.','Anexo IV, 1(b)')]),
+  Q('Luz, fogo e fumaça','Qual?','Anexo IV, 1(c)(h)(i)(j)',{},[
+   n('Foguetes ou granadas com estrelas vermelhas','Um de cada vez, a intervalos curtos.','Anexo IV, 1(c)'),
+   n('Foguete com paraquedas ou facho manual','Luz vermelha.','Anexo IV, 1(i)'),
+   n('Chamas a bordo','Como as de um barril de alcatrão ou de óleo em chamas.','Anexo IV, 1(h)'),
+   n('Fumaça','De cor laranja.','Anexo IV, 1(j)')]),
+  Q('Bandeira e gesto','Qual?','Anexo IV, 1(f)(g)(k)',{},[
+   n('Bandeiras N e C','Sinal de perigo do Código Internacional de Sinais.','Anexo IV, 1(f)'),
+   n('Bandeira quadrada com uma bola','A bola, ou algo parecido, fica acima ou abaixo da bandeira.','Anexo IV, 1(g)',{sc:'axflag'}),
+   n('Braços estendidos para os lados','Subindo e descendo, devagar e repetidamente.','Anexo IV, 1(k)')]),
+  Q('Rádio e satélite','Qual?','Anexo IV, 1(d)(e)(l)–(o)',{},[
+   n('SOS em código Morse','Por qualquer método de sinalização.','Anexo IV, 1(d)',{S:'...---...'}),
+   n('“Mayday”','Falado, por radiotelefonia.','Anexo IV, 1(e)'),
+   n('Alerta por chamada seletiva digital (DSC)','VHF canal 70, ou MF/HF.','Anexo IV, 1(l)',{d:[['MF/HF, em kHz','2187,5 · 4207,5 · 6312 · 8414,5 · 12577 · 16804,5.']]}),
+   n('Alerta navio-terra por satélite','Inmarsat ou outro provedor do serviço móvel por satélite.','Anexo IV, 1(m)'),
+   n('Radiobaliza (EPIRB)','Sinais da radiobaliza de emergência indicadora de posição.','Anexo IV, 1(n)'),
+   n('Outros sinais aprovados de radiocomunicação','Inclui o respondedor radar da embarcação de sobrevivência (SART).','Anexo IV, 1(o)'),
+   X('Se a lista fala em sinais de alarme radiotelegráfico e radiotelefônico','É a versão antiga das alíneas (l) e (m). O PDF do COLREG traz as duas listas; a atual é a de DSC e satélite.','Anexo IV, 1(l)(m)')]),
+  X('Trocas que tornam a frase falsa','Confira palavra por palavra.','Anexo IV, 1',{d:[['Cerração','contínuo, não um toque longo.'],['Estrelas vermelhas','intervalos curtos, não longos.'],['Morse','SOS. NC vai por bandeira.'],['Bola','acima ou abaixo da bandeira, não dentro.'],['Cores','fumaça laranja; foguete e facho vermelhos.']]}),
+  X('Lona laranja ou corante de água','Não estão na lista do item 1. O Anexo só chama atenção para eles.','Anexo IV, 3',{d:[['Lona laranja','com quadrado e círculo pretos, ou outro símbolo, para ser vista do ar.'],['Também cita','o Código Internacional de Sinais e o IAMSAR, volume III.']]}),
+  n('Posso usar sem perigo real?','Não. Também é proibido usar sinal que se confunda com eles.','Anexo IV, 2'),
+  X('[CONFLITO] Em águas interiores brasileiras','A NORMAM troca o texto da alínea (i) por “facho manual de luz vermelha”: some o foguete com paraquedas.','NORMAM 11.57',{v:['normam']})])])
 ]);
 
 const by={},all=[];let id=0;
@@ -611,6 +711,8 @@ const reg=(x,p)=>{x.p=p;x.id??='n'+id++;by[x.id]=x;all.push(x);x.open=false;x.c.
 const doEu=x=>{for(;x;x=x.p)if(x===EU)return true;return false};
 all.sort((a,b)=>doEu(a)-doEu(b));
 Object.entries({nuc:'eu-nuc',ram:'eu-ram',cbd:'eu-cbd',vela:'eu-vela',motor:'eu-motor',arrasto:'eu-arrasto',pesca:'eu-naoarrasto',prat:'eu-prat',reboque:'eu-reb',rebocado:'eu-rebda',fund:'eu-fund',enc:'eu-enc',wig:'eu-wig'}).forEach(([a,b])=>{by[a].v=[...(by[a].v||[]),b]});
+for(const i of ['pesca','arrasto'])by[i].v.push('anx2');
+by.normam.v=[...(by.normam.v||[]),'anx1nor'];
 T.open=by.onde.open=by.vejo.open=true;
 const $=i=>document.getElementById(i);
 const col={R:'#e5392d',G:'#1fb65c',W:'#fff',Y:'#ffc928'},nm={R:'vermelha',G:'verde',W:'branca',Y:'amarela'},mk={b:'bola',d:'losango',c:'cilindro',h:'dois cones unidos pelos vértices',v:'cone, vértice para baixo',u:'cone, vértice para cima'};
@@ -621,6 +723,10 @@ const boat=(x,y,a,f)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d=
 const tx=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="#fff" font-size="13" font-family="system-ui">${t}</text>`,go='#C8A84B',st='#4fb3a5',arr=d=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/>`;
 const hull=(x,y,w,h=30)=>`<path d="M${x} ${y-h/2}H${x+w-20}Q${x+w-4} ${y-h/2} ${x+w} ${y}Q${x+w-4} ${y+h/2} ${x+w-20} ${y+h/2}H${x}z" fill="#C8A84B" stroke="#fff"/>`,dia=(x,y)=>`<path d="M${x} ${y-11}l9 11-9 11-9-11z" fill="#101820" stroke="#fff"/>`,lamp=(x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="#101820" stroke-width="2"/>`;
 const sc={
+axalt:['Luz de vante a 6 metros ou mais do casco e luz de ré 4,5 metros ou mais acima dela','<path d="M15 110H225L240 92H215V98H15z" fill="#C8A84B" stroke="#fff"/><path d="M60 98V28M180 98V62" stroke="#fff" stroke-width="3"/><circle cx="60" cy="28" r="6" fill="#fff" stroke="#101820" stroke-width="2"/><circle cx="180" cy="62" r="6" fill="#fff" stroke="#101820" stroke-width="2"/><path d="M66 62H174" stroke="#fff" stroke-dasharray="3 4"/><path d="M80 28V62M76 28H84M76 62H84M200 62V94M196 62H204M196 94H204" fill="none" stroke="#C8A84B" stroke-width="2"/>'+tx(88,50,'4,5 m','start')+tx(208,82,'6 m','start')+tx(60,16,'ré')+tx(180,50,'vante')+''],
+axhor:['Luz de vante até um quarto do comprimento da proa; entre as luzes, no mínimo metade do comprimento','<path d="M15 110H225L240 92H215V98H15z" fill="#C8A84B" stroke="#fff"/><path d="M60 98V35M190 98V60" stroke="#fff" stroke-width="3"/><circle cx="60" cy="35" r="6" fill="#fff" stroke="#101820" stroke-width="2"/><circle cx="190" cy="60" r="6" fill="#fff" stroke="#101820" stroke-width="2"/><path d="M60 122H190M60 117V127M190 117V127M194 78H240M240 73V83" fill="none" stroke="#C8A84B" stroke-width="2"/>'+tx(125,140,'metade de L, até 100 m')+tx(246,70,'até L/4','end')+''],
+axmar:['Medidas mínimas: bola 0,6 m; cone 0,6 por 0,6 m; cilindro 0,6 por 1,2 m; losango 0,6 por 1,2 m','<g fill="#101820" stroke="#fff"><circle cx="35" cy="75" r="17"/><path d="M78 92H112L95 58z"/><path d="M138 41H172V109H138z"/><path d="M215 41l17 34-17 34-17-34z"/></g>'+tx(35,132,'0,6')+tx(95,132,'0,6 × 0,6')+tx(155,132,'0,6 × 1,2')+tx(217,132,'0,6 × 1,2')+tx(125,22,'mínimos, em metros')+''],
+axflag:['Bandeira quadrada com bola acima, ou com bola abaixo','<path d="M50 15V135M160 15V135" stroke="#fff" stroke-width="3"/><path d="M50 60h42v42h-42zM160 28h42v42h-42z" fill="#C8A84B" stroke="#fff"/><g fill="#101820" stroke="#fff"><circle cx="71" cy="38" r="12"/><circle cx="181" cy="92" r="12"/></g>'+tx(125,80,'ou')+''],
 ult:['A alcança B pela popa e contorna',arr('M125 105C125 80 85 70 85 18')+boat(125,42,0,st)+boat(125,122,0,go)+tx(145,46,'mantém','start')+tx(145,126,'obrigada','start')],
 proa:['Duas embarcações de proa guinam para boreste',arr('M125 100C125 82 150 75 155 48')+arr('M125 50C125 68 100 75 95 102')+boat(125,28,180,go)+boat(125,122,0,go)+tx(105,30,'guina BE','end')+tx(145,126,'guina BE','start')],
 cruz:['A obrigada tem a outra por boreste e passa pela popa dela',arr('M95 95C98 72 236 104 236 22')+arr('M165 50H60')+boat(188,50,-90,st)+boat(95,118,0,go)+tx(190,30,'mantém')+tx(115,124,'obrigada','start')],
@@ -637,7 +743,7 @@ draga:['Bolas ou vermelhas no bordo obstruído, losangos ou verdes no bordo livr
 radar:['Alvo a vante do través: não guinar para bombordo','<path d="M20 90H230" stroke="#fff" stroke-dasharray="3 4"/>'+tx(230,106,'través','end')+boat(125,95,0,go)+'<path d="M108 66q-14-12-32-12" fill="none" stroke="#ff8d78" stroke-width="3"/><path d="M84 44l18 20M102 44l-18 20" stroke="#ff8d78" stroke-width="3"/>'+tx(125,22,'alvo a vante')+tx(125,140,'no través ou a ré: não ir para ele')]};
 const scene=k=>`<svg class="sc" viewBox="0 0 250 150" role="img" aria-label="${sc[k][0]}"><rect width="250" height="150" fill="#155e75"/>${sc[k][1]}</svg>`;
 const short=x=>{const t=x.k=='q'&&x.se.length<60?x.se.replace(/^\d\. /,''):x.tx;return t.length>44?t.slice(0,42).replace(/\s\S*$/,'')+'…':t};
-const rl=r=>/^NORMAM|^$/.test(r)?r:'Regra '+r;
+const rl=r=>/^NORMAM|^Anexo|^$/.test(r)?r:'Regra '+r;
 const body=x=>`<span class="se">${x.se}</span><span class="tx">${x.tx}</span>${x.d?`<ul class="dt">${x.d.map(a=>`<li><b>${a[0]}:</b> ${a[1]}</li>`).join('')}</ul>`:''}${x.sc?scene(x.sc):''}${x.L||x.M||x.S?`<div class="g">${x.L?lights(x.L):''}${x.M?marks(x.M):''}${x.S?sound(x.S):''}</div>`:''}${x.r?`<span class="r">${rl(x.r)}</span>`:''}${x.v?`<div class="lk">${x.v.map(i=>`<button data-go="${i}">→ ${by[i].r?rl(by[i].r)+': ':''}${short(by[i])}</button>`).join('')}</div>`:''}`;
 const cls=x=>'c '+(x.k||'')+(x.c.length?' has':'');
 const draw=x=>`<div class="n"><div class="${cls(x)}" id="c-${x.id}" data-id="${x.id}">${body(x)}${x.c.length?`<button class="tg" aria-expanded="${x.open}">${x.open?'− fechar':'+ abrir '+x.c.length+(x.c.length>1?' caminhos':' caminho')}</button>`:''}</div>${x.open&&x.c.length?`<div class="k">${x.c.map(draw).join('')}</div>`:''}</div>`;
@@ -671,7 +777,7 @@ let last='',at=0;
 $('q').addEventListener('keydown',e=>{if(e.key!='Enter')return;const w=norm(e.target.value).trim();if(!w)return;const f=all.filter(x=>w.split(/\s+/).every(t=>norm(x.se+' '+x.tx+' '+(x.d||[]).flat().join(' ')+' '+rl(x.r)).includes(t)));if(w!=last){last=w;at=0}else at++;if(!f.length){$('msg').textContent='Nada encontrado.';return}const i=at%f.length;$('msg').textContent=`Resultado ${i+1} de ${f.length}. Enter mostra o próximo.`;jump(f[i].id)});
 const main={2:'r2',3:'quem',9:'r9',10:'r10',11:'vejo',13:'r13',14:'r14',15:'r15',17:'r17',18:'r18',34:'s34',35:'s35',24:'reboque',25:'vela',26:'arrasto',27:'nuc',28:'cbd',29:'prat',30:'r30'};
 const find=k=>main[k]||(all.find(x=>x.r==String(k))||all.find(x=>new RegExp('^'+k+'\\b').test(x.r))||{}).id;
-$('idx').insertAdjacentHTML('beforeend',Array.from({length:38},(_,i)=>`<button data-r="${find(i+1)}" aria-label="Regra ${i+1}">${i+1}</button>`).join(''));
+$('idx').insertAdjacentHTML('beforeend',Array.from({length:38},(_,i)=>`<button data-r="${find(i+1)}" aria-label="Regra ${i+1}">${i+1}</button>`).join('')+['I','II','III','IV'].map((a,i)=>`<button class="an" data-r="anx${i+1}">Anexo ${a}</button>`).join(''));
 $('idx').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)jump(b.dataset.r)});
 render();
 }
