@@ -30,7 +30,7 @@ header p{margin:0 0 14px;max-width:66ch;color:#d9e4dd}
 <header>
 <a href="index.html" style="display:inline-block;padding:6px 0 12px;color:#f0dfa8;font:600 15px var(--ui)">← Estante PSCPP</a>
 <h1>RIPEAM: se isso, então aquilo</h1>
-<p>Do mais básico ao mais complexo. Toque em um cartão para abrir o próximo passo. Os botões “→” levam às regras ligadas.</p>
+<p>Do mais básico ao mais complexo. Toque em um cartão para abrir o próximo passo. Se já sabe que embarcação você é, comece pela primeira caixa. Os botões “→” levam às regras ligadas.</p>
 <div class="bar">
 <button id="mMap" aria-pressed="true">Mapa</button><button id="mStep" aria-pressed="false">Passo a passo</button>
 <input id="q" type="search" placeholder="Buscar: calado, 2 curtos, radar…" aria-label="Buscar no mapa">
@@ -47,7 +47,7 @@ header p{margin:0 0 14px;max-width:66ch;color:#d9e4dd}
 .c.has{cursor:pointer}.c.q{background:var(--deep);color:#fff;border-color:var(--deep)}
 .c.x{background:var(--warn);border-color:var(--warnink)}
 .dt{margin:8px 0 0;padding:8px 0 0;border-top:1px solid var(--line);list-style:none;font:14px/1.4 var(--ui)}.dt li{margin-bottom:5px}
-.c.hit{box-shadow:0 0 0 4px var(--gold)}
+#c-eu{border:3px solid var(--gold)}.c.hit{box-shadow:0 0 0 4px var(--gold)}
 .se{display:block;font:600 14px/1.35 var(--ui);color:var(--teal);margin-bottom:4px}.q .se{color:#f0dfa8}.x .se{color:var(--warnink)}
 .tx{display:block}.r{display:inline-block;font:700 13px var(--ui);border:1px solid currentColor;border-radius:20px;padding:1px 9px;margin-top:7px;opacity:.9}
 .g{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;font:13px/1.3 var(--ui)}
@@ -75,7 +75,291 @@ footer{border-top:1px solid var(--line);padding:18px 20px 40px;font:14px/1.5 var
 // n(condição "se", texto "então", regra, opções, filhos) — opções: id, k (q pergunta, x pegadinha), L luzes, M marcas, S som, sc cena, v ligações
 const n=(se,tx,r='',o={},c=[])=>({se,tx,r,...o,c});
 const Q=(se,tx,r,o,c)=>n(se,tx,r,{k:'q',...o},c), X=(se,tx,r,o={},c)=>n(se,tx,r,{k:'x',...o},c);
+// ===== "Sou uma embarcação… o que devo fazer?" =====
+const P3=[['Mantenho','rumo e velocidade (17(a)(i)).'],['Posso manobrar','assim que fica claro que a outra não age como deve (17(a)(ii)).'],['Devo manobrar','quando só a manobra dela já não evita o choque (17(b)).']];
+const priv=(se,tx,r,o={},c)=>n(se,tx,r,{v:['r17'],...o,d:[...(o.d||[]),...P3]},c);
+const obr=(se,tx,r,o={},c)=>n(se,tx,r,{v:['r16'],...o,d:[...(o.d||[]),['Como','cedo e com mudança grande, até a outra estar passada e safa (8 e 16).']]},c);
+// visibilidade restrita: e.soar = cartões do meu sinal; e.mec = tem propulsão mecânica; e.esp = cartões próprios
+const nev=e=>Q('Sim, visibilidade restrita','Enquanto não nos vemos, não há obrigada nem privilegiada. O que está acontecendo?','19',{},[
+ n('Antes de tudo, sempre','Velocidade segura para essa visibilidade e vigilância por vista, audição e todos os meios.'+(e.mec?' Máquinas prontas para manobra imediata.':''),'5 · 6 · 19(b)'),
+ ...e.soar,
+ Q('Detectei a outra só pelo radar','Há risco ou aproximação excessiva?','19(d)',{},[
+  n('Não há','Continuo acompanhando por plotagem ou observação sistemática. Na dúvida, considero que há risco.','7(a)(b)'),
+  n('Sim, e ela está a vante do través','Ajo com ampla antecedência e evito guinar para bombordo. Exceção: se eu estiver ultrapassando esse alvo.','19(d)(i)',{sc:'radar'}),
+  n('Sim, e ela está no través ou a ré dele','Ajo com ampla antecedência e evito guinar na direção dela.','19(d)(ii)')]),
+ n('Ouvi sinal de nevoeiro a vante do través, ou não evito aproximação excessiva com alguém a vante','Reduzo ao mínimo para manter o rumo. Se preciso, corto todo o seguimento. Sigo com extrema cautela.','19(e)',{d:[['Exceção','já determinei que não há risco de abalroamento.']]}),
+ ...(e.esp||[]),
+ n('Passei a ver a outra','Entre nós duas acabou a Regra 19: uso o caminho da visibilidade normal.','11',{d:[['O apito de nevoeiro','continua enquanto eu estiver na área ou perto dela (35).']]})]);
+const apito=(S,tx,r,d)=>n('Meu sinal sonoro',tx,r,{S,d});
+const apMec=()=>[n('Meu sinal, com seguimento','Um longo, a cada 2 min no máximo.','35(a)',{S:'-'}),n('Meu sinal, parada e sem seguimento','Dois longos, com cerca de 2 s entre eles, a cada 2 min no máximo.','35(b)',{S:'--'})];
+const ap12=r=>[apito('-..','Um longo e dois curtos, a cada 2 min no máximo. É o mesmo com ou sem seguimento.',r||'35(c)')];
+// peças da visibilidade normal
+const alc=(x='',o={})=>obr('Estou alcançando outra',`Sou a obrigada${x}. Fico fora do caminho dela.`,'13',{v:['r13','r9e'],...o});
+const alcda=(x='')=>priv('Estou sendo alcançada','Sou a privilegiada.'+x,'13 · 17',{d:[['Em canal estreito','se ela só passa se eu abrir espaço, respondo ao apito dela: concordo ou soo dúvida (9(e)).']]});
+const mecmec=()=>Q('Encontro outra de propulsão mecânica','Onde ela está?','14 · 15',{},[
+ n('Pela proa ou quase, ou estou em dúvida','Nenhuma é privilegiada. As duas guinam para boreste e passam bombordo com bombordo.','14',{S:'.',sc:'proa'}),
+ obr('Cruzando, por meu boreste','Sou a obrigada. Evito cruzar-lhe a proa.','15',{sc:'cruz'}),
+ priv('Cruzando, por meu bombordo','Sou a privilegiada.','15 · 17',{d:[['Se eu precisar manobrar','evito guinar para bombordo, se as circunstâncias permitirem (17(c)).']]})]);
+const calado=(x='')=>n('Encontro uma restrita pelo calado que exibe os sinais','Evito dificultar sua passagem segura, se as circunstâncias permitirem.'+x,'18(d)(i)',{v:['r8f','cbd']});
+const meuApito=()=>n('Vou manobrar por causa dela','Indico a manobra no apito.','34(a)',{v:['s34'],d:[['Boreste','um curto.'],['Bombordo','dois curtos.'],['Máquinas a ré','três curtos.'],['Não entendo a outra','cinco ou mais curtos rápidos (34(d)).']]});
+const NV=['Não, visibilidade normal','Vejo a outra e há risco de abalroamento. Qual é a situação?'];
+const vis=c=>Q(NV[0],NV[1],'11',{},c);
+const vistaMec=(o={})=>vis([...(o.antes||[]),alc(),alcda(),
+ obr('Encontro sem governo, manobra restrita, pescando ou à vela','Cedo a qualquer uma das quatro, venha de que bordo vier.','18(a)'),
+ mecmec(),
+ calado(' Se o risco já existe, decidem as Regras 13, 14 e 15.'),
+ n('Encontro hidroavião na água ou WIG em voo rasante','Em geral, eles é que se mantêm afastados. Com risco, o hidroavião cumpre as mesmas regras que eu. WIG na superfície é propulsão mecânica.','18(e)(f)'),
+ n('Encontro fundeada ou encalhada','Ela não está em movimento. Passo afastada, com antecedência.','3(i) · 8 · 2'),
+ meuApito()]);
+// canal e TSS valem em qualquer visibilidade
+const lugar=(canal,tss,o={})=>Q('Nos dois casos: o lugar tem regra própria','Estou em canal estreito ou em esquema de separação (TSS)?','9 · 10',{},[
+ Q('Canal estreito ou via de acesso','O que preciso fazer?','9',{},[
+  n('Sigo ao longo do canal','Junto ao limite externo a meu boreste, tanto quanto seguro e praticável.','9(a)'),
+  ...canal,
+  n('Quero cruzar o canal','Não cruzo se isso dificultar quem só navega com segurança dentro dele.','9(d)'),
+  n('Quero ultrapassar e a outra precisa abrir espaço','Peço por apito e espero a concordância dela.','9(e) · 34(c)',{v:['r9e'],d:[['Por boreste dela','dois longos e um curto.'],['Por bombordo dela','dois longos e dois curtos.'],['Ela concorda','longo, curto, longo, curto.'],['Continuo','obrigada pela Regra 13.']]}),
+  n('Há curva ou trecho com obstrução que esconde outras','Cautela e um longo. Quem ouvir do outro lado responde com um longo. Sem obstrução, o sinal não é exigido.','9(f) · 34(e)',{S:'-'}),
+  n('Penso em fundear','Evito, se as circunstâncias permitirem.','9(g)')]),
+ Q('Esquema de separação de tráfego','O que preciso fazer?','10',{v:['r10']},[
+  ...tss,
+  n('Sigo a via','Na direção geral do fluxo, afastada da linha ou zona de separação. Entro e saio pelas extremidades ou, pelo lado, com o menor ângulo praticável.','10(b)'),
+  n('Preciso cruzar','Evito. Se obrigada, com a proa tão perpendicular ao fluxo quanto praticável.','10(c)'),
+  n('Penso em fundear','Evito no esquema e perto das extremidades.','10(g)')]),
+ ...(o.rio||[n('Estou em águas interiores brasileiras','Somo as regras especiais da NORMAM-202: preferência de quem desce o rio, pontes, banzeiro.','NORMAM 11.1',{v:['normam']})])]);
+const cMec=()=>[n('Encontro barco de menos de 20 m, à vela ou pescando','No canal, elas não devem dificultar minha passagem: as de menos de 20 m e à vela, se só navego com segurança ali; a que pesca, em qualquer caso. Com risco, continuo obrigada às regras de governo.','9(b)(c) · 8(f)(iii)')];
+const tMec=()=>[n('Posso usar a zona costeira?','Não, se posso usar a via com segurança. Posso se vou a porto, estação de praticagem ou local dentro dela, ou para evitar perigo imediato.','10(d)')];
+const virouNuc=()=>n('O leme ou a máquina falha e não consigo manobrar','Passo a sem governo. Exibo os sinais, e a relação com as outras muda na hora.','3(f) · 27(a)',{v:['eu-nuc']});
+const fundeei=(tx,r,v)=>n('Fundeei',tx||'Passo a fundeada: bola ou luz branca a vante. No nevoeiro, sino.',r||'30 · 35(g)',{v:v||['eu-fund']});
+const muda=c=>Q('Minha condição mudou no meio da cena','O que aconteceu?','3',{},c);
+const mostro=(tx,r,o)=>n('O que mostro',tx,r,o);
+const pergunta='O que devo fazer? Estou em visibilidade restrita?';
+const quatro=e=>[...(e.mostro||[]),nev(e),e.vista,...(e.lugar?[e.lugar]:[]),...(e.muda?[muda(e.muda)]:[])];
+
+// manobra restrita: mesma conduta, muda o trabalho
+const vistaRam=(extra=[])=>vis([...extra,
+ alc(', mesmo com a manobra restrita: a Regra 13 vence a precedência'),alcda(),
+ priv('Encontro propulsão mecânica, à vela ou pescando','Sou a privilegiada: elas se mantêm fora do meu caminho. A que pesca, tanto quanto possível.','18(a)(b)(c)'),
+ n('Encontro sem governo ou outra de manobra restrita','A regra não fixa ordem entre nós. Vale a boa marinharia e as circunstâncias especiais.','18 · 2'),
+ n('Encontro restrita pelo calado','Estou dispensada do dever de não dificultar. Ela é propulsão mecânica e cede a mim.','18(d)(i) · 18(a)(ii)',{v:['r18d']}),
+ meuApito()]);
+const lugarRam=(tss)=>lugar([n('Trabalho dentro do canal','A Regra 9 não me isenta. Se a outra não sabe como passar, oriento pelos meus sinais.','9 · 27')],tss||[n('Estou isenta da Regra 10?','Só se meu trabalho for de segurança da navegação no esquema ou de cabo submarino, e na medida necessária. Este caso não entra por si só.','10(k)(l)')]);
+const fundRam=()=>fundeei('Trabalhando fundeada, mantenho os sinais de manobra restrita e somo os de fundeio. No nevoeiro, continuo com um longo e dois curtos, sem sino.','27(b)(iv) · 35(d)',['ram']);
+const acabou=()=>n('O trabalho acabou','Retiro os sinais. Volto a ser propulsão mecânica comum e perco a precedência.','3(g)',{v:['eu-mec']});
+const ramD=(x=[])=>({L:'RWR',M:'bdb',v:['ram'],d:[['Com seguimento','soma luz(es) de mastro, bordo e alcançado.'],['Sem seguimento','só vermelha, branca, vermelha.'],...x]});
+const ram=(se,tx,r,e={})=>Q(se,tx+' '+pergunta,r,{},quatro({mec:true,mostro:e.mostro||[mostro('Vermelha, branca, vermelha; de dia, bola, losango, bola.','27(b)',ramD())],soar:ap12(),
+ esp:[n('Conto com a precedência da Regra 18?','Não enquanto não nos vemos. Cumpro a Regra 19 dentro do que o trabalho permite.','11 · 19 · 2(b)',{k:'x'})],
+ vista:vistaRam(e.extra),lugar:lugarRam(e.tss),muda:[fundRam(),acabou(),virouNuc()]}));
+
+const EU=Q('Comece aqui: sou uma embarcação… o que devo fazer?','Que embarcação sou eu?','',{id:'eu'},[
+
+Q('Sou de propulsão mecânica comum',pergunta,'3(b)',{id:'eu-mec'},quatro({mec:true,
+ mostro:[mostro('Luzes de mastro, bordo e alcançado. De dia, nenhuma marca.','23(a)',{d:[['50 m ou mais','2 luzes de mastro, a de ré mais alta.'],['Menos de 50 m','a segunda é facultativa.']]})],
+ soar:apMec(),vista:vistaMec(),lugar:lugar(cMec(),tMec()),
+ muda:[virouNuc(),fundeei(),n('Parei as máquinas, mas consigo manobrar','Continuo em movimento e com os mesmos deveres. No nevoeiro, dois longos.','3(i) · 35(b)',{S:'--'})]})),
+
+Q('Sou à vela','De que tipo?','3(c)',{id:'eu-vela'},[
+ Q('Só à vela, sem usar o motor',pergunta,'3(c) · 25',{id:'eu-so-vela'},quatro({
+  mostro:[Q('O que mostro','Qual o meu comprimento?','25',{v:['vela']},[
+   n('20 m ou mais','Luzes de bordo e de alcançado. Se quiser, vermelha sobre verde no topo do mastro. De dia, sem marca.','25(a)(c)',{L:'RG'}),
+   n('Menos de 20 m','Posso juntar bordo e alcançado em uma só lanterna no topo do mastro. Com ela, não uso vermelha sobre verde.','25(b)(c)'),
+   n('Menos de 7 m','As mesmas luzes, se praticável. Se não, lanterna branca à mão, mostrada a tempo.','25(d)(i)')])],
+  soar:[apito('-..','Um longo e dois curtos, a cada 2 min no máximo. Continua igual se eu estiver parada.','35(c)',[['Nunca','um longo ou dois longos: são só de propulsão mecânica.'],['Menos de 12 m','posso trocar por outro som eficiente, no mesmo intervalo (35(j)).']])],
+  esp:[n('Conto com a preferência sobre o motor?','Não enquanto não nos vemos. A Regra 18 só vale à vista.','11 · 19',{k:'x'})],
+  vista:vis([
+   alc(', mesmo que a outra seja a motor'),alcda(),
+   priv('Encontro propulsão mecânica','Em regra, sou a privilegiada.','18(a)(iv)',{},[
+    n('Estamos em canal estreito ou TSS','Não dificulto a que só navega com segurança dentro do canal, nem a propulsão mecânica que segue a via.','9(b) · 10(j)',{k:'x',v:['r8f']}),
+    n('Ela está rebocando, sem sinais de manobra restrita','Continua sendo propulsão mecânica: cede a mim.','18(a)')]),
+   Q('Encontro outra à vela','De que bordo vem o vento em cada uma?','12',{sc:'vela'},[
+    obr('Bordos diferentes, e o meu vento entra por bombordo','Eu cedo.','12(a)(i)'),
+    priv('Bordos diferentes, e o meu vento entra por boreste','A outra cede.','12(a)(i)'),
+    obr('Mesmo bordo, e estou a barlavento','Eu cedo.','12(a)(ii)'),
+    priv('Mesmo bordo, e estou a sotavento','A outra cede.','12(a)(ii)'),
+    obr('Vento por bombordo, a outra a barlavento, e não sei o bordo dela','Eu cedo.','12(a)(iii)')]),
+   obr('Encontro sem governo, manobra restrita ou pescando','Eu cedo às três. O vento não entra na conta.','18(b)'),
+   calado(' Se o risco já existe, ela é propulsão mecânica e cede a mim.'),
+   n('Vou manobrar por causa dela','Os apitos de um, dois e três curtos são só de propulsão mecânica. Se tenho dúvida sobre a outra, soo cinco ou mais curtos rápidos.','34(a)(d)',{S:'.....'})]),
+  lugar:lugar([n('Encontro quem só navega com segurança dentro do canal','Não dificulto sua passagem: ajo cedo e deixo espaço.','9(b) · 8(f)(i)',{v:['r8f']})],
+   [n('Encontro propulsão mecânica que segue a via','Não dificulto sua passagem segura.','10(j)',{v:['r8f']}),n('Posso usar a zona costeira?','Posso.','10(d)(i)')]),
+  muda:[n('Liguei o motor, mesmo com as velas em cima','Viro propulsão mecânica: cone com o vértice para baixo, e a preferência da vela acaba.','3(c) · 25(e)',{M:'v',v:['eu-motor']}),
+   n('O vento acabou','A regra não traz caso próprio. Continuo à vela, com o mesmo apito no nevoeiro.','3(c)(f) · 35(c)',{d:[['Leitura','só passo a sem governo se for circunstância excepcional que me impeça de manobrar. Aí exibo os sinais da 27(a).']]}),
+   fundeei()]})),
+ Q('À vela e com o motor ao mesmo tempo','Sou propulsão mecânica. '+pergunta,'3(c) · 25(e)',{id:'eu-motor'},quatro({mec:true,
+  mostro:[mostro('De dia, cone com o vértice para baixo, a vante. De noite, luzes de propulsão mecânica, nunca vermelha sobre verde.','25(e) · 23',{M:'v'})],
+  soar:apMec(),vista:vistaMec({antes:[n('Encontro outra só à vela','Não conta o vento: sou propulsão mecânica, e cedo a ela.','18(a)(iv)',{k:'x'})]}),
+  lugar:lugar([n('Tenho menos de 20 m','Não dificulto quem só navega com segurança dentro do canal.','9(b)',{v:['r8f']}),...cMec()],[n('Tenho menos de 20 m','Não dificulto a propulsão mecânica que segue a via. Posso usar a zona costeira.','10(d)(i) · 10(j)'),...tMec()]),
+  muda:[n('Desliguei o motor','Volto a ser à vela e retiro o cone.','3(c)',{v:['eu-so-vela']}),virouNuc(),fundeei()]})),
+ Q('A remo',pergunta,'25(d)(ii)',{id:'eu-remo'},[
+  mostro('Posso usar as luzes de vela. Se não, lanterna branca à mão, mostrada a tempo de evitar o abalroamento.','25(d)(ii)'),
+  nev({soar:[apito('','Com menos de 12 m, algum som eficiente, a cada 2 min no máximo.','35(j)')]}),
+  vis([alc(),alcda(),n('Encontro qualquer outra','A Regra 18 não lista a embarcação a remo. Ajo cedo, pela boa marinharia e pelas circunstâncias especiais.','2 · 8',{d:[['Com menos de 20 m','não dificulto quem só navega com segurança no canal nem quem segue a via no TSS (9(b) e 10(j)).']]})])])]),
+
+Q('Sou de pesca','Estou engajada na pesca? Com que aparelho?','3(d)',{id:'eu-pesca'},(()=>{
+ const pesca=m=>quatro({mec:true,mostro:m,
+  soar:ap12(),
+  esp:[n('Conto com a preferência da pesca?','Não enquanto não nos vemos. A Regra 18 só vale à vista.','11 · 19',{k:'x'})],
+  vista:vis([
+   alc(', mesmo pescando'),alcda(),
+   priv('Encontro propulsão mecânica ou à vela','Sou a privilegiada, desde que exiba os sinais de pesca.','18(a)(iii) · 18(b)(iii)'),
+   obr('Encontro sem governo ou manobra restrita','Cedo, tanto quanto possível. Essa ressalva só existe para a pesca.','18(c)'),
+   n('Encontro outra pescando','A regra não define obrigada. Vale a boa marinharia. Se pescamos muito próximas, somo os sinais do Anexo II.','2 · 26(d)'),
+   calado(' Se o risco já se formou, ela é propulsão mecânica e cede a mim. Os dois deveres convivem.'),
+   meuApito()]),
+  lugar:lugar([n('Pesco dentro do canal','Posso, mas não dificulto a passagem de nenhuma outra que navegue ali.','9(c)',{v:['r8f']})],
+   [n('Pesco no esquema','Posso, mas não dificulto nenhuma embarcação que siga a via. Posso entrar na zona de separação para pescar nela.','10(e)(ii) · 10(i)',{v:['r8f']}),n('Posso usar a zona costeira?','Posso.','10(d)(i)')]),
+  muda:[fundeei('Ainda pescando, mostro só os sinais da Regra 26, sem luzes nem bola de fundeio. No nevoeiro, um longo e dois curtos, sem sino.','26(a) · 35(d)',['pesca']),
+   n('Recolhi o aparelho','Deixo de ser engajada na pesca. Retiro os sinais e sigo como propulsão mecânica ou à vela.','26(e)',{v:['eu-mec']}),
+   n('As linhas me prendem e não consigo sair da frente','Continuo pescando, com os sinais de pesca. Não é circunstância excepcional, então não sou sem governo.','3(d)(f)',{k:'x'}),virouNuc()]});
+ return [
+ Q('Pesco de arrasto',pergunta,'26(b)',{id:'eu-arrasto'},pesca([mostro('Verde sobre branca; de dia, dois cones unidos pelos vértices.','26(b)',{L:'GW',M:'h',v:['arrasto'],d:[['50 m ou mais','soma luz de mastro a ré, mais alta que a verde.'],['Com seguimento','soma bordo e alcançado.']]})])),
+ Q('Pesco com rede, linha ou outro aparelho que restringe a manobra',pergunta,'26(c)',{id:'eu-naoarrasto'},pesca([mostro('Vermelha sobre branca; de dia, dois cones unidos pelos vértices.','26(c)',{L:'RW',M:'h',v:['pesca'],d:[['Com seguimento','soma bordo e alcançado.'],['Aparelho a mais de 150 m','branca de 360° ou cone com o vértice para cima, na direção dele.']]})])),
+ n('Pesco de corrico, ou o aparelho não restringe a manobra','Não sou engajada na pesca. Sigo como propulsão mecânica ou à vela, sem sinais de pesca e sem preferência.','3(d)',{k:'x',v:['eu-mec','eu-so-vela']}),
+ n('Sou barco de pesca, mas não estou pescando','Exibo os sinais comuns ao meu comprimento e sigo as regras comuns.','26(e)',{k:'x',v:['eu-mec']})]})()),
+
+Q('Sou sem governo (NUC)',pergunta,'3(f)',{id:'eu-nuc'},quatro({
+ mostro:[mostro('Duas vermelhas; de dia, duas bolas.','27(a)',{L:'RR',M:'bb',v:['nuc'],d:[['Com seguimento','soma bordo e alcançado, sem luz de mastro.'],['Sem seguimento','só as duas vermelhas.'],['Menos de 12 m','não sou obrigada a exibir (27(g)).']]}),
+  n('Estou mesmo sem governo?','Só se uma circunstância excepcional me impede de manobrar como as regras exigem. Leme travado e máquina parada por avaria são exemplos usuais.','3(f)',{k:'x',d:[['Não é','limitação do trabalho (RAM), do calado ou do aparelho de pesca.']]})],
+ soar:[apito('-..','Um longo e dois curtos, a cada 2 min no máximo.','35(c)',[['Armadilha','mesmo parada, não soo dois longos: esse é o da propulsão mecânica comum parada.']])],
+ esp:[n('Conto com a precedência da Regra 18?','Não enquanto não nos vemos. A Regra 19 vale também para mim, dentro do que consigo fazer. Por isso o apito e os sinais importam tanto.','11 · 19 · 2(b)',{k:'x'})],
+ vista:vis([
+  n('Antes de tudo','Exibo os sinais: é por eles que as outras sabem que devem ceder.','27(a)'),
+  priv('Encontro propulsão mecânica, à vela ou pescando','Sou a privilegiada: elas se mantêm fora do meu caminho. A que pesca, tanto quanto possível.','18(a)(b)(c)',{d:[['Na prática','não faço mudança inesperada. Se consigo reduzir ou parar, uso isso quando necessário.']]}),
+  n('Encontro manobra restrita ou outra sem governo','A regra não fixa ordem entre nós. Vale a boa marinharia e as circunstâncias especiais.','18 · 2'),
+  n('Encontro restrita pelo calado','Estou dispensada do dever de não dificultar. Ela é propulsão mecânica e cede a mim.','18(d)(i) · 18(a)(i)',{v:['r18d']}),
+  n('Ainda com seguimento, alcanço outra','Pela letra, quem ultrapassa é a obrigada, e a Regra 13 vence a 18. Como não consigo manobrar, aviso cedo e faço o que puder.','13 · 2(b)',{k:'x',v:['r13']}),
+  alcda(),
+  n('Não entendo a outra, ou ela não age','Cinco ou mais curtos rápidos.','34(d)',{S:'.....'})]),
+ lugar:lugar([n('Estou à deriva no canal','Evitar fundear só vale se as circunstâncias permitirem. Sem governo, fundear pode ser a saída mais segura.','9(g) · 2')],[n('Estou isenta da Regra 10?','Não há isenção escrita para mim. As da 10(k) e (l) são só da manobra restrita. Entrar na separação para evitar perigo imediato é permitido.','10(e)(i)',{k:'x'})]),
+ muda:[fundeei('Passo ao sinal comum: bola ou luz branca a vante e, no nevoeiro, sino. Não conservo o longo e dois curtos.','30 · 35(g)'),
+  n('Recuperei o governo','Retiro os sinais na hora e volto às regras comuns.','3(f)',{v:['eu-mec']}),
+  n('Encalhei','Mostro luzes de fundeio mais duas vermelhas, ou três bolas.','30(d)',{v:['eu-enc']}),
+  n('Estou em perigo e preciso de ajuda','Duas bolas ou duas vermelhas não pedem socorro. Uso os sinais do Anexo IV.','27(h) · 37',{k:'x'})]})),
+
+Q('Tenho capacidade de manobra restrita (RAM)','Qual é o meu trabalho?','3(g)',{id:'eu-ram'},[
+ ram('Lanço, conservo ou recolho cabo, tubulação ou sinalização náutica','A natureza do trabalho me limita.','3(g)(i)',{tss:[n('Trabalho com cabo submarino no esquema','Isenta da Regra 10 na medida necessária.','10(l)'),n('Trabalho com sinalização náutica no esquema','Isenta na medida necessária, por ser segurança da navegação.','10(k)'),n('Trabalho com tubulação no esquema','A 10(l) cita só cabo submarino. Não presumo isenção.','10(l)',{k:'x'})]}),
+ ram('Drago, faço levantamento ou operação submarina','Se há obstrução, aponto os dois bordos.','3(g)(ii)',{mostro:[mostro('Vermelha, branca, vermelha; de dia, bola, losango, bola.','27(b)(d)',{...ramD(),v:['draga']}),n('Há obstrução em um bordo','Mostro por onde não passar e por onde passar.','27(d)',{sc:'draga',d:[['Obstruído','2 vermelhas ou 2 bolas.'],['Livre','2 verdes ou 2 losangos.'],['Fundeada','estes sinais substituem os da Regra 30.']]})],
+  tss:[n('Estou isenta da Regra 10?','Só se a operação for para manter a segurança da navegação no esquema, e na medida necessária.','10(k)')]}),
+ ram('Opero com mergulho, em embarcação pequena demais para todos os sinais','Mostro o mínimo.','27(e)',{mostro:[mostro('Vermelha, branca, vermelha; de dia, réplica rígida da bandeira “A”, com pelo menos 1 m de altura.','27(e)',{L:'RWR',v:['mergulho'],d:[['Menos de 12 m','a dispensa da 27(g) não vale para mergulho.']]})]}),
+ ram('Abasteço ou transfiro carga ou pessoas em movimento, ou opero aeronaves','Preciso manter rumo e velocidade por causa do trabalho.','3(g)(iii)(iv)'),
+ ram('Varro minas','Ninguém deve chegar a menos de 1000 m de mim.','3(g)(v)',{mostro:[mostro('Três verdes; de dia, três bolas. Uma no topo do mastro de vante e uma em cada extremidade da verga.','27(f)',{sc:'minad',v:['minas'],d:[['Soma','luzes da Regra 23 ou, fundeada, os sinais da Regra 30.'],['Não uso','vermelha, branca, vermelha: a 27(b) me exclui.']]})]}),
+ ram('Reboco com severa restrição para desviar do rumo','Não basta rebocar: a restrição tem de ser severa.','3(g)(vi) · 27(c)',{mostro:[mostro('Sinais de reboque mais os de manobra restrita.','24(a) · 27(c)',{L:'RWR',M:'bdb',v:['ramreb','rebmaq'],d:[['Reboque acima de 200 m','soma 1 losango e 3 luzes de mastro na vertical.']]})]}),
+ ram('Em águas interiores: comprimento ou boca me restringem, ou levo carga explosiva ou inflamável','Só na navegação interior isto me faz manobra restrita.','NORMAM 11.3(c)')]),
+
+Q('Sou restrita pelo calado',pergunta,'3(h)',{id:'eu-cbd'},quatro({mec:true,
+ mostro:[mostro('Três vermelhas, somadas às luzes de propulsão mecânica; de dia, um cilindro.','28',{L:'RRR',M:'c',v:['cbd'],d:[['Facultativo','a Regra 28 diz “poderá”.'],['Mas','só quem exibe os sinais tem a proteção da 18(d).']]}),
+  n('Sou mesmo restrita pelo calado?','Só se sou de propulsão mecânica e o calado, diante da profundidade e da largura de água navegável, limita muito meu desvio de rumo.','3(h)',{k:'x',d:[['Não basta','calado grande ou pouca água sob a quilha, se ainda há largura para desviar.']]})],
+ soar:ap12(),
+ esp:[n('No nevoeiro, as outras me devem passagem?','Não pela Regra 18: ela só vale à vista. Cumpro a Regra 19 inteira, como as demais.','11 · 19',{k:'x',d:[['Continuam valendo','os deveres de não dificultar no canal e no TSS, que são da Seção I (4, 9 e 10).'],['Se não posso guinar','reduzo, paro ou inverto as máquinas (8(e)).']]})],
+ vista:vis([
+  n('Antes de tudo','Navego com cautela especial, pela minha condição. Ser restrita pelo calado não me torna privilegiada.','18(d)(ii) · 8(f)(iii)'),
+  alc(', mesmo com o cilindro içado'),alcda(),
+  Q('Encontro propulsão mecânica comum','Ela deve evitar dificultar minha passagem. Mas há risco: onde ela está?','18(d)(i) · 8(f)',{},[
+   n('Pela proa','As duas guinam para boreste. Não mantenho o rumo por ser restrita pelo calado.','14 · 8(f)(iii)',{S:'.'}),
+   obr('Cruzando, por meu boreste','Sou a obrigada.','15 · 8(f)(iii)',{d:[['Se não posso guinar','reduzo ou paro (8(e)).']]}),
+   priv('Cruzando, por meu bombordo','Sou a privilegiada.','15 · 17')]),
+  obr('Encontro à vela ou pescando','Ela deve evitar dificultar minha passagem. Se o risco já existe, eu sou propulsão mecânica e cedo a ela.','18(d)(i) · 18(a)',{d:[['Se não posso guinar','reduzo ou paro (8(e)).']]}),
+  obr('Encontro sem governo ou manobra restrita','Eu cedo. Elas estão dispensadas de não dificultar minha passagem.','18(a) · 18(d)(i)'),
+  n('Encontro outra restrita pelo calado','Cada uma evita dificultar a outra. Com risco, somos duas de propulsão mecânica: Regras 13, 14 e 15.','18(d) · 8(f)'),
+  meuApito()]),
+ lugar:lugar([n('Encontro barco de menos de 20 m, à vela, pescando ou cruzando','Não devem dificultar minha passagem, se só navego com segurança no canal. A que pesca, em qualquer caso. Na dúvida sobre quem cruza, soo cinco ou mais curtos.','9(b)(c)(d)',{S:'.....',v:['r8f']}),
+   n('Prova de 2012, questão 16: curva no canal, sem obstrução no enunciado','Manter rumo e velocidade. O apito longo só é exigido se algo puder esconder outra embarcação.','9(f) · 34(e)')],
+  [n('Estou isenta da Regra 10?','Não. A isenção é só da manobra restrita em certos trabalhos.','10(k)(l)',{k:'x'}),n('Encontro barco de menos de 20 m, à vela ou pescando','Sigo a via, e elas não devem dificultar minha passagem.','10(i)(j)'),...tMec()]),
+ muda:[fundeei('Retiro o cilindro e mostro os sinais comuns de fundeio. No nevoeiro, sino: a 35(d) não me inclui.','30 · 35(g)'),
+  n('Cheguei a águas profundas ou largas','Deixo de ser restrita pelo calado. Retiro os sinais e sigo como propulsão mecânica comum.','3(h)',{v:['eu-mec']}),
+  virouNuc(),n('Encalhei','Mostro luzes de fundeio mais duas vermelhas, ou três bolas.','30(d)',{v:['eu-enc']})]})),
+
+Q('Estou rebocando ou empurrando','De que forma?','24',{id:'eu-reb'},(()=>{
+ const sem=()=>n('Rebocar me dá preferência?','Não. Sem sinais de manobra restrita, sou propulsão mecânica comum e cedo à vela e à pesca.','18(a)',{k:'x',v:['eu-ram']});
+ const reb=m=>quatro({mec:true,mostro:m,soar:ap12(),vista:vistaMec({antes:[sem()]}),lugar:lugar(cMec(),tMec()),
+  muda:[n('O reboque passou a limitar muito meu desvio de rumo','Passo a manobra restrita e somo os sinais dela.','3(g)(vi) · 27(c)',{v:['eu-ram']}),virouNuc(),fundeei()]});
+ return [
+ Q('Reboco pela popa',pergunta,'24(a)',{},reb([Q('O que mostro','O reboque passa de 200 m?','24(a)',{v:['rebmaq']},[
+  n('Não: até 200 m','2 luzes de mastro na vertical, bordo, alcançado e amarela de reboque acima dela. De dia, sem marca.','24(a)',{L:'WW'}),
+  n('Sim: mais de 200 m','3 luzes de mastro na vertical, bordo, alcançado e amarela de reboque acima dela. De dia, 1 losango.','24(a)(i)(v)',{L:'WWW',M:'d'})])])),
+ Q('Empurro à vante ou reboco a contrabordo',pergunta,'24(c)',{},reb([mostro('2 luzes de mastro na vertical, bordo e alcançado. Sem luz amarela.','24(c)',{L:'WW',v:['reb']})])),
+ Q('Empurro em unidade composta rígida','Conto como uma só embarcação de propulsão mecânica. '+pergunta,'24(b)',{},quatro({mec:true,mostro:[mostro('Luzes da Regra 23, como se fôssemos um navio só.','24(b) · 23')],
+  soar:apMec(),vista:vistaMec(),lugar:lugar(cMec(),tMec())})),
+ n('Reboco com severa restrição para desviar do rumo','Sou manobra restrita: sigo aquele caminho.','27(c)',{v:['eu-ram']}),
+ n('Não sou rebocador e ajudo outra em perigo','Se as luzes de reboque forem impraticáveis, estou dispensada delas. Indico a ligação entre nós, iluminando o cabo.','24(i) · 36')]})()),
+
+Q('Estou sendo rebocada ou empurrada',pergunta,'24(e)–(h)',{id:'eu-rebda'},[
+ Q('O que mostro','Como estou sendo levada?','24',{v:['rebocado']},[
+  n('Pela popa, rebocado comum','Bordo e alcançado. De dia, 1 losango se o reboque passa de 200 m.','24(e)',{v:['rebcomum']}),
+  n('Parcialmente submerso e difícil de avistar','Brancas de 360° de noite; de dia, 1 losango a ré, e mais 1 a vante se o reboque passa de 200 m.','24(g)',{v:['submerso']}),
+  n('Empurrada à vante','Luzes de bordo na extremidade de vante.','24(f)(i)'),
+  n('A contrabordo','Bordo na extremidade de vante e alcançado.','24(f)(ii)')]),
+ Q('Sim, visibilidade restrita','Sou a última do reboque e tenho tripulação?','35(e)',{},[
+  n('Sim','Um longo e três curtos, a cada 2 min no máximo, logo após o sinal do rebocador, se praticável.','35(e)',{S:'-...'}),
+  n('Não','Não soo esse sinal. Quem sinaliza é o rebocador, com um longo e dois curtos.','35(c)(e)')]),
+ n('Não, visibilidade normal','Mantenho meus sinais visíveis e acompanho o rebocador. A manobra do conjunto cabe a ele.','24 · 5',{d:[['Leitura','as regras de governo não dão dever próprio de manobra ao rebocado.']]}),
+ n('O cabo partiu e fiquei à deriva','Avalio minha nova condição: sem governo, se não consigo manobrar; fundeada, se largo o ferro.','3(f) · 30',{v:['eu-nuc','eu-fund']})]),
+
+Q('Sou embarcação de praticagem','Estou em serviço de praticagem?','29',{id:'eu-prat'},[
+ Q('Sim, em serviço',pergunta,'29(a)',{},quatro({mec:true,
+  mostro:[mostro('Branca sobre vermelha no topo do mastro, com bordo e alcançado em movimento. De dia, a regra não prevê marca.','29(a)',{L:'WR',v:['prat'],d:[['Fundeada','soma os sinais da Regra 30.']]})],
+  soar:[...apMec(),n('Meu sinal de identidade, se eu quiser','Quatro curtos, somados ao sinal normal.','35(k)',{S:'....'})],
+  vista:vistaMec({antes:[n('O serviço me dá preferência?','Não. A Regra 18 não lista a praticagem: sou propulsão mecânica comum.','18 · 29',{k:'x'})]}),
+  lugar:lugar([n('Tenho menos de 20 m','Não dificulto quem só navega com segurança dentro do canal.','9(b)',{v:['r8f']}),...cMec()],[n('Tenho menos de 20 m','Não dificulto a propulsão mecânica que segue a via.','10(j)',{v:['r8f']}),n('Posso usar a zona costeira?','Posso, a caminho da estação de praticagem ou de local dentro dela, ou se tenho menos de 20 m.','10(d)')]),
+  muda:[fundeei('Em serviço, mantenho branca sobre vermelha e somo os sinais de fundeio. No nevoeiro, sino e, se quiser, quatro curtos.','29(a)(iii) · 35(g)(k)'),virouNuc()]})),
+ n('Não, fora de serviço','Sinais e deveres comuns ao meu comprimento. Sem branca sobre vermelha e sem os quatro curtos.','29(b)',{v:['eu-mec']})]),
+
+Q('Sou de propulsão mecânica com menos de 20 m',pergunta,'23 · 9(b) · 10(j)',{id:'eu-peq'},quatro({mec:true,
+ mostro:[Q('O que mostro','Qual o meu comprimento?','23',{},[
+  n('De 12 a menos de 20 m','1 luz de mastro, bordo e alcançado. Posso juntar as de bordo em uma só lanterna.','21(b) · 23(a)'),
+  n('Menos de 12 m','Posso usar 1 branca de 360° e luzes de bordo.','23(d)(i)'),
+  n('Menos de 7 m e até 7 nós','Posso usar só 1 branca de 360°. Bordo, se praticável.','23(d)(ii)')])],
+ soar:[...apMec(),n('Tenho menos de 12 m','Posso trocar por outro som eficiente, a cada 2 min no máximo.','35(j)')],
+ vista:vistaMec({antes:[n('Ser pequena muda quem cede?','Não, em mar aberto. Entre duas de propulsão mecânica valem as Regras 13, 14 e 15, qualquer que seja o tamanho.','13 a 15',{k:'x'})]}),
+ lugar:lugar([n('Encontro quem só navega com segurança dentro do canal','Não dificulto sua passagem: ajo cedo e deixo espaço.','9(b) · 8(f)(i)',{v:['r8f']})],[n('Encontro propulsão mecânica que segue a via','Não dificulto sua passagem segura.','10(j)',{v:['r8f']}),n('Posso usar a zona costeira?','Posso.','10(d)(i)')]),
+ muda:[virouNuc(),fundeei()]})),
+
+Q('Estou fundeada',pergunta,'30',{id:'eu-fund'},[
+ Q('O que mostro','Qual o meu comprimento?','30',{v:['fund']},[
+  n('50 m ou mais','Branca de 360° a vante e outra a ré, mais baixa. De dia, 1 bola a vante.','30(a)',{M:'b',d:[['100 m ou mais','devo também iluminar os conveses (30(c)).']]}),
+  n('Menos de 50 m','Posso usar só 1 branca de 360°. De dia, 1 bola.','30(b)',{M:'b',L:'W'}),
+  n('Menos de 7 m','Dispensada, se longe de canal, via de acesso, ancoradouro e de onde outras normalmente navegam.','30(e)')]),
+ Q('Sim, visibilidade restrita','O que soo? Depende de quem sou.','35(g)',{},[
+  n('Tenho menos de 12 m','Posso usar outro som eficiente, a cada 2 min no máximo.','35(j)'),
+  n('De 12 a menos de 20 m','Sino ou outro som eficiente, este a cada 2 min no máximo.','35(i)'),
+  n('De 20 a menos de 100 m','Sino rápido por 5 s, a cada 1 min no máximo.','35(g)'),
+  n('100 m ou mais','Sino rápido por 5 s a vante e, logo depois, gongo por 5 s a ré, a cada 1 min no máximo.','35(g)'),
+  n('Ainda pesco, ou trabalho fundeada com manobra restrita','Não uso sino. Um longo e dois curtos.','35(d)',{S:'-..',k:'x'}),
+  n('Sou restrita pelo calado ou sem governo','Uso o sinal comum de fundeada, com sino.','35(g)',{k:'x'}),
+  n('Alguém se aproxima','Posso somar curto, longo, curto.','35(g)',{S:'.-.'})]),
+ Q('Não, visibilidade normal','Alguém vem na minha direção?','5',{},[
+  n('Não','Mantenho vigilância e os sinais de fundeio. A vigilância vale em todos os momentos.','5 · 30'),
+  n('Sim, e parece que não me viu','Chamo atenção com luz ou som que não se confunda com outro sinal, ou com o holofote na direção do perigo.','36'),
+  n('Sim, e não entendo o que ela pretende','Cinco ou mais curtos rápidos.','34(d)',{S:'.....'}),
+  n('Curto, longo, curto serve aqui?','Não. É sinal de visibilidade restrita.','35(g)',{k:'x'})]),
+ n('Nos dois casos: onde fundeei?','Evito canal estreito, TSS e as proximidades das extremidades dele.','9(g) · 10(g)'),
+ n('Arranquei o ferro ou suspendi','Estou em movimento de novo, mesmo sem seguimento. Troco os sinais e volto às regras da minha embarcação.','3(i)',{v:['eu-mec','eu-nuc']})]),
+
+Q('Estou encalhada',pergunta,'30(d)',{id:'eu-enc'},[
+ mostro('Luzes de fundeio mais duas vermelhas; de dia, três bolas.','30(d)',{L:'RR',M:'bbb',v:['enc'],d:[['Menos de 12 m','dispensada das duas vermelhas e das três bolas (30(f)).']]}),
+ Q('Sim, visibilidade restrita','O que soo?','35(h)',{},[
+  n('20 m ou mais','Três badaladas distintas, sino rápido por 5 s, três badaladas distintas. A cada 1 min no máximo.','35(h)',{d:[['100 m ou mais','soma o gongo a ré.'],['Se quiser','posso somar um sinal de apito apropriado. A regra não diz qual.']]}),
+  n('De 12 a menos de 20 m','Posso trocar o sino por outro som eficiente, a cada 2 min no máximo.','35(i)'),
+  n('Menos de 12 m','Algum som eficiente, a cada 2 min no máximo.','35(j)')]),
+ Q('Não, visibilidade normal','O que está acontecendo?','',{},[
+  n('Outra se aproxima','Mantenho os sinais e chamo atenção, se preciso. Na dúvida sobre ela, cinco ou mais curtos.','36 · 34(d)'),
+  n('Preciso de assistência','Três bolas só dizem que encalhei. Para pedir ajuda, sinais do Anexo IV.','37',{k:'x'}),
+  n('Mostro também os sinais de sem governo ou de fundeada de dia?','Não. De dia, só as três bolas. Encalhada não está em movimento.','3(i) · 30(d)',{k:'x'})]),
+ n('Desencalhei','Estou em movimento. Retiro os sinais e sigo pela minha nova condição.','3(i)',{v:['eu-mec','eu-nuc']})]),
+
+Q('Sou colchão de ar, hidroavião ou WIG','Qual deles?','18(e)(f) · 23',{id:'eu-wig'},[
+ Q('Colchão de ar','Sou propulsão mecânica. '+pergunta,'23(b)',{},quatro({mec:true,mostro:[mostro('Luzes de propulsão mecânica. Sem deslocamento, soma 1 amarela intermitente de 360°.','23(b)',{L:'Y'})],soar:apMec(),vista:vistaMec(),lugar:lugar(cMec(),tMec())})),
+ Q('Hidroavião na água',pergunta,'18(e)',{},[
+  mostro('Luzes e marcas iguais ou, se impraticável, o mais próximo possível em característica e posição.','31'),
+  nev({mec:true,soar:apMec()}),
+  vis([n('Ainda não há risco','Mantenho-me bem afastada de todas e não dificulto a navegação.','18(e)'),n('Há risco de abalroamento','Cumpro as regras da Parte B, como as demais.','18(e)',{v:['eu-mec']})])]),
+ Q('WIG','Estou voando ou na superfície?','18(f)',{},[
+  n('Decolando, pousando ou em voo perto da superfície','Mantenho-me bem afastada de todas e não dificulto a navegação. Soma 1 vermelha intermitente de alta intensidade.','18(f)(i) · 23(c)',{L:'R'}),
+  n('Operando na superfície','Sou propulsão mecânica: sigo aquele caminho, em qualquer visibilidade.','18(f)(ii)',{v:['eu-mec']})])])
+]);
+
 const T=Q('Começo','O que preciso decidir agora?','',{id:'raiz'},[
+
+EU,
 
 Q('1. Se ainda não sei qual norma vale','Onde estou navegando?','1',{id:'onde'},[
  n('Se estou em alto-mar ou em águas ligadas a ele, navegáveis por navios de mar','Aplico o RIPEAM.','1(a)'),
@@ -323,6 +607,10 @@ Q('8. Se preciso exibir minhas luzes','Quando, com que arco e a que alcance?','2
 
 const by={},all=[];let id=0;
 const reg=(x,p)=>{x.p=p;x.id??='n'+id++;by[x.id]=x;all.push(x);x.open=false;x.c.forEach(y=>reg(y,x))};reg(T,null);
+// ramo "sou uma embarcação": fica depois na busca e fora do atalho por Regra
+const doEu=x=>{for(;x;x=x.p)if(x===EU)return true;return false};
+all.sort((a,b)=>doEu(a)-doEu(b));
+Object.entries({nuc:'eu-nuc',ram:'eu-ram',cbd:'eu-cbd',vela:'eu-vela',motor:'eu-motor',arrasto:'eu-arrasto',pesca:'eu-naoarrasto',prat:'eu-prat',reboque:'eu-reb',rebocado:'eu-rebda',fund:'eu-fund',enc:'eu-enc',wig:'eu-wig'}).forEach(([a,b])=>{by[a].v=[...(by[a].v||[]),b]});
 T.open=by.onde.open=by.vejo.open=true;
 const $=i=>document.getElementById(i);
 const col={R:'#e5392d',G:'#1fb65c',W:'#fff',Y:'#ffc928'},nm={R:'vermelha',G:'verde',W:'branca',Y:'amarela'},mk={b:'bola',d:'losango',c:'cilindro',h:'dois cones unidos pelos vértices',v:'cone, vértice para baixo',u:'cone, vértice para cima'};
