@@ -32,7 +32,7 @@ header p{margin:0 0 14px;max-width:66ch;color:#d9e4dd}
 <h1>RIPEAM: se isso, então aquilo</h1>
 <p>Do mais básico ao mais complexo. Toque em um cartão para abrir o próximo passo. Se já sabe que embarcação você é, comece pela primeira caixa. Os botões “→” levam às regras ligadas.</p>
 <div class="bar">
-<button id="mMap" aria-pressed="true">Mapa</button><button id="mStep" aria-pressed="false">Passo a passo</button>
+<button id="mMap" aria-pressed="true">Mapa</button><button id="mStep" aria-pressed="false">Passo a passo</button><button id="mPri" aria-pressed="false">Quem cede a quem</button>
 <input id="q" type="search" placeholder="Buscar: calado, 2 curtos, radar…" aria-label="Buscar no mapa">
 <button id="all">Abrir tudo</button><button id="none">Recolher</button><button id="zo" aria-label="Diminuir">−</button><button id="zi" aria-label="Aumentar">+</button>
 </div>
@@ -47,7 +47,7 @@ header p{margin:0 0 14px;max-width:66ch;color:#d9e4dd}
 .c.has{cursor:pointer}.c.q{background:var(--deep);color:#fff;border-color:var(--deep)}
 .c.x{background:var(--warn);border-color:var(--warnink)}
 .dt{margin:8px 0 0;padding:8px 0 0;border-top:1px solid var(--line);list-style:none;font:14px/1.4 var(--ui)}.dt li{margin-bottom:5px}
-#c-eu{border:3px solid var(--gold)}.c.hit{box-shadow:0 0 0 4px var(--gold)}
+#c-eu,#c-prio{border:3px solid var(--gold)}.c.hit{box-shadow:0 0 0 4px var(--gold)}
 .se{display:block;font:600 14px/1.35 var(--ui);color:var(--teal);margin-bottom:4px}.q .se{color:#f0dfa8}.x .se{color:var(--warnink)}
 .tx{display:block}.r{display:inline-block;font:700 13px var(--ui);border:1px solid currentColor;border-radius:20px;padding:1px 9px;margin-top:7px;opacity:.9}
 .g{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;font:13px/1.3 var(--ui)}
@@ -65,10 +65,32 @@ header p{margin:0 0 14px;max-width:66ch;color:#d9e4dd}
 #opt button,#again{min-height:52px;text-align:left;border:2px solid var(--teal);background:var(--card);border-radius:10px;padding:10px 16px;font:600 16px/1.35 var(--ui)}
 #opt button:hover{background:var(--deep);color:#fff}#again{margin-top:18px;border-color:var(--gold)}
 #step h2{font-size:18px;margin:20px 0 0}
+#pri{max-width:1240px;margin:0 auto;padding:22px 20px 60px}#pri h2{margin:26px 0 10px;font-size:24px;line-height:1.2;scroll-margin-top:12px}#pri h2:first-child{margin-top:0}
+.pl{font:700 14px var(--ui);margin:12px 0 6px;color:var(--mut)}
+.ch{display:flex;flex-wrap:wrap;gap:8px}.ch button{min-height:44px;border:1px solid var(--teal);border-radius:22px;background:var(--card);padding:6px 14px;font:600 15px/1.2 var(--ui)}.ch button[aria-pressed=true]{background:#0D3D36;color:#fff;border-color:var(--gold)}
+#pR{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}.pc h3{margin:0 0 8px;font-size:18px}.pc p{margin:10px 0 0;font-size:16px}.pc p b{font-family:var(--ui);font-size:14px}.pc small{display:block;font:600 14px var(--ui);margin-top:6px;color:var(--mut)}.pc .inv{color:var(--warnink)}
+.pb{display:inline-block;font:700 15px var(--ui);border-radius:6px;padding:5px 10px}
+.pb,#pM button{background:light-dark(#e4e0d3,#2c4641);color:var(--ink)}
+.pb.cedo,#pM .cedo,.pb.afasto,#pM .afasto{background:#a33a20;color:#fff}.pb.mantenho,#pM .mantenho,.pb.longe,#pM .longe{background:#1A7A6E;color:#fff}.pb.nd,#pM .nd{background:#f0c96a;color:#2a1f00}.pb.abre,#pM .abre{background:#cfe8e2;color:#0D3D36}
+.tw{overflow-x:auto;margin-top:12px}#pM{border-collapse:separate;border-spacing:4px;font-family:var(--ui);font-size:14px;min-width:1120px;width:100%;table-layout:fixed}
+#pM th{text-align:left;vertical-align:bottom;padding:6px;line-height:1.25}#pM tbody th{position:sticky;left:0;background:var(--bg);vertical-align:middle;z-index:1}#pM td{padding:0;height:1px}
+#pM button{width:100%;height:100%;min-height:62px;border:0;border-radius:6px;padding:6px 8px;text-align:left;line-height:1.25}#pM button b,#pM small{display:block}#pM small{font-size:13px;margin-top:3px}#pM button[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:1px}
+.nt{max-width:75ch}
+@media(max-width:640px){#pM{min-width:980px}#pM th:first-child{width:96px}}
 footer{border-top:1px solid var(--line);padding:18px 20px 40px;font:14px/1.5 var(--ui);color:var(--mut)}footer p{max-width:80ch;margin:0 0 8px}
 </style>
 <main><div id="map"></div>
-<section id="step" hidden><ul id="path"></ul><div id="cur"></div><h2 id="ask"></h2><div id="opt"></div><button id="again">Recomeçar</button></section></main>
+<section id="step" hidden><ul id="path"></ul><div id="cur"></div><h2 id="ask"></h2><div id="opt"></div><button id="again">Recomeçar</button></section>
+<section id="pri" hidden>
+<h2>Quem cede a quem</h2>
+<h3 class="pl">Eu sou</h3><div class="ch" id="pEu"></div>
+<h3 class="pl">Encontro</h3><div class="ch" id="pEla"></div>
+<h2 id="pT" aria-live="polite"></h2><div id="pR"></div>
+<h2>Todas as combinações</h2><p>À vista uma da outra e sem ultrapassagem. Toque em uma célula para ver o par completo.</p>
+<div class="ch" id="pL"></div><div class="tw"><table id="pM"></table></div>
+<p class="nt"><b>Não dificultar</b> é agir cedo para deixar espaço. <b>Ceder</b> é sair do caminho quando há risco. Os dois deveres podem existir ao mesmo tempo, em sentidos opostos.</p>
+</section></main>
 <footer><p>Fontes: sua tradução do COLREG (ed. consolidada 2018), Regras 1 a 38, e NORMAM-202/DPC, Capítulo 11. Anexos I a IV: traduzidos do original em inglês (ed. consolidada 2018), pois não estão no PDF da tradução.</p><p>Diagramas esquemáticos, sem escala. Apitos: barra longa = 4 a 6 s; ponto = cerca de 1 s.</p></footer>
 <script>
 {
@@ -357,9 +379,19 @@ Q('Sou colchão de ar, hidroavião ou WIG','Qual deles?','18(e)(f) · 23',{id:'e
   n('Operando na superfície','Sou propulsão mecânica: sigo aquele caminho, em qualquer visibilidade.','18(f)(ii)',{v:['eu-mec']})])])
 ]);
 
+// ===== Prioridades =====
+const PRI=Q('Prioridades: quem cede a quem','Onde estou e em que situação?','18',{id:'prio',tab:'',d:[['Ordem de decisão','1. Não nos vemos? Regra 19. 2. Uma alcança a outra? Regra 13. 3. Canal ou TSS? Regras 9 e 10. 4. Tipos diferentes? Regra 18. 5. Mesmo tipo? Regras 12, 14 e 15.']]},[
+ n('Em mar aberto, à vista','A prioridade segue o tipo de embarcação.','18',{v:['r18'],d:[['1º, empatadas','sem governo e manobra restrita. A regra não fixa ordem entre elas.'],['2º','engajada na pesca.'],['3º','à vela.'],['4º','propulsão mecânica.'],['Em geral, afastam-se de todas','hidroavião na água e WIG em voo rasante.'],['Fora da escada','restrita pelo calado: as outras evitam dificultar sua passagem, menos sem governo e manobra restrita. Com risco, ela conta como propulsão mecânica.']]}),
+ n('Em canal estreito, à vista','O topo é de quem só navega com segurança dentro do canal.','9',{v:['r9'],d:[['Não dificultam essa embarcação','as de menos de 20 m, as à vela e quem quer cruzar.'],['Não dificulta nenhuma','a que está pescando.'],['Cuidado','não é preciso ser restrita pelo calado para ter essa proteção.'],['Se o risco já existe','a protegida continua obrigada às regras de governo (8(f)(iii)).']]}),
+ n('Em esquema de separação (TSS), à vista','O topo é de quem segue a via.','10',{v:['r10'],d:[['Não dificultam a propulsão mecânica que segue a via','as de menos de 20 m e as à vela.'],['Não dificulta nenhuma que siga a via','a que está pescando.'],['Cuidado','seguir a via não dá preferência sobre um navio comum que cruza: valem as Regras 14 e 15.']]}),
+ n('Em ultrapassagem, à vista','A prioridade é da alcançada, seja qual for o tipo das duas.','13',{v:['r13'],d:[['Vence','o canal, o TSS e a escada da Regra 18.'],['Exemplo','pescando que alcança um navio comum: cede a que pesca.']]}),
+ X('Em visibilidade restrita, sem se verem','Ninguém tem prioridade. As duas agem pela Regra 19.','19 · 11',{v:['nevoa']})]);
+
 const T=Q('Começo','O que preciso decidir agora?','',{id:'raiz'},[
 
 EU,
+
+PRI,
 
 Q('1. Se ainda não sei qual norma vale','Onde estou navegando?','1',{id:'onde'},[
  n('Se estou em alto-mar ou em águas ligadas a ele, navegáveis por navios de mar','Aplico o RIPEAM.','1(a)'),
@@ -708,11 +740,12 @@ Q('9. Se a pergunta é de Anexo: medidas, pesca em grupo, som e perigo','Qual An
 const by={},all=[];let id=0;
 const reg=(x,p)=>{x.p=p;x.id??='n'+id++;by[x.id]=x;all.push(x);x.open=false;x.c.forEach(y=>reg(y,x))};reg(T,null);
 // ramo "sou uma embarcação": fica depois na busca e fora do atalho por Regra
-const doEu=x=>{for(;x;x=x.p)if(x===EU)return true;return false};
+const doEu=x=>{for(;x;x=x.p)if(x===EU||x===PRI)return true;return false};
 all.sort((a,b)=>doEu(a)-doEu(b));
 Object.entries({nuc:'eu-nuc',ram:'eu-ram',cbd:'eu-cbd',vela:'eu-vela',motor:'eu-motor',arrasto:'eu-arrasto',pesca:'eu-naoarrasto',prat:'eu-prat',reboque:'eu-reb',rebocado:'eu-rebda',fund:'eu-fund',enc:'eu-enc',wig:'eu-wig'}).forEach(([a,b])=>{by[a].v=[...(by[a].v||[]),b]});
 for(const i of ['pesca','arrasto'])by[i].v.push('anx2');
 by.normam.v=[...(by.normam.v||[]),'anx1nor'];
+Object.entries({nuc:'nuc',ram:'ram',cbd:'cbd','so-vela':'vela',arrasto:'pesca',naoarrasto:'pesca',mec:'mec',motor:'mec',peq:'peq'}).forEach(([a,b])=>{by['eu-'+a].tab=b});
 T.open=by.onde.open=by.vejo.open=true;
 const $=i=>document.getElementById(i);
 const col={R:'#e5392d',G:'#1fb65c',W:'#fff',Y:'#ffc928'},nm={R:'vermelha',G:'verde',W:'branca',Y:'amarela'},mk={b:'bola',d:'losango',c:'cilindro',h:'dois cones unidos pelos vértices',v:'cone, vértice para baixo',u:'cone, vértice para cima'};
@@ -744,7 +777,7 @@ radar:['Alvo a vante do través: não guinar para bombordo','<path d="M20 90H230
 const scene=k=>`<svg class="sc" viewBox="0 0 250 150" role="img" aria-label="${sc[k][0]}"><rect width="250" height="150" fill="#155e75"/>${sc[k][1]}</svg>`;
 const short=x=>{const t=x.k=='q'&&x.se.length<60?x.se.replace(/^\d\. /,''):x.tx;return t.length>44?t.slice(0,42).replace(/\s\S*$/,'')+'…':t};
 const rl=r=>/^NORMAM|^Anexo|^$/.test(r)?r:'Regra '+r;
-const body=x=>`<span class="se">${x.se}</span><span class="tx">${x.tx}</span>${x.d?`<ul class="dt">${x.d.map(a=>`<li><b>${a[0]}:</b> ${a[1]}</li>`).join('')}</ul>`:''}${x.sc?scene(x.sc):''}${x.L||x.M||x.S?`<div class="g">${x.L?lights(x.L):''}${x.M?marks(x.M):''}${x.S?sound(x.S):''}</div>`:''}${x.r?`<span class="r">${rl(x.r)}</span>`:''}${x.v?`<div class="lk">${x.v.map(i=>`<button data-go="${i}">→ ${by[i].r?rl(by[i].r)+': ':''}${short(by[i])}</button>`).join('')}</div>`:''}`;
+const body=x=>`<span class="se">${x.se}</span><span class="tx">${x.tx}</span>${x.d?`<ul class="dt">${x.d.map(a=>`<li><b>${a[0]}:</b> ${a[1]}</li>`).join('')}</ul>`:''}${x.sc?scene(x.sc):''}${x.L||x.M||x.S?`<div class="g">${x.L?lights(x.L):''}${x.M?marks(x.M):''}${x.S?sound(x.S):''}</div>`:''}${x.r?`<span class="r">${rl(x.r)}</span>`:''}${x.tab!=null?`<div class="lk"><button data-pri="${x.tab}">${x.tab?'Minha prioridade diante de cada uma':'Consultar: eu sou… e encontro…'}</button></div>`:''}${x.v?`<div class="lk">${x.v.map(i=>`<button data-go="${i}">→ ${by[i].r?rl(by[i].r)+': ':''}${short(by[i])}</button>`).join('')}</div>`:''}`;
 const cls=x=>'c '+(x.k||'')+(x.c.length?' has':'');
 const draw=x=>`<div class="n"><div class="${cls(x)}" id="c-${x.id}" data-id="${x.id}">${body(x)}${x.c.length?`<button class="tg" aria-expanded="${x.open}">${x.open?'− fechar':'+ abrir '+x.c.length+(x.c.length>1?' caminhos':' caminho')}</button>`:''}</div>${x.open&&x.c.length?`<div class="k">${x.c.map(draw).join('')}</div>`:''}</div>`;
 let mode='map',cur=T,z=1;
@@ -755,8 +788,8 @@ const step=x=>{cur=x;const p=[];for(let y=x.p;y;y=y.p)p.unshift(y);
  $('cur').innerHTML=`<div class="c ${x.k||''}">${body(x)}</div>`;
  $('ask').textContent=x.c.length?'Escolha a condição':'Fim deste caminho';
  $('opt').innerHTML=x.c.map(y=>`<button data-st="${y.id}">${y.se}${x.c.filter(w=>w.se==y.se).length>1?': Regra '+y.r:''}</button>`).join('')};
-const jump=i=>{if(mode=='map')show(i);else{step(by[i]);scrollTo(0,0)}};
-const setMode=m=>{mode=m;$('map').hidden=m!='map';$('step').hidden=m=='map';$('mMap').setAttribute('aria-pressed',m=='map');$('mStep').setAttribute('aria-pressed',m!='map');for(const b of ['all','none','zi','zo'])$(b).hidden=m!='map';if(m!='map')step(cur)};
+const jump=i=>{if(mode=='pri')setMode('map');if(mode=='map')show(i);else{step(by[i]);scrollTo(0,0)}};
+const setMode=m=>{mode=m;$('map').hidden=m!='map';$('step').hidden=m!='step';$('pri').hidden=m!='pri';$('mPri').setAttribute('aria-pressed',m=='pri');$('mMap').setAttribute('aria-pressed',m=='map');$('mStep').setAttribute('aria-pressed',m=='step');for(const b of ['all','none','zi','zo'])$(b).hidden=m!='map';if(m=='step')step(cur)};
 let drag=null,moved=false;
 $('map').addEventListener('click',e=>{if(moved)return;const g=e.target.closest('[data-go]');if(g)return jump(g.dataset.go);const c=e.target.closest('.c');if(!c)return;const x=by[c.dataset.id];if(!x.c.length)return;
  const top=c.getBoundingClientRect().top;x.open=!x.open;render();const d=$('c-'+x.id);scrollBy(0,d.getBoundingClientRect().top-top);
@@ -780,5 +813,66 @@ const find=k=>main[k]||(all.find(x=>x.r==String(k))||all.find(x=>new RegExp('^'+
 $('idx').insertAdjacentHTML('beforeend',Array.from({length:38},(_,i)=>`<button data-r="${find(i+1)}" aria-label="Regra ${i+1}">${i+1}</button>`).join('')+['I','II','III','IV'].map((a,i)=>`<button class="an" data-r="anx${i+1}">Anexo ${a}</button>`).join(''));
 $('idx').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)jump(b.dataset.r)});
 render();
+// ===== consulta "quem cede a quem" =====
+{
+const V={nuc:['Sem governo','sem governo (NUC)'],ram:['Manobra restrita','de manobra restrita (RAM)'],cbd:['Restrita pelo calado','restrita pelo calado'],pesca:['Pescando','engajada na pesca'],vela:['À vela','à vela'],mec:['Propulsão mecânica','de propulsão mecânica comum'],peq:['Motor, menos de 20 m','de propulsão mecânica com menos de 20 m'],hid:['Hidroavião na água','hidroavião na água']};
+const K=Object.keys(V),inc=x=>x=='nuc'||x=='ram',mot=x=>['cbd','mec','peq','hid'].includes(x);
+const R={nuc:4,ram:4,pesca:3,vela:2,cbd:1,mec:1,peq:1,hid:1};
+// com risco formado, pela Regra 18 (ou 12, 14 e 15)
+const base=(a,b)=>R[a]<R[b]?'cedo':R[a]>R[b]?'mantenho':mot(a)?'pos':a=='vela'?'vento':'sem';
+const reg=(a,b)=>{const q=R[a]<R[b]?a:b;return {cedo:1,mantenho:1}[base(a,b)]?(mot(q)?'18(a)':q=='vela'?'18(b)':'18(c)'):{pos:'14 · 15',vento:'12',sem:'18 · 2'}[base(a,b)]};
+const B={cedo:'Eu cedo',mantenho:'Eu mantenho',nd:'Não dificulto',abre:'Ela não me dificulta',pos:'Depende da posição',vento:'Depende do vento',sem:'Sem ordem fixada',afasto:'Eu me afasto',longe:'Ela se afasta',ning:'Ninguém tem prioridade'};
+const pos='Pela proa, as duas guinam para boreste. Se ela está por meu boreste, eu cedo. Se está por meu bombordo, eu mantenho.';
+const vento='Bordos diferentes: cede quem tem vento por bombordo. Mesmo bordo: cede a de barlavento. Vento por bombordo e dúvida sobre a de barlavento: eu cedo.';
+const risco=(a,b)=>({cedo:'eu cedo'+(a=='cbd'?', porque conto como propulsão mecânica. Se não posso guinar, reduzo ou paro':''),mantenho:'ela cede a mim',pos:'valem as Regras 14 e 15: '+pos.replace(/\.$/,'').replace('Pela','pela'),vento:'vale a Regra 12: '+vento.replace(/\.$/,'').replace('Bordos','bordos'),sem:'a regra não fixa obrigada: boa marinharia'})[base(a,b)];
+const curto=(a,b)=>({cedo:'com risco, cedo',mantenho:'com risco, ela cede',pos:'com risco, 14 e 15',vento:'com risco, 12',sem:'com risco, Regra 2'})[base(a,b)];
+// dever de "não dificultar" de a para b, por lugar; devolve a regra
+const nd=(a,b,l)=>{
+ if(a=='hid'||b=='hid')return '';
+ if(l=='canal'){if(a=='pesca'&&!inc(b)&&b!='pesca')return '9(c)';if((a=='vela'||a=='peq')&&(b=='mec'||b=='cbd'))return '9(b)'}
+ if(l=='tss'){if(a=='pesca'&&!inc(b)&&b!='pesca')return '10(i)';if(a=='vela'&&mot(b)||a=='peq'&&(b=='mec'||b=='cbd'))return '10(j)'}
+ return b=='cbd'&&a!='cbd'&&!inc(a)?'18(d)(i)':''};
+const cond=(r,quem)=>({'9(b)':`se ${quem} só navega com segurança dentro do canal`,'9(c)':`se ${quem} navega no canal`,'10(i)':`se ${quem} segue a via`,'10(j)':`se ${quem} segue a via`,'18(d)(i)':'se as circunstâncias permitirem'})[r];
+const rel=(a,b,l)=>{const o=rel0(a,b,l);if(l=='canal'&&!inc(a)&&a!='hid'&&(b=='mec'||b=='cbd')){o.n+=' Não cruzo o canal se isso a dificultar.';o.r=o.r.replace(/^(9\([bc]\))?( · )?/,(m,x)=>x?x+'(d) · ':'9(d) · ')}return o};
+const rel0=(a,b,l)=>{
+ if(a=='hid')return{c:'afasto',s:'com risco, regras comuns',f:'Mantenho-me bem afastada e não dificulto a navegação dela. Com risco, cumpro as regras: '+risco(a,b)+'.',n:'Não espero o risco se formar para agir.',e:'Segue sua navegação. Com risco, cumpre as mesmas regras.',r:'18(e)'};
+ if(b=='hid')return{c:'longe',s:curto(a,b),f:'Sigo com vigilância. Com risco, '+risco(a,b)+'.',n:'Não suponho que ela vai sair a tempo.',e:'Em geral, mantém-se bem afastada e não me dificulta.',r:'18(e)'};
+ const m=nd(a,b,l),h=nd(b,a,l),z=base(a,b);
+ if(m)return{c:'nd',s:curto(a,b),f:`Ajo cedo, antes de haver risco, e deixo espaço para ela passar, ${cond(m,'ela')}. Se o risco já existe, ${risco(a,b)}.`,
+  n:z=='mantenho'?`Não uso minha preferência ${a=='vela'?'de vela':'de pesca'} para ficar na frente dela. A obrigação de não dificultar não some quando o risco aparece.`:'Não me coloco na frente dela contando que ela desvie.',
+  e:z=='mantenho'?'Tem a passagem protegida, mas não está dispensada: com risco, cede a mim.':'Tem a passagem protegida, mas não está dispensada: com risco, cumpre as regras de governo.',r:m+(m!='18(d)(i)'&&b=='cbd'?' · 18(d)(i)':'')+' · 8(f)'};
+ if(h)return{c:'abre',s:curto(a,b),f:`Sigo com cautela e vigilância. Se o risco já existe, ${risco(a,b)}.`,
+  n:'Não sigo em frente como se fosse sempre a privilegiada.'+(a=='cbd'?' O cilindro não me dá passagem.':''),
+  e:`Age cedo para não dificultar minha passagem, ${cond(h,'eu').replace('navega com','navego com').replace('navega no','navego no').replace('segue a','sigo a')}.`,r:h+(h!='18(d)(i)'&&a=='cbd'?' · 18(d)(i)':'')+' · 8(f)(iii)'};
+ const q=l=='canal'?' No canal, sigo junto ao limite a meu boreste.':l=='tss'?(z=='pos'?' Seguir a via não me dá preferência.':''):'';
+ if(z=='cedo')return{c:z,s:'',f:'Saio do caminho dela cedo e com mudança grande'+(a=='pesca'?', tanto quanto possível':'')+'.'+q,n:'Não faço pequenas mudanças sucessivas nem passo apertado.',e:inc(b)?'Mantém o que puder. Não consegue sair do meu caminho.':'Mantém rumo e velocidade.',r:reg(a,b)+' · 16'};
+ if(z=='mantenho')return{c:z,s:'',f:(inc(a)?'Exibo meus sinais e mantenho rumo e velocidade, no que minha condição permite.':'Mantenho rumo e velocidade. Posso manobrar se ela não age. Devo manobrar quando só a ação dela já não basta.')+(a=='ram'&&l=='tss'?' Só estou isenta da Regra 10 em segurança da navegação ou cabo submarino.':q),n:'Não mudo de rumo ou velocidade sem necessidade.',e:(b=='pesca'?'Sai do meu caminho, tanto quanto possível.':'Sai do meu caminho, cedo e com mudança grande.')+(b=='cbd'?' O calado não a dispensa.':''),r:reg(a,b)+' · 17'};
+ if(z=='pos')return{c:z,s:'14 e 15',f:pos+q,n:'Não guino para bombordo para ela, se está a meu bombordo e eu sou a privilegiada.'+(a=='cbd'?' Não mantenho o rumo só por ser restrita pelo calado.':''),e:a=='cbd'&&b=='cbd'?'Tem o mesmo dever que eu: cada uma evita dificultar a outra.':'Segue as mesmas regras.',r:'14 · 15 · 17(c)'+(a=='cbd'&&b=='cbd'?' · 18(d)':'')};
+ if(z=='vento')return{c:z,s:'Regra 12',f:vento+q,n:'Não decido pelo tamanho nem pela velocidade.',e:'Segue a mesma regra.',r:'12'};
+ return{c:z,s:'boa marinharia',f:'Combino pela boa marinharia e pelas circunstâncias especiais. Aviso cedo, com sinais e apito.'+(a=='pesca'&&l=='canal'?' As duas não dificultam quem navega no canal.':''),n:'Não suponho que uma está acima da outra.',e:'Está na mesma posição que eu.',r:reg(a,b)}};
+const alc=(a,b)=>({c:'cedo',inv:base(a,b)=='mantenho',f:(a=='nuc'?'Pela letra da regra, sou a obrigada. Sem governo, aviso cedo e faço o que puder.':'Fico fora do caminho dela até passar e estar safa.')+' Em canal, se ela precisa abrir espaço, peço no apito: dois longos e um curto (por boreste) ou dois longos e dois curtos (por bombordo).',n:'Não volto a me achar privilegiada se a marcação mudar. Sem concordância dela no canal, não forço.',e:'Mantém rumo e velocidade. Em canal, se concorda, soa longo, curto, longo, curto e abre espaço.',r:'13 · 9(e) · 34(c)'});
+const alcda=(a,b)=>{const m=['canal','tss'].map(l=>nd(a,b,l)).filter(x=>x&&x[0]!='1'||x&&x.startsWith('10'));return{c:'mantenho',inv:base(a,b)=='cedo',f:'Mantenho rumo e velocidade. Em canal, se ela só passa se eu abrir espaço, respondo no apito: concordo ou soo cinco ou mais curtos.'+(m.length?' Em canal ou TSS, continuo devendo não dificultar a passagem dela.':''),n:'Não acelero nem mudo de rumo enquanto ela passa.',e:'É a obrigada até passar e estar safa'+(b=='nuc'?', no que consegue':'')+'.',r:'13 · 17'+(m.length?' · '+m.join(' · '):'')}};
+const som={mec:'um longo com seguimento, dois longos se parada'};som.peq=som.mec+'; com menos de 12 m, pode ser outro som eficiente';som.hid=som.mec;
+const apt=x=>som[x]||'um longo e dois curtos';
+const nev=(a,b)=>({c:'ning',f:`Soo ${apt(a)}, a cada 2 min no máximo. Velocidade segura. Se ouço apito a vante do través, reduzo ao mínimo de governo.`,n:'Não uso a escada da Regra 18. Evito guinar para bombordo com alvo a vante do través, salvo se o ultrapasso, e guinar para alvo no través ou a ré.',e:`Cumpre a mesma regra. Ouço dela: ${apt(b)}.`,r:'19 · 35'});
+const S=[['mar','Mar aberto'],['canal','Canal estreito'],['tss','Separação de tráfego (TSS)']];
+let eu='vela',ela='cbd',lug='mar';
+const bd=(c,t)=>`<span class="pb ${c}">${t||B[c]}</span>`;
+const carta=(t,o)=>`<article class="pc ${o.c}"><h3>${t}</h3>${bd(o.c)}${o.s&&o.c!='pos'&&o.c!='vento'&&o.c!='sem'?`<small>${o.s}</small>`:''}${o.inv?'<small class="inv">inverte a prioridade do mar aberto</small>':''}<p><b>Faço:</b> ${o.f}</p><p><b>Não faço:</b> ${o.n}</p><p><b>Ela:</b> ${o.e}</p><span class="r">${rl(o.r)}</span></article>`;
+const chips=(g,s)=>K.map(k=>`<button data-${g}="${k}" aria-pressed="${k==s}">${V[k][0]}</button>`).join('');
+const pinta=()=>{
+ $('pEu').innerHTML=chips('eu',eu);$('pEla').innerHTML=chips('ela',ela);
+ $('pT').textContent=`Sou uma embarcação ${V[eu][1]} e encontro uma ${V[ela][1]}`.replace('uma embarcação hidro','hidro').replace('uma hidro','um hidro');
+ $('pR').innerHTML=S.map(([l,t])=>carta(t,rel(eu,ela,l))).join('')+carta('Eu a alcanço',alc(eu,ela))+carta('Ela me alcança',alcda(eu,ela))+carta('Visibilidade restrita, sem nos vermos',nev(eu,ela));
+ $('pL').innerHTML=S.map(([l,t])=>`<button data-l="${l}" aria-pressed="${l==lug}">${t}</button>`).join('');
+ $('pM').innerHTML=`<thead><tr><th>Eu sou ↓ encontro →</th>${K.map(k=>`<th>${V[k][0]}</th>`).join('')}</tr></thead><tbody>${K.map(a=>`<tr><th>${V[a][0]}</th>${K.map(b=>{const o=rel(a,b,lug);return `<td><button class="${o.c}" data-par="${a},${b}" aria-pressed="${a==eu&&b==ela}"><b>${B[o.c]}</b>${o.s?`<small>${o.s}</small>`:''}</button></td>`}).join('')}</tr>`).join('')}</tbody>`};
+$('pri').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset,sx=$('pM').parentElement.scrollLeft;
+ if(d.eu)eu=d.eu;else if(d.ela)ela=d.ela;else if(d.l)lug=d.l;else if(d.par)[eu,ela]=d.par.split(',');else return;
+ pinta();$('pM').parentElement.scrollLeft=sx;
+ if(d.par)$('pT').scrollIntoView({block:'start'});else{const s=d.eu?`[data-eu=${eu}]`:d.ela?`[data-ela=${ela}]`:`[data-l=${lug}]`;$('pri').querySelector(s).focus({preventScroll:true})}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pri]');if(!b||moved)return;e.stopPropagation();if(b.dataset.pri)eu=b.dataset.pri;pinta();setMode('pri');$('pri').scrollIntoView()},true);
+$('mPri').onclick=()=>setMode('pri');
+pinta();
+}
 }
 </script></body></html>
